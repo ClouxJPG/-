@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f2">
+<title>SCHOOL. — 6Г</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#f5f5f2;
+ --paper:#fff;
+ --paper2:#efefed;
+ --ink:#191a20;
+ --muted:#92939b;
+ --accent:#394be8;
+ --accentSoft:#eef0ff;
+ --line:#e9e9e6;
+ --good:#b7ef83;
+ --radius:19px;
+ --cardPad:14px;
+ --fontScale:1;
+ --duration:.42s;
+ --ease:cubic-bezier(.22,1,.36,1);
+ --shadow:0 8px 30px rgba(27,30,55,.055);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:'DM Sans',sans-serif;
+ -webkit-tap-highlight-color:transparent;
+ transition:background var(--duration) var(--ease),color var(--duration) var(--ease);
+ font-size:calc(14px * var(--fontScale));
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.app{
+ max-width:650px;margin:auto;
+ padding:env(safe-area-inset-top) 19px calc(105px + env(safe-area-inset-bottom));
+}
+
+/* ПЕРЕХОДЫ И АНИМАЦИИ */
+
+@keyframes pageEnter{
+ 0%{opacity:0;transform:translate3d(0,14px,0);filter:blur(3px)}
+ 100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes cardEnter{
+ 0%{opacity:0;transform:translate3d(0,12px,0) scale(.985)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes pulse{
+ 0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}
+ 50%{box-shadow:0 0 0 8px transparent}
+}
+@keyframes shimmer{
+  0%{background-position:150% 0}
+  100%{background-position:-150% 0}
+}
+@keyframes pop{
+  0%{transform:scale(.88)}
+  60%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+@keyframes floatIn{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+body.animations-off *,
+body.animations-off *:before,
+body.animations-off *:after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+
+body.motion-soft{--duration:.55s}
+body.motion-fast{--duration:.2s}
+body.motion-luxury{--duration:.75s}
+
+body.motion-off *,
+body.motion-off *:before,
+body.motion-off *:after{
+ animation:none!important;
+ transition:none!important;
+}
+
+/* КОМПОНЕНТЫ */
+
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+ width:38px;height:38px;border-radius:13px;
+ background:var(--accent);color:white;
+ display:grid;place-items:center;
+ box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 25%,transparent);
+ transition:background var(--duration);
+}
+.logo-name{font-family:Manrope;font-weight:800;font-size:17px;letter-spacing:-.8px}
+.logo-name span{color:var(--accent)}
+.logo-sub{font-size:9px;letter-spacing:1.4px;color:var(--muted);font-weight:800}
+.avatar{
+ width:39px;height:39px;border-radius:13px;
+ display:grid;place-items:center;background:var(--ink);color:var(--bg);
+ font-size:12px;font-weight:800;
+}
+.page{display:none}
+.page.active{display:block;animation:pageEnter var(--duration) var(--ease) both}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted)}
+.date-row{display:flex;justify-content:space-between;align-items:center;margin:15px 0}
+.date-title{font-family:Manrope;font-size:24px;font-weight:800;letter-spacing:-1px;margin-top:5px}
+.date-chip{background:var(--paper2);padding:8px 11px;border-radius:10px;font-size:10px;font-weight:800}
+
+.hero{
+ background:var(--accent);color:white;
+ border-radius:calc(var(--radius) + 6px);
+ padding:22px;position:relative;overflow:hidden;
+ box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 23%,transparent);
+ transition:background var(--duration),border-radius var(--duration);
+}
+.hero:before{
+ content:"";position:absolute;width:220px;height:220px;
+ border:1px solid #ffffff25;border-radius:50%;
+ right:-90px;top:-130px;
+ box-shadow:0 0 0 25px #ffffff09,0 0 0 50px #ffffff06;
+ pointer-events:none;
+}
+.hero-top,.hero-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.live{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px}
+.live-dot{width:7px;height:7px;background:var(--good);border-radius:50%;animation:pulse 2s infinite}
+.hero-icon{width:35px;height:35px;border:1px solid #ffffff38;border-radius:12px;display:grid;place-items:center}
+.hero-label{font-size:11px;color:#dce0ff;margin-top:25px;position:relative;z-index:1}
+.hero-subject{font-family:Manrope;font-size:28px;font-weight:800;letter-spacing:-1.2px;margin-top:4px;position:relative;z-index:1;overflow-wrap:anywhere}
+.hero-bottom{margin-top:17px}
+.hero-room{font-size:11px;color:#e0e2ff}
+.hero-count{text-align:right}
+.hero-count strong{display:block;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.hero-count span{font-size:9px;color:#dce0ff;letter-spacing:1px}
+.hero-progress{height:3px;background:#ffffff35;border-radius:10px;overflow:hidden;margin-top:18px;position:relative;z-index:1}
+.hero-progress div{height:100%;width:0;background:var(--good);transition:width 1s linear}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:27px 1px 14px}
+.section-title h2{font-family:Manrope;font-size:17px;font-weight:800;letter-spacing:-.5px;margin:0}
+.section-action{border:0;background:none;color:var(--accent);font-size:11px;font-weight:800}
+
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px;transition:background var(--duration),border-radius var(--duration)}
+.mini-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:800}
+.mini-top svg{width:17px;height:17px}
+.mini-value{font-family:Manrope;font-size:25px;font-weight:800;letter-spacing:-1px;margin-top:8px}
+.mini-bottom{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* РАСПИСАНИЕ */
+
+.timeline{display:flex;flex-direction:column;gap:9px;position:relative}
+.timeline:before{content:"";position:absolute;left:17px;top:20px;bottom:20px;width:1px;background:var(--line)}
+.lesson{display:flex;align-items:stretch;gap:11px;animation:cardEnter var(--duration) var(--ease) both}
+.lesson:nth-child(2){animation-delay:.035s}
+.lesson:nth-child(3){animation-delay:.07s}
+.lesson:nth-child(4){animation-delay:.105s}
+.lesson:nth-child(5){animation-delay:.14s}
+.lesson:nth-child(6){animation-delay:.175s}
+.lesson:nth-child(7){animation-delay:.21s}
+.timeline-node{width:35px;display:flex;align-items:center;justify-content:center;z-index:1}
+.node-circle{width:10px;height:10px;background:var(--muted);border:3px solid var(--bg);border-radius:50%;box-sizing:content-box}
+.lesson.current .node-circle{background:var(--accent);box-shadow:0 0 0 4px var(--accentSoft)}
+.lesson.done .node-circle{background:#80ba59}
+.lesson-card{
+ flex:1;min-width:0;background:var(--paper);border:1px solid var(--line);
+ border-radius:var(--radius);padding:var(--cardPad);
+ display:flex;align-items:center;gap:10px;
+ transition:transform var(--duration) var(--ease),background var(--duration),border-color var(--duration),border-radius var(--duration);
+}
+.lesson-card:active{transform:scale(.985)}
+.lesson.current .lesson-card{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.number{
+ width:34px;height:34px;border-radius:11px;background:var(--paper2);
+ display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.lesson.current .number{background:var(--accent);color:white}
+.lesson-content{flex:1;min-width:0}
+.lesson-name{font-size:calc(13px * var(--fontScale));font-weight:800;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-meta{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10px;color:var(--muted)}
+.lesson-meta svg{width:12px;height:12px}
+.lesson-status{color:var(--accent);font-size:8px;font-weight:800}
+.lesson-time{text-align:right;font-size:10px;font-weight:700;line-height:1.7;color:var(--muted);white-space:nowrap}
+.check-btn{border:0;background:var(--paper2);width:27px;height:27px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;transition:transform .25s var(--ease),background .25s}
+.check-btn:active{transform:scale(.8)}
+.check-btn svg{width:15px;height:15px}
+.lesson.done .check-btn{background:var(--good);color:#315d20}
+.lesson.done .lesson-card{opacity:.55}
+
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center}
+.empty-icon{width:50px;height:50px;background:var(--accentSoft);color:var(--accent);border-radius:16px;display:grid;place-items:center;margin:0 auto 13px}
+.empty strong{font-size:14px}
+.empty p{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* НЕДЕЛЯ */
+
+.week-heading{font-family:Manrope;font-size:27px;font-weight:800;letter-spacing:-1.2px;margin:17px 0 5px}
+.week-description{font-size:11px;color:var(--muted)}
+.day-selector{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:22px 0}
+.day-btn{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 2px;transition:all var(--duration) var(--ease)}
+.day-name{display:block;font-size:10px;color:var(--muted);font-weight:800}
+.day-date{display:block;font-size:19px;font-weight:800;margin-top:5px}
+.day-btn.selected{background:var(--accent);border-color:var(--accent);color:white;transform:translateY(-3px);box-shadow:0 7px 17px color-mix(in srgb,var(--accent) 25%,transparent)}
+.day-btn.selected .day-name{color:#e1e3ff}
+.day-summary{background:var(--accentSoft);border-radius:16px;padding:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.day-summary strong{font-size:13px}
+.day-summary span{font-size:10px;color:var(--muted)}
+
+/* ЗВОНКИ */
+
+.bell-intro{background:var(--ink);color:white;border-radius:var(--radius);padding:21px;margin-top:18px}
+.bell-intro .eyebrow{color:#aaa}
+.bell-intro h2{font-family:Manrope;font-size:26px;margin:12px 0 4px;letter-spacing:-1px}
+.bell-intro p{font-size:11px;color:#aaa;margin:0}
+.bell-list{display:flex;flex-direction:column;gap:8px}
+.bell-row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.bell-index{width:32px;height:32px;border-radius:10px;background:var(--paper2);display:grid;place-items:center;font-size:11px;font-weight:800}
+.bell-details{flex:1}
+.bell-title{font-size:12px;font-weight:800}
+.bell-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.bell-time{font-size:11px;font-weight:800}
+.settings-group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:5px 15px}
+.break-row,.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.break-row:last-child,.setting:last-child{border:0}
+.break-name{font-size:11px;font-weight:700}
+.break-time{font-size:10px;color:var(--muted);margin-top:3px}
+.break-duration{background:var(--accentSoft);color:var(--accent);padding:5px 8px;border-radius:8px;font-size:10px;font-weight:800}
+
+/* ПЕРСОНАЛИЗАЦИЯ */
+
+.settings-section{margin-top:24px}
+.settings-section-title{font-family:Manrope;font-size:14px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.settings-section-title svg{color:var(--accent)}
+.setting-label{font-size:12px;font-weight:800}
+.setting-desc{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.setting{min-height:63px}
+.setting-left{display:flex;align-items:center;gap:11px;min-width:0}
+.setting-icon{width:36px;height:36px;border-radius:12px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center}
+.setting-icon svg{width:18px;height:18px}
+.switch{border:0;width:44px;height:26px;padding:3px;border-radius:20px;background:#d3d3d8;transition:background .3s;flex-shrink:0}
+.switch:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;transition:transform .35s var(--ease);box-shadow:0 1px 3px #0002}
+.switch.on{background:var(--accent)}
+.switch.on:after{transform:translateX(18px)}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-option{background:var(--paper);border:2px solid var(--line);border-radius:17px;padding:9px;text-align:left;transition:all .3s var(--ease)}
+.theme-option.selected{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.theme-preview{height:53px;border-radius:10px;padding:8px;display:flex;gap:5px}
+.theme-preview span{display:block;border-radius:5px;height:100%}
+.theme-preview span:first-child{width:32%;background:var(--preview-accent)}
+.theme-preview span:last-child{flex:1;background:var(--preview-paper)}
+.theme-option strong{display:block;font-size:11px;margin:9px 2px 2px}
+.theme-option small{display:block;font-size:9px;color:var(--muted);margin:0 2px 3px}
+
+.color-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.color-option{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);outline:1px solid var(--line);transition:transform .25s,outline .25s}
+.color-option.selected{outline:2px solid var(--ink);transform:scale(1.13)}
+.custom-color{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11px;font-weight:700}
+input[type=color]{width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer}
+
+.segmented{display:flex;gap:5px;background:var(--paper2);padding:4px;border-radius:12px;margin-top:10px}
+.segmented button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:10px;font-weight:800;color:var(--muted);transition:all .25s}
+.segmented button.selected{background:var(--paper);color:var(--accent);box-shadow:0 2px 7px #0000000a}
+
+.range-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.range-row input{width:100%;accent-color:var(--accent)}
+.range-value{font-size:11px;font-weight:800;color:var(--accent);min-width:38px;text-align:right}
+.setting-preview{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:12px}
+.preview-top{display:flex;justify-content:space-between;align-items:center}
+.preview-card{background:var(--accentSoft);border-radius:12px;padding:12px;margin-top:10px;color:var(--ink)}
+.preview-card strong{font-size:12px}
+.preview-card p{font-size:10px;color:var(--muted);margin:5px 0 0}
+
+.action-btn{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;font-size:11px;font-weight:800;margin-top:9px}
+.action-btn.danger{color:#d84c4c}
+.info-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+/* НАВИГАЦИЯ */
+
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ background:color-mix(in srgb,var(--bg) 88%,transparent);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border-top:1px solid var(--line);
+ padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+ transition:background var(--duration);
+}
+.nav{max-width:510px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav-btn{background:none;border:0;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);transition:color .25s,transform .3s var(--ease)}
+.nav-btn svg{width:21px;height:21px;transition:transform .35s var(--ease)}
+.nav-btn span{font-size:9px;font-weight:800}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active svg{transform:translateY(-3px)}
+.nav-btn:active{transform:scale(.91)}
+body.icons-filled .nav-btn svg{fill:currentColor}
+body.icons-filled .nav-btn.active svg{fill:var(--accentSoft)}
+body.icons-minimal svg{stroke-width:1.35}
+
+.toast{position:fixed;z-index:50;bottom:100px;left:50%;transform:translate(-50%,12px);background:var(--ink);color:white;border-radius:13px;padding:12px 17px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s var(--ease);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+ <div class="logo">
+  <div class="logo-mark">
+   <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>
+  </div>
+  <div>
+   <div class="logo-name">SCHOOL<span>.</span></div>
+   <div class="logo-sub">STUDENT PLANNER</div>
+  </div>
+ </div>
+ <div class="avatar">6Г</div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+
+<section class="page active" id="home">
+ <div class="date-row">
+  <div><div class="eyebrow">ТВОЙ ШКОЛЬНЫЙ ДЕНЬ</div><div class="date-title" id="dateTitle">Загрузка...</div></div>
+  <div class="date-chip">2026 / 27</div>
+ </div>
+
+ <div class="hero">
+  <div class="hero-top">
+   <div class="live"><div class="live-dot"></div><span id="heroStatus">РАСПИСАНИЕ</span></div>
+   <div class="hero-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  </div>
+  <div class="hero-label" id="heroLabel">СЛЕДУЮЩИЙ УРОК</div>
+  <div class="hero-subject" id="heroSubject">Загрузка...</div>
+  <div class="hero-bottom">
+   <div class="hero-room" id="heroRoom">Кабинет —</div>
+   <div class="hero-count"><strong id="countdown">00:00</strong><span id="countdownLabel">ДО НАЧАЛА</span></div>
+  </div>
+  <div class="hero-progress"><div id="heroProgress"></div></div>
+ </div>
+
+ <div class="mini-grid">
+  <div class="mini-card"><div class="mini-top">УРОКОВ СЕГОДНЯ <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8"/></svg></div><div class="mini-value" id="lessonTotal">0</div><div class="mini-bottom">Учебных занятий</div></div>
+  <div class="mini-card"><div class="mini-top">ВЫПОЛНЕНО <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div><div class="mini-value" id="doneTotal">0%</div><div class="mini-bottom">Твой прогресс</div></div>
+ </div>
+
+ <div class="section-title"><h2>Сегодня</h2><button class="section-action" onclick="navigate('week')">Вся неделя ↗</button></div>
+ <div class="timeline" id="todayTimeline"></div>
+</section>
+
+<!-- НЕДЕЛЯ -->
+
+<section class="page" id="week">
+ <div class="week-heading">Моя неделя<span style="color:var(--accent)">.</span></div>
+ <div class="week-description">Всё расписание 6Г в одном месте.</div>
+ <div class="day-selector" id="daySelector"></div>
+ <div class="day-summary">
+  <div><strong id="selectedDayTitle">Понедельник</strong><br><span id="selectedDaySubtitle">Твоё расписание</span></div>
+  <div style="text-align:right"><strong id="selectedDayCount">0</strong><br><span>УРОКОВ</span></div>
+ </div>
+ <div class="timeline" id="weekTimeline"></div>
+</section>
+
+<!-- ЗВОНКИ -->
+
+<section class="page" id="bells">
+ <div class="week-heading">Звонки<span style="color:var(--accent)">.</span></div>
+ <div class="week-description">Время начала и окончания занятий.</div>
+ <div class="bell-intro"><div class="eyebrow">ШКОЛЬНЫЙ ГРАФИК</div><h2>12:10 — 18:30</h2><p>Временная сетка учебного дня</p></div>
+ <div class="section-title"><h2>Учебные занятия</h2></div>
+ <div class="bell-list" id="bellList"></div>
+ <div class="section-title"><h2>Перемены</h2></div>
+ <div class="settings-group" id="breakList"></div>
+</section>
+
+<!-- НАСТРОЙКИ -->
+
+<section class="page" id="settings">
+ <div class="week-heading">Настройки<span style="color:var(--accent)">.</span></div>
+ <div class="week-description">Твой интерфейс. Твои правила.</div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16l4-8 4 5 3-4"/></svg>
+   Темы оформления
+  </div>
+
+  <div class="theme-grid">
+   <button class="theme-option selected" data-theme="light">
+    <div class="theme-preview" style="background:#f5f5f2;--preview-accent:#394be8;--preview-paper:#fff"><span></span><span></span></div>
+    <strong>Minimal Light</strong><small>Светлая классика</small>
+   </button>
+   <button class="theme-option" data-theme="dark">
+    <div class="theme-preview" style="background:#151620;--preview-accent:#a18bff;--preview-paper:#272837"><span></span><span></span></div>
+    <strong>Midnight</strong><small>Глубокая темнота</small>
+   </button>
+   <button class="theme-option" data-theme="warm">
+    <div class="theme-preview" style="background:#f1ebe3;--preview-accent:#b56f4c;--preview-paper:#fffaf4"><span></span><span></span></div>
+    <strong>Warm Paper</strong><small>Тёплая бумага</small>
+   </button>
+   <button class="theme-option" data-theme="ocean">
+    <div class="theme-preview" style="background:#e9f3f4;--preview-accent:#168c91;--preview-paper:#fff"><span></span><span></span></div>
+    <strong>Ocean</strong><small>Морская палитра</small>
+   </button>
+  </div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+   Цвет акцента
+  </div>
+  <div class="color-grid" id="colorGrid">
+   <button class="color-option selected" style="background:#394be8" data-color="#394be8" aria-label="Синий"></button>
+   <button class="color-option" style="background:#8955dc" data-color="#8955dc" aria-label="Фиолетовый"></button>
+   <button class="color-option" style="background:#e05d86" data-color="#e05d86" aria-label="Розовый"></button>
+   <button class="color-option" style="background:#168c91" data-color="#168c91" aria-label="Бирюзовый"></button>
+   <button class="color-option" style="background:#d07837" data-color="#d07837" aria-label="Оранжевый"></button>
+   <button class="color-option" style="background:#518c45" data-color="#518c45" aria-label="Зелёный"></button>
+  </div>
+  <div class="custom-color"><input type="color" id="customColor" value="#394be8"><span>Свой цвет акцента</span></div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+   Иконки и оформление
+  </div>
+  <div class="settings-group">
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></div><div><div class="setting-label">Стиль иконок</div><div class="setting-desc">Выбери характер значков</div></div></div>
+   </div>
+   <div class="segmented" id="iconStyle">
+    <button class="selected" data-value="outline">Контур</button>
+    <button data-value="filled">Заливка</button>
+    <button data-value="minimal">Тонкие</button>
+   </div>
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div><div><div class="setting-label">Скрыть лишние иконки</div><div class="setting-desc">Упрощённый интерфейс</div></div></div>
+    <button class="switch" id="hideIcons"></button>
+   </div>
+  </div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+   Анимации и эффекты
+  </div>
+  <div class="settings-group">
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div><div class="setting-label">Все анимации</div><div class="setting-desc">Плавные движения интерфейса</div></div></div>
+    <button class="switch on" id="animationsSwitch"></button>
+   </div>
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 17c4-12 12-12 16 0M4 7h16"/></svg></div><div><div class="setting-label">Пружинные эффекты</div><div class="setting-desc">Мягкая физика нажатий</div></div></div>
+    <button class="switch on" id="springSwitch"></button>
+   </div>
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></div><div><div class="setting-label">Появление карточек</div><div class="setting-desc">Последовательное появление</div></div></div>
+    <button class="switch on" id="cardsSwitch"></button>
+   </div>
+   <div style="padding:15px 0">
+    <div class="setting-label">Скорость анимаций</div>
+    <div class="segmented" id="motionSpeed">
+     <button data-value="fast">Быстро</button>
+     <button class="selected" data-value="normal">Норма</button>
+     <button data-value="soft">Плавно</button>
+     <button data-value="luxury">Очень плавно</button>
+    </div>
+   </div>
+   <div style="padding:8px 0 15px">
+    <div class="setting-label">Интенсивность эффектов</div>
+    <div class="range-row">
+     <input type="range" min="0" max="100" step="5" value="60" id="effectRange">
+     <span class="range-value" id="effectValue">60%</span>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+   Компоновка
+  </div>
+  <div class="settings-group">
+   <div style="padding:15px 0">
+    <div class="setting-label">Плотность расписания</div>
+    <div class="segmented" id="density">
+     <button data-value="compact">Плотно</button>
+     <button class="selected" data-value="normal">Обычно</button>
+     <button data-value="comfortable">Свободно</button>
+    </div>
+   </div>
+   <div style="padding:10px 0 15px">
+    <div class="setting-label">Размер текста</div>
+    <div class="range-row">
+     <input type="range" id="fontRange" min="90" max="115" step="5" value="100">
+     <span class="range-value" id="fontValue">100%</span>
+    </div>
+   </div>
+   <div style="padding:8px 0 15px">
+    <div class="setting-label">Скругление карточек</div>
+    <div class="range-row">
+     <input type="range" id="radiusRange" min="8" max="28" step="2" value="19">
+     <span class="range-value" id="radiusValue">19px</span>
+    </div>
+   </div>
+   <div class="setting">
+    <div class="setting-left"><div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16"/></svg></div><div><div class="setting-label">Компактная навигация</div><div class="setting-desc">Меньше пространства снизу</div></div></div>
+    <button class="switch" id="compactNav"></button>
+   </div>
+  </div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+   Предпросмотр
+  </div>
+  <div class="setting-preview">
+   <div class="preview-top"><strong style="font-size:12px">Как выглядит интерфейс</strong><span style="font-size:10px;color:var(--accent)">LIVE PREVIEW</span></div>
+   <div class="preview-card">
+    <strong>Математика</strong>
+    <p>Кабинет 20 · 12:55–13:35</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="settings-section">
+  <div class="settings-section-title">
+   <svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6m10-6v6M5 12h14v8H5z"/></svg>
+   Управление
+  </div>
+  <button class="action-btn" id="resetAppearance">↺ Вернуть стандартное оформление</button>
+  <button class="action-btn danger" id="resetProgress">Удалить отметки уроков</button>
+  <div class="info-note">Все настройки интерфейса сохраняются автоматически на этом устройстве.</div>
+ </div>
+</section>
+
+</div>
+
+<nav class="bottom">
+ <div class="nav">
+  <button class="nav-btn active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Главная</span></button>
+  <button class="nav-btn" data-page="week"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3"/></svg><span>Неделя</span></button>
+  <button class="nav-btn" data-page="bells"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Звонки</span></button>
+  <button class="nav-btn" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 1.3 1-1.5 2.6-1.5-.6a8 8 0 0 1-2 .9l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-2-.9l-1.5.6-1.5-2.6 1.2-1a8 8 0 0 1 0-2l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 2-.9l.3-1.6h3l.3 1.6a8 8 0 0 1 2 .9l1.5-.6 1.5 2.6-1.2 1a8 8 0 0 1 0 2z"/></svg><span>Настройки</span></button>
+ </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================
+   SCHOOL. — 6Г
+   ПОЛНАЯ СИСТЕМА ПЕРСОНАЛИЗАЦИИ
+================================= */
+
+const schedule={
+ 1:[
+  {n:1,s:"Разговоры о важном",r:"5"},
+  {n:2,s:"Математика",r:"20"},
+  {n:3,s:"Русский язык",r:"25"},
+  {n:4,s:"Английский язык",r:"41/40"},
+  {n:5,s:"Литература",r:"13"},
+  {n:6,s:"ИЗО",r:"4"}
+ ],
+ 2:[
+  {n:0,s:"История",r:"5"},
+  {n:1,s:"Музыка",r:"51"},
+  {n:2,s:"Литература",r:"13"},
+  {n:3,s:"Биология",r:"13"},
+  {n:4,s:"Математика",r:"20"},
+  {n:5,s:"Русский язык",r:"25"},
+  {n:6,s:"География",r:"24"}
+ ],
+ 3:[
+  {n:0,s:"Математика",r:"20"},
+  {n:1,s:"История",r:"5"},
+  {n:2,s:"Родной язык",r:"22"},
+  {n:3,s:"Физкультура",r:"41/40"},
+  {n:4,s:"Английский язык",r:"41/40"},
+  {n:5,s:"Русский язык",r:"25"}
+ ],
+ 4:[
+  {n:0,s:"Математика",r:"20"},
+  {n:1,s:"Россия — мои горизонты",r:"5"},
+  {n:2,s:"Труд",r:"—"},
+  {n:3,s:"Труд",r:"—"},
+  {n:4,s:"Биология",r:"13"},
+  {n:5,s:"Русский язык",r:"25"},
+  {n:6,s:"Английский язык",r:"40/41"}
+ ],
+ 5:[
+  {n:0,s:"Математика",r:"37"},
+  {n:1,s:"История",r:"5"},
+  {n:2,s:"Физкультура",r:"—"},
+  {n:3,s:"Русский язык",r:"25"},
+  {n:4,s:"Литература",r:"13"},
+  {n:5,s:"Родная литература",r:"13"}
+ ],
+ 0:[],6:[]
+};
+
+const times={
+ 0:["12:10","12:50"],
+ 1:["12:55","13:35"],
+ 2:["13:45","14:25"],
+ 3:["14:40","15:20"],
+ 4:["15:35","16:15"],
+ 5:["16:20","17:00"],
+ 6:["17:05","17:45"],
+ 7:["17:50","18:30"]
+};
+
+const dayNames=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const shortNames=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const $=id=>document.getElementById(id);
+
+const defaults={
+ theme:"light",
+ accent:"#394be8",
+ iconStyle:"outline",
+ hideIcons:false,
+ animations:true,
+ spring:true,
+ cards:true,
+ motion:"normal",
+ effects:60,
+ density:"normal",
+ font:100,
+ radius:19,
+ compactNav:false
+};
+
+let settings={...defaults,...JSON.parse(localStorage.getItem("school-appearance")||"{}")};
+let completed=JSON.parse(localStorage.getItem("school-progress")||"{}");
+let selectedDay=new Date().getDay();
+let currentPage="home";
+
+function saveSettings(){
+ localStorage.setItem("school-appearance",JSON.stringify(settings));
+}
+
+function saveProgress(){
+ localStorage.setItem("school-progress",JSON.stringify(completed));
+}
+
+/* ТЕМЫ */
+
+const themes={
+ light:{bg:"#f5f5f2",paper:"#ffffff",paper2:"#efefed",ink:"#191a20",muted:"#92939b",line:"#e9e9e6",accent:"#394be8",soft:"#eef0ff"},
+ dark:{bg:"#151620",paper:"#20212e",paper2:"#2b2c3a",ink:"#f4f3fa",muted:"#a2a3b4",line:"#333443",accent:"#a18bff",soft:"#302b4c"},
+ warm:{bg:"#f1ebe3",paper:"#fffaf4",paper2:"#eee4d9",ink:"#30271f",muted:"#998b7e",line:"#e6dbce",accent:"#b56f4c",soft:"#f4e3d8"},
+ ocean:{bg:"#e9f3f4",paper:"#ffffff",paper2:"#e0ebed",ink:"#173538",muted:"#779092",line:"#d7e5e6",accent:"#168c91",soft:"#dceff0"}
+};
+
+function hexRgb(hex){
+ const n=parseInt(hex.replace("#",""),16);
+ return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function mixColor(hex,amount){
+ const [r,g,b]=hexRgb(hex);
+ const mix=x=>Math.round(x+(255-x)*amount);
+ return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
+}
+
+function applyAppearance(){
+ const theme=themes[settings.theme]||themes.light;
+ const root=document.documentElement;
+ const accent=settings.accent||theme.accent;
+
+ root.style.setProperty("--bg",theme.bg);
+ root.style.setProperty("--paper",theme.paper);
+ root.style.setProperty("--paper2",theme.paper2);
+ root.style.setProperty("--ink",theme.ink);
+ root.style.setProperty("--muted",theme.muted);
+ root.style.setProperty("--line",theme.line);
+ root.style.setProperty("--accent",accent);
+ root.style.setProperty("--accentSoft",mixColor(accent,.90));
+ root.style.setProperty("--radius",settings.radius+"px");
+ root.style.setProperty("--fontScale",settings.font/100);
+
+ document.body.classList.toggle("animations-off",!settings.animations);
+ document.body.classList.toggle("motion-off",!settings.animations);
+ document.body.classList.toggle("motion-fast",settings.motion==="fast");
+ document.body.classList.toggle("motion-soft",settings.motion==="soft");
+ document.body.classList.toggle("motion-luxury",settings.motion==="luxury");
+ document.body.classList.toggle("icons-filled",settings.iconStyle==="filled");
+ document.body.classList.toggle("icons-minimal",settings.iconStyle==="minimal");
+ document.body.classList.toggle("hide-icons",settings.hideIcons);
+
+ document.body.classList.toggle("no-spring",!settings.spring);
+ document.body.classList.toggle("no-card-animation",!settings.cards);
+
+ const pad=settings.density==="compact"?9:settings.density==="comfortable"?19:14;
+ root.style.setProperty("--cardPad",pad+"px");
+
+ const nav=document.querySelector(".bottom");
+ nav.style.padding=settings.compactNav?
+  "5px 14px calc(5px + env(safe-area-inset-bottom))":
+  "9px 14px calc(9px + env(safe-area-inset-bottom))";
+
+ document.querySelectorAll(".theme-option").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.theme===settings.theme);
+ });
+ document.querySelectorAll(".color-option").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.color.toLowerCase()===accent.toLowerCase());
+ });
+
+ $("customColor").value=accent;
+ $("animationsSwitch").classList.toggle("on",settings.animations);
+ $("springSwitch").classList.toggle("on",settings.spring);
+ $("cardsSwitch").classList.toggle("on",settings.cards);
+ $("hideIcons").classList.toggle("on",settings.hideIcons);
+ $("compactNav").classList.toggle("on",settings.compactNav);
+
+ setSegment("iconStyle",settings.iconStyle);
+ setSegment("motionSpeed",settings.motion);
+ setSegment("density",settings.density);
+
+ $("effectRange").value=settings.effects;
+ $("effectValue").textContent=settings.effects+"%";
+ $("fontRange").value=settings.font;
+ $("fontValue").textContent=settings.font+"%";
+ $("radiusRange").value=settings.radius;
+ $("radiusValue").textContent=settings.radius+"px";
+
+ $("heroProgress").style.opacity=.3+settings.effects/100*.7;
+}
+
+/* НАСТРОЙКИ */
+
+function setSegment(id,value){
+ $(id).querySelectorAll("button").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.value===value);
+ });
+}
+
+document.querySelectorAll(".theme-option").forEach(btn=>{
+ btn.onclick=()=>{
+  settings.theme=btn.dataset.theme;
+  settings.accent=themes[settings.theme].accent;
+  saveSettings();
+  applyAppearance();
+  showToast("Тема изменена");
+ };
+});
+
+document.querySelectorAll(".color-option").forEach(btn=>{
+ btn.onclick=()=>{
+  settings.accent=btn.dataset.color;
+  saveSettings();
+  applyAppearance();
+  showToast("Цвет обновлён");
+ };
+});
+
+$("customColor").oninput=e=>{
+ settings.accent=e.target.value;
+ saveSettings();
+ applyAppearance();
+};
+
+$("iconStyle").onclick=e=>{
+ const b=e.target.closest("button[data-value]");
+ if(!b)return;
+ settings.iconStyle=b.dataset.value;
+ saveSettings();applyAppearance();
+};
+
+$("motionSpeed").onclick=e=>{
+ const b=e.target.closest("button[data-value]");
+ if(!b)return;
+ settings.motion=b.dataset.value;
+ saveSettings();applyAppearance();
+};
+
+$("density").onclick=e=>{
+ const b=e.target.closest("button[data-value]");
+ if(!b)return;
+ settings.density=b.dataset.value;
+ saveSettings();applyAppearance();
+};
+
+function switchSetting(id,key){
+ $(id).onclick=()=>{
+  settings[key]=!settings[key];
+  saveSettings();applyAppearance();
+  showToast(settings[key]?"Включено":"Выключено");
+ };
+}
+
+switchSetting("animationsSwitch","animations");
+switchSetting("springSwitch","spring");
+switchSetting("cardsSwitch","cards");
+switchSetting("hideIcons","hideIcons");
+switchSetting("compactNav","compactNav");
+
+$("effectRange").oninput=e=>{
+ settings.effects=Number(e.target.value);
+ $("effectValue").textContent=settings.effects+"%";
+ saveSettings();applyAppearance();
+};
+$("fontRange").oninput=e=>{
+ settings.font=Number(e.target.value);
+ $("fontValue").textContent=settings.font+"%";
+ saveSettings();applyAppearance();
+};
+$("radiusRange").oninput=e=>{
+ settings.radius=Number(e.target.value);
+ $("radiusValue").textContent=settings.radius+"px";
+ saveSettings();applyAppearance();
+};
+
+$("resetAppearance").onclick=()=>{
+ settings={...defaults};
+ saveSettings();
+ applyAppearance();
+ showToast("Стандартное оформление восстановлено");
+};
+
+$("resetProgress").onclick=()=>{
+ if(confirm("Удалить все отметки выполненных уроков?")){
+  completed={};
+  saveProgress();
+  renderAll();
+  showToast("Отметки удалены");
+ }
+};
+
+/* РАСПИСАНИЕ */
+
+function parseTime(value){
+ const [h,m]=value.split(":").map(Number);
+ const d=new Date();
+ d.setHours(h,m,0,0);
+ return d.getTime();
+}
+
+function fmtLeft(ms){
+ if(ms<=0)return "00:00";
+ const sec=Math.floor(ms/1000);
+ const h=Math.floor(sec/3600);
+ const m=Math.floor(sec%3600/60);
+ const s=sec%60;
+ if(h)return h+"ч "+String(m).padStart(2,"0")+"м";
+ return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function stateFor(day,now){
+ const list=schedule[day]||[];
+ for(const l of list){
+  const start=parseTime(times[l.n][0]),end=parseTime(times[l.n][1]);
+  if(now>=start&&now<end)return {type:"now",lesson:l,start,end};
+ }
+ for(const l of list){
+  const start=parseTime(times[l.n][0]);
+  if(now<start)return {type:"next",lesson:l,start};
+ }
+ return {type:"finished"};
+}
+
+function done(day,l){return !!completed[day+"_"+l.n]}
+
+function toggleLesson(day,n){
+ const l=schedule[day].find(x=>x.n===n);
+ if(!l)return;
+ const key=day+"_"+n;
+ if(completed[key])delete completed[key];
+ else completed[key]=true;
+ saveProgress();
+ renderAll();
+ showToast(completed[key]?"Урок отмечен ✓":"Отметка снята");
+}
+
+function lessonHTML(day,l){
+ const now=Date.now();
+ const start=parseTime(times[l.n][0]),end=parseTime(times[l.n][1]);
+ const active=now>=start&&now<end;
+ const isDone=done(day,l);
+
+ return `<div class="lesson ${active?"current":""} ${isDone?"done":""}">
+ <div class="timeline-node"><div class="node-circle"></div></div>
+ <div class="lesson-card">
+  <div class="number">${l.n===0?"0":l.n}</div>
+  <div class="lesson-content">
+   <div class="lesson-name">${l.s}</div>
+   <div class="lesson-meta">
+    <svg viewBox="0 0 24 24"><path d="M4 21V4h16v17M8 8h3m2 0h3m-8 5h3m2 0h3M9 21v-4h6v4"/></svg>
+    ${l.r==="—"?"Кабинет не указан":"Кабинет "+l.r}
+    ${active?'<span class="lesson-status">СЕЙЧАС</span>':""}
+   </div>
+  </div>
+  <div class="lesson-time">${times[l.n][0]}<br>${times[l.n][1]}</div>
+  <button class="check-btn" onclick="toggleLesson(${day},${l.n})" aria-label="Отметить урок">
+   ${isDone?'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>':""}
+  </button>
+ </div></div>`;
+}
+
+function renderHome(){
+ const now=new Date(),day=now.getDay(),list=schedule[day]||[];
+ const state=stateFor(day,now.getTime());
+ $("dateTitle").textContent=dayNames[day]+", "+now.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+ $("lessonTotal").textContent=list.length;
+ const completedCount=list.filter(l=>done(day,l)).length;
+ $("doneTotal").textContent=(list.length?Math.round(completedCount/list.length*100):0)+"%";
+
+ let title,label,room,count,countLabel,status,progress=0;
+ if(state.type==="now"){
+  title=state.lesson.s;label="ТЕКУЩИЙ УРОК";
+  room="Кабинет "+state.lesson.r;
+  count=fmtLeft(state.end-now.getTime());countLabel="ДО ЗВОНКА";
+  status="ИДЁТ ЗАНЯТИЕ";
+  progress=(now.getTime()-state.start)/(state.end-state.start)*100;
+ }else if(state.type==="next"){
+  title=state.lesson.s;label="СЛЕДУЮЩИЙ УРОК";
+  room="Кабинет "+state.lesson.r;
+  count=fmtLeft(state.start-now.getTime());countLabel="ДО НАЧАЛА";
+  status="СКОРО НАЧНЁТСЯ";
+ }else if(!list.length){
+  title="Свободный день";label="СЕГОДНЯ НЕТ УРОКОВ";
+  room="Время отдохнуть";count="✦";countLabel="ВЫХОДНОЙ";status="ОТДЫХ";
+ }else{
+  title="Все уроки окончены";label="ШКОЛЬНЫЙ ДЕНЬ ЗАВЕРШЁН";
+  room="Можно отдыхать";count="✓";countLabel="ГОТОВО";status="ДЕНЬ ЗАВЕРШЁН";progress=100;
+ }
+ $("heroSubject").textContent=title;
+ $("heroLabel").textContent=label;
+ $("heroRoom").textContent=room;
+ $("countdown").textContent=count;
+ $("countdownLabel").textContent=countLabel;
+ $("heroStatus").textContent=status;
+ $("heroProgress").style.width=progress+"%";
+
+ $("todayTimeline").innerHTML=list.length?
+  list.map(l=>lessonHTML(day,l)).join(""):
+  '<div class="empty"><div class="empty-icon">✦</div><strong>Сегодня можно отдохнуть</strong><p>Занятий по расписанию нет.</p></div>';
+}
+
+function renderWeek(){
+ const today=new Date().getDay();
+ const monday=new Date();
+ monday.setDate(monday.getDate()-(today+6)%7);
+ $("daySelector").innerHTML=[1,2,3,4,5].map(day=>{
+  const d=new Date(monday);d.setDate(monday.getDate()+day-1);
+  return `<button class="day-btn ${selectedDay===day?"selected":""}" data-day="${day}">
+   <span class="day-name">${shortNames[day]}</span><span class="day-date">${d.getDate()}</span>
+  </button>`;
+ }).join("");
+
+ document.querySelectorAll(".day-btn").forEach(b=>{
+  b.onclick=()=>{selectedDay=Number(b.dataset.day);renderWeek()};
+ });
+
+ const list=schedule[selectedDay]||[];
+ const completedCount=list.filter(l=>done(selectedDay,l)).length;
+ $("selectedDayTitle").textContent=dayNames[selectedDay];
+ $("selectedDaySubtitle").textContent=completedCount+" из "+list.length+" уроков выполнено";
+ $("selectedDayCount").textContent=list.length;
+ $("weekTimeline").innerHTML=list.length?
+  list.map(l=>lessonHTML(selectedDay,l)).join(""):
+  '<div class="empty"><div class="empty-icon">✦</div><strong>Занятий нет</strong><p>На этот день уроки не назначены.</p></div>';
+}
+
+function renderBells(){
+ $("bellList").innerHTML=Object.entries(times).map(([n,t])=>`
+  <div class="bell-row"><div class="bell-index">${n}</div>
+   <div class="bell-details"><div class="bell-title">${n==="0"?"Нулевой урок":"Урок "+n}</div><div class="bell-sub">Начало — окончание</div></div>
+   <div class="bell-time">${t[0]} — ${t[1]}</div>
+  </div>`).join("");
+
+ $("breakList").innerHTML=Array.from({length:7},(_,i)=>{
+  const duration=(parseTime(times[i+1][0])-parseTime(times[i][1]))/60000;
+  return `<div class="break-row"><div><div class="break-name">Перемена ${i+1}</div><div class="break-time">${times[i][1]} — ${times[i+1][0]}</div></div><div class="break-duration">${duration} мин</div></div>`;
+ }).join("");
+}
+
+/* НАВИГАЦИЯ */
+
+function navigate(page){
+ if(currentPage===page)return;
+ currentPage=page;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ $(page).classList.add("active");
+ if(page==="home")renderHome();
+ if(page==="week")renderWeek();
+ if(page==="bells")renderBells();
+ window.scrollTo({top:0,behavior:settings.animations?"smooth":"auto"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+
+function showToast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),1900);
+}
+
+/* ЗАПУСК */
+
+applyAppearance();
+renderBells();
+renderAll();
+setInterval(()=>{
+ if(currentPage==="home")renderHome();
+},1000);
+</script>
+</body>
+</html>
