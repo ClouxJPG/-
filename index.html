@@ -8,11 +8,9 @@
 <style>
 :root{
  --bg:#f5f5f2;--paper:#fff;--paper2:#efefed;--ink:#191a20;
- --muted:#747681;--line:#e4e4e1;--accent:#394be8;
- --soft:#e9ebfc;--onAccent:#fff;--good:#b7ef83;
- --radius:19px;--pad:14px;--scale:1;--fx:.6;
- --duration:.35s;--ease:cubic-bezier(.22,1,.36,1);
- --shadow:0 6px 24px rgba(25,28,45,.05);
+ --muted:#747681;--line:#e4e4e1;--accent:#394be8;--soft:#e9ebfc;
+ --onAccent:#fff;--good:#b7ef83;--radius:19px;--pad:14px;--scale:1;
+ --fx:.6;--duration:.35s;--ease:cubic-bezier(.22,1,.36,1);
  color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -23,50 +21,62 @@ body{
  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  font-size:calc(14px * var(--scale));-webkit-tap-highlight-color:transparent;
 }
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.app{position:relative;z-index:2;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 18px calc(92px + env(safe-area-inset-bottom))}
-.topbar{height:74px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--accent);color:var(--onAccent);border-radius:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px
+}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#winterSky{position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),
+ radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.app{position:relative;z-index:2;max-width:650px;margin:auto;
+ padding:env(safe-area-inset-top) 18px calc(92px + env(safe-area-inset-bottom))}
+.topbar,.logo,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,
+.hero-next,.mini-top,.setting,.setting-left,.break-row,.range-row,.bell-row{
+ display:flex;align-items:center;gap:10px
+}
+.topbar,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,
+.hero-next,.mini-top,.setting,.break-row{justify-content:space-between}
+.topbar{height:74px}
+.logo-mark{width:39px;height:39px;display:grid;place-items:center;
+ background:var(--accent);color:var(--onAccent);border-radius:13px}
 .logo-name{font-size:19px;font-weight:850;letter-spacing:-1px;line-height:1.1}
 .logo-name span{color:var(--accent)}
 .logo-sub,.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.2px;color:var(--muted)}
 .logo-sub{font-size:8px;margin-top:3px}
-.avatar{width:39px;height:39px;border-radius:13px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px}
+.avatar{width:39px;height:39px;border-radius:13px;background:var(--ink);
+ color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px}
 .page{display:none}
 .page.active{display:block;animation:enter var(--duration) var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{box-shadow:0 0 0 5px transparent}0%,100%{box-shadow:0 0 0 2px #b7ef8340}}
-@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.date-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 17px}
-.date-title,.page-title{font-size:clamp(22px,6vw,29px);font-weight:800;letter-spacing:-1.1px;line-height:1.15;margin:5px 0 0}
+.date-row{margin:12px 0 17px}
+.date-title,.page-title{font-size:clamp(22px,6vw,29px);font-weight:800;
+ letter-spacing:-1.1px;line-height:1.15;margin:5px 0 0}
 .page-title{margin:15px 0 6px}
-.chip{background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:10px;font-weight:750;white-space:nowrap}
+.chip{background:var(--paper2);border-radius:10px;padding:8px 10px;
+ font-size:10px;font-weight:750;white-space:nowrap}
 .sub{font-size:12px;color:var(--muted);line-height:1.5}
-.hero{
- background:var(--accent);color:var(--onAccent);border-radius:calc(var(--radius) + 6px);
- padding:21px;position:relative;overflow:hidden;
- box-shadow:0 9px 25px color-mix(in srgb,var(--accent) calc(var(--fx)*25%),transparent);
-}
-.hero:before{
- content:"";position:absolute;width:190px;height:190px;right:-75px;top:-115px;
- border:1px solid currentColor;opacity:.13;border-radius:50%;
- box-shadow:0 0 0 25px currentColor,0 0 0 50px currentColor;pointer-events:none
-}
+.hero{background:var(--accent);color:var(--onAccent);
+ border-radius:calc(var(--radius) + 6px);padding:21px;position:relative;
+ box-shadow:0 9px 25px color-mix(in srgb,var(--accent) calc(var(--fx)*25%),transparent)}
+.hero:before{content:"";position:absolute;width:190px;height:190px;right:0;top:0;
+ border:1px solid currentColor;opacity:.10;border-radius:50%;pointer-events:none}
 .hero>*{position:relative}
-.hero-top,.hero-bottom,.hero-progress-info,.hero-next{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .live{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
 .hero-icon{width:34px;height:34px;border:1px solid currentColor;border-radius:11px;display:grid;place-items:center;opacity:.8}
 .hero-label{font-size:10px;font-weight:750;letter-spacing:1px;opacity:.8;margin-top:18px}
-.hero-subject{font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;margin-top:5px;overflow-wrap:anywhere}
+.hero-subject{font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:-1.2px;
+ line-height:1.12;margin-top:5px;overflow-wrap:anywhere}
 .hero-bottom{margin-top:16px;align-items:end}
 .hero-room{font-size:12px;opacity:.85;line-height:1.4}
 .hero-count{text-align:right;flex-shrink:0}
-.hero-count strong{display:block;font-size:clamp(18px,5vw,27px);font-weight:750;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.1}
+.hero-count strong{display:block;font-size:clamp(18px,5vw,27px);font-weight:750;
+ letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.1}
 .hero-count span{font-size:10px;opacity:.85}
 .hero-progress,.live-track{height:6px;border-radius:20px;overflow:hidden}
 .hero-progress{background:color-mix(in srgb,currentColor 22%,transparent);margin-top:17px}
@@ -78,47 +88,43 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .hero-next-name{font-size:13px;font-weight:750;margin-top:4px}
 .hero-next-time{font-size:12px;font-weight:700;white-space:nowrap}
 .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.mini-card,.lesson-card,.bell-row,.settings-group,.theme-option,.setting-preview,.empty{
+.mini-card,.lesson-card,.bell-row,.settings-group,.theme-option,.setting-preview,.empty,.calc-panel{
  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)
 }
 .mini-card{padding:14px}
-.mini-top{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.5px}
+.mini-top{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.5px}
 .mini-top svg{width:17px;height:17px}
 .mini-value{font-size:26px;font-weight:800;letter-spacing:-1px;margin-top:6px}
 .mini-bottom{font-size:11px;color:var(--muted)}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;gap:8px}
+.section-title{margin:24px 0 12px}
 .section-title h2{font-size:18px;letter-spacing:-.5px;margin:0}
 .section-action{color:var(--accent);font-weight:750;font-size:12px;padding:9px 4px}
-.timeline{display:flex;flex-direction:column;gap:8px}
+.timeline,.bell-list{display:flex;flex-direction:column;gap:10px}
 .lesson{display:flex;gap:9px;align-items:stretch}
-.lesson.appear{animation:cardIn var(--duration) var(--ease) both;animation-delay:var(--delay,0s)}
+.lesson.appear{animation:enter var(--duration) var(--ease) both;animation-delay:var(--delay,0s)}
 .node{width:17px;position:relative;display:grid;place-items:center;flex-shrink:0}
-.node:before{content:"";position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--line)}
+.node:before{content:"";position:absolute;top:-10px;bottom:-10px;width:1px;background:var(--line)}
 .lesson:first-child .node:before{top:50%}
 .lesson:last-child .node:before{bottom:50%}
 .node:after{content:"";width:9px;height:9px;background:var(--muted);border:3px solid var(--bg);border-radius:50%;z-index:1}
 .lesson.current .node:after{background:var(--accent);box-shadow:0 0 0 2px var(--soft)}
 .lesson.done .node:after{background:#75b454}
-.lesson-card{flex:1;min-width:0;padding:var(--pad);display:grid;grid-template-columns:32px minmax(0,1fr) 34px;gap:8px 10px;align-items:center}
-.lesson.current .lesson-card{
- border-color:var(--accent);background:color-mix(in srgb,var(--soft) 40%,var(--paper));
- box-shadow:0 3px 15px color-mix(in srgb,var(--accent) calc(var(--fx)*18%),transparent)
-}
+.lesson-card{flex:1;min-width:0;padding:var(--pad);display:grid;
+ grid-template-columns:32px minmax(0,1fr) 34px;gap:8px 10px;align-items:center}
+.lesson.current .lesson-card{border-color:var(--accent);background:color-mix(in srgb,var(--soft) 40%,var(--paper))}
 .lesson.next .lesson-card{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .number,.bell-index{display:grid;place-items:center;background:var(--paper2);border-radius:10px;font-size:12px;font-weight:800;width:32px;height:32px}
 .lesson.current .number{background:var(--accent);color:var(--onAccent)}
 .lesson-name{font-weight:750;font-size:calc(14px * var(--scale));line-height:1.3;overflow-wrap:anywhere}
-.lesson-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.lesson-meta,.lesson-time{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
 .lesson-status{color:var(--accent);font-weight:750;font-size:10px}
-.lesson-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px}
 .check-btn{width:34px;height:34px;display:grid;place-items:center;background:var(--paper2);border-radius:10px}
-.check-btn svg{width:17px;height:17px}
 .check-btn[aria-pressed=true]{background:var(--good);color:#28441d}
 .lesson.done .lesson-name{text-decoration:line-through;color:var(--muted)}
 .lesson-live{grid-column:1/-1;padding-top:7px;border-top:1px solid var(--line)}
 .live-track{height:4px;background:var(--paper2)}
 .live-track>div{background:var(--accent)}
-.live-info{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.live-info{display:flex;justify-content:space-between;font-size:10px;color:var(--accent);font-weight:700;margin-bottom:6px}
 .empty{text-align:center;padding:25px 15px}
 .empty strong{display:block;font-size:15px}
 .empty p{font-size:12px;color:var(--muted);margin:7px 0 0}
@@ -127,17 +133,14 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .day-name{display:block;font-size:11px;color:var(--muted);font-weight:700}
 .day-date{display:block;font-size:20px;font-weight:800;margin-top:3px}
 .day-btn.selected{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}
-.day-btn.selected .day-name{color:inherit;opacity:.8}
+.day-btn.selected .day-name{color:inherit}
 .day-btn.today:after{content:"";position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
 .day-summary{background:var(--soft);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.day-summary strong{font-size:14px}
 .day-summary span{font-size:11px;color:var(--muted)}
 .bell-intro{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:20px;margin-top:18px}
-.bell-intro .eyebrow{color:inherit;opacity:.65}
 .bell-intro h2{font-size:26px;margin:8px 0 4px;letter-spacing:-1px}
 .bell-intro p{font-size:12px;opacity:.7;margin:0}
-.bell-list{display:flex;flex-direction:column;gap:8px}
-.bell-row{display:flex;align-items:center;gap:12px;padding:13px}
+.bell-row{padding:13px;gap:12px}
 .bell-details{flex:1}
 .bell-title,.break-name{font-size:13px;font-weight:750}
 .bell-sub,.break-time{font-size:11px;color:var(--muted);margin-top:3px}
@@ -147,13 +150,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .settings-section-title{font-size:15px;font-weight:800;margin-bottom:11px;display:flex;align-items:center;gap:8px}
 .settings-section-title svg{color:var(--accent);width:18px;height:18px}
 .settings-group{padding:3px 14px}
-.setting,.break-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.setting,.break-row{padding:13px 0;border-bottom:1px solid var(--line)}
 .setting:last-child,.break-row:last-child,.setting-block:last-child{border-bottom:0}
-.setting-left{display:flex;align-items:center;gap:10px;min-width:0}
+.setting-left{min-width:0}
 .setting-icon{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.setting-icon svg{width:17px;height:17px}
 .setting-label{font-size:13px;font-weight:750}
-.setting-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.setting-desc,.info-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 .switch{width:44px;height:26px;padding:3px;border-radius:20px;background:#a5a6af;flex-shrink:0}
 .switch:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform var(--duration) var(--ease)}
 .switch.on{background:var(--accent)}
@@ -176,90 +178,31 @@ input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
 .setting-block{padding:14px 0;border-bottom:1px solid var(--line)}
 .segmented{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:12px;margin-top:9px}
 .segmented button{flex:1;min-width:0;border-radius:9px;padding:9px 2px;font-size:10px;font-weight:750;color:var(--muted)}
-.segmented button.selected{background:var(--paper);color:var(--accent);box-shadow:0 2px 7px #0000000c}
-.range-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.segmented button.selected{background:var(--paper);color:var(--accent);box-shadow:0 2px 7px #0001}
+.range-row{margin-top:8px;gap:12px}
 .range-row input{width:100%;min-width:0;accent-color:var(--accent)}
-.range-value{font-size:11px;font-weight:750;color:var(--accent);min-width:40px;text-align:right}
-.break-duration{background:var(--soft);color:var(--accent);padding:5px 8px;border-radius:8px;font-size:11px;font-weight:750}
-.setting-preview{padding:14px}
-.preview-card{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}
+.range-value{font-size:11px;font-weight:750;color:var(--accent);min-width:45px;text-align:right}
 .action-btn{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;font-size:12px;font-weight:750;margin-top:8px}
 .action-btn.danger{color:#d34a4a}
-.info-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;
+ background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);
+ padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .nav{max-width:510px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);padding:3px 1px}
-.nav-btn .nav-icon{display:grid;place-items:center;width:43px;height:27px;border-radius:10px}
+.nav-icon{display:grid;place-items:center;width:43px;height:27px;border-radius:10px}
 .nav-btn span:last-child{font-size:10px;font-weight:750}
 .nav-btn.active{color:var(--accent)}
 .nav-btn.active .nav-icon{background:var(--soft)}
-.toast{position:fixed;z-index:50;bottom:calc(83px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast{position:fixed;z-index:50;bottom:calc(83px + env(safe-area-inset-bottom));left:50%;
+ transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;
+ padding:11px 16px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;
+ transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-body.motion-fast{--duration:.18s}
-body.motion-soft{--duration:.55s}
-body.motion-luxury{--duration:.75s}
-body.animations-off *,body.animations-off *:before,body.animations-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-body.no-card-animation .lesson{animation:none!important}
-body.hide-icons .setting-icon,body.hide-icons .hero-icon,body.hide-icons .mini-top svg,body.hide-icons .settings-section-title svg{display:none}
-body.icons-minimal svg{stroke-width:1.3}
-body.icons-filled .nav-btn svg{stroke-width:2.8}
-body.compact-density{--pad:9px}
-body.comfortable-density{--pad:20px}
-body.compact-nav .bottom{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
-body.compact-nav .nav-btn{gap:0}
-body.compact-nav .nav-btn .nav-icon{height:23px}
-body:not(.no-spring) button:active{transform:scale(.96)}
-body:not(.animations-off) button{transition:background var(--duration),transform var(--duration) var(--ease),border-color var(--duration)}
-/* НОВОГОДНИЙ ДЕКОР */
-#holidaySky{
- position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
- background:radial-gradient(ellipse at 12% 0%,#a7c7ed55,transparent 55%),
- radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%);
-}
-#snowCanvas{position:fixed;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
-#garland{
- position:relative;height:45px;margin:0 -18px -3px;
- pointer-events:none;overflow:hidden;
-}
-#garland svg{width:100%;height:100%;display:block;overflow:visible}
-.bulb{animation:glow 2.4s ease-in-out infinite alternate;animation-delay:var(--delay)}
-@keyframes glow{from{opacity:.55}to{opacity:1;filter:brightness(1.25)}}
-#holidayBanner{
- position:relative;overflow:hidden;border-radius:var(--radius);
- background:linear-gradient(125deg,#102c53,#1d4870 60%,#385c86);
- color:#fff;margin:0 0 16px;padding:16px 14px 13px;
- border:1px solid #ffffff36;box-shadow:0 7px 22px #143b6b22;
-}
-#holidayBanner .winter-art{position:absolute;right:0;top:0;width:42%;height:100%;pointer-events:none}
-#holidayBanner .winter-art svg{width:100%;height:100%;stroke:none}
-#holidayBanner .winter-copy{position:relative;z-index:1}
-.winter-kicker{font-size:9px;letter-spacing:1.6px;color:#c5dfff;font-weight:750}
-.winter-title{font-size:23px;font-weight:800;letter-spacing:-.8px;margin:3px 0 10px}
-.winter-count{display:flex;gap:6px;max-width:300px}
-.winter-unit{min-width:0;flex:1;border:1px solid #ffffff25;background:#ffffff12;border-radius:10px;padding:6px 2px;text-align:center}
-.winter-unit b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.15}
-.winter-unit small{font-size:9px;color:#d4e5fb}
-body.holiday-on .logo-mark{background:linear-gradient(140deg,#16447b,#4277bb)}
-body.holiday-on .avatar{background:#183c65;color:#fff}
-body.holiday-on .hero{background:linear-gradient(125deg,#17447b,#306ba5);color:white}
-body.holiday-on .bottom{background:color-mix(in srgb,var(--bg) 93%,#b4d7ff)}
-body.holiday-on .topbar{height:64px}
-body.animations-off .bulb{animation:none}
-@media(max-width:360px){
- .app{padding-left:12px;padding-right:12px}
- .hero{padding:16px}
- .lesson-card{gap:6px}
- .node{width:12px}
- #garland{margin-left:-12px;margin-right:-12px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
-/* КАЛЬКУЛЯТОР */
-.calc-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px}
+.calc-panel{padding:16px;margin-top:16px}
 .calc-display{min-height:110px;text-align:right;display:flex;flex-direction:column;justify-content:end;overflow-wrap:anywhere;padding:10px 4px 17px}
 #calcExpr{font-size:13px;color:var(--muted);min-height:22px}
-#calcResult{font-size:clamp(30px,9vw,48px);font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.2}
+#calcResult{font-size:clamp(30px,9vw,48px);font-weight:800;letter-spacing:-1.5px;line-height:1.2}
 .calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .calc-key{background:var(--paper2);border-radius:15px;min-height:55px;font-size:21px;font-weight:700}
 .calc-key.op{background:var(--soft);color:var(--accent)}
@@ -267,16 +210,50 @@ body.animations-off .bulb{animation:none}
 .calc-key.fn{font-size:15px;color:var(--muted)}
 .calc-key.zero{grid-column:span 2}
 .calc-history{width:100%;text-align:right;padding:12px 0;border-bottom:1px solid var(--line)}
+body.motion-fast{--duration:.18s}
+body.motion-soft{--duration:.55s}
+body.motion-luxury{--duration:.75s}
+body.animations-off *,body.animations-off *:before,body.animations-off *:after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.no-card-animation .lesson{animation:none!important}
+body.hide-icons .setting-icon,body.hide-icons .hero-icon,body.hide-icons .mini-top svg{display:none}
+body.icons-minimal svg{stroke-width:1.3}
+body.icons-filled .nav-btn svg{stroke-width:2.8}
+body.compact-density{--pad:9px}
+body.comfortable-density{--pad:20px}
+body.compact-nav .bottom{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+body.compact-nav .nav-btn{gap:0}
+body:not(.no-spring) button:active{transform:scale(.97)}
+body:not(.animations-off) button{transition:background var(--duration),transform var(--duration) var(--ease)}
+/* СНЕГ НА КАРТОЧКАХ
+   SVG строится по фактической ширине и радиусу каждой карточки.
+   Декорация не перехватывает нажатия и не обрезается границами карточки. */
+.snow-host{position:relative;overflow:visible}
+.snow-surface{
+ position:absolute;left:0;top:0;width:100%;height:1px;
+ overflow:visible;pointer-events:none;z-index:3;
+}
+.snow-surface svg{position:absolute;left:0;top:0;width:100%;height:1px;
+ overflow:visible;fill:none;stroke:none;pointer-events:none}
+.snow-host.snow-preview{margin:20px 0 8px;padding:22px 14px;background:var(--soft);
+ border:1px solid var(--line);border-radius:var(--radius)}
+.snow-host .snow-surface *{pointer-events:none}
+@media(max-width:360px){
+ .app{padding-left:12px;padding-right:12px}
+ .hero{padding:16px}.lesson-card{gap:6px}.node{width:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<div id="holidaySky" hidden></div>
+<div id="winterSky" hidden></div>
 <canvas id="snowCanvas" aria-hidden="true" hidden></canvas>
 <div class="app">
-<div id="garland" aria-hidden="true" hidden></div>
 <header class="topbar">
  <div class="logo">
-  <div class="logo-mark"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></div>
+  <div class="logo-mark" id="logoMark"></div>
   <div><div class="logo-name">SCHOOL<span>.</span></div><div class="logo-sub">STUDENT PLANNER</div></div>
  </div>
  <div class="avatar">6Г</div>
@@ -286,24 +263,9 @@ body.animations-off .bulb{animation:none}
   <div><div class="eyebrow">ШКОЛЬНЫЙ ДЕНЬ</div><div class="date-title" id="dateTitle"></div></div>
   <div class="chip" id="yearChip"></div>
  </div>
- <div id="holidayBanner" hidden>
-  <div class="winter-art" id="winterArt" aria-hidden="true"></div>
-  <div class="winter-copy">
-   <div class="winter-kicker">ЗИМНИЙ СЕЗОН</div>
-   <div class="winter-title" id="winterTitle">До Нового года</div>
-   <div class="winter-count" id="winterCount">
-    <div class="winter-unit"><b id="cdDays">00</b><small>дней</small></div>
-    <div class="winter-unit"><b id="cdHours">00</b><small>часов</small></div>
-    <div class="winter-unit"><b id="cdMinutes">00</b><small>минут</small></div>
-    <div class="winter-unit"><b id="cdSeconds">00</b><small>секунд</small></div>
-   </div>
-  </div>
- </div>
  <div class="hero">
-  <div class="hero-top">
-   <div class="live"><div class="live-dot" id="liveDot"></div><span id="heroStatus"></span></div>
-   <div class="hero-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l5 3"/></svg></div>
-  </div>
+  <div class="hero-top"><div class="live"><div class="live-dot"></div><span id="heroStatus"></span></div>
+   <div class="hero-icon" id="heroIcon"></div></div>
   <div class="hero-label" id="heroLabel"></div>
   <div class="hero-subject" id="heroSubject"></div>
   <div class="hero-bottom">
@@ -320,14 +282,10 @@ body.animations-off .bulb{animation:none}
   </div>
  </div>
  <div class="mini-grid">
-  <div class="mini-card">
-   <div class="mini-top">УРОКОВ СЕГОДНЯ <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8"/></svg></div>
-   <div class="mini-value" id="lessonTotal"></div><div class="mini-bottom">Учебных занятий</div>
-  </div>
-  <div class="mini-card">
-   <div class="mini-top">ОТМЕЧЕНО <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
-   <div class="mini-value" id="doneTotal"></div><div class="mini-bottom" id="doneCaption"></div>
-  </div>
+  <div class="mini-card"><div class="mini-top">УРОКОВ СЕГОДНЯ</div>
+   <div class="mini-value" id="lessonTotal"></div><div class="mini-bottom">Учебных занятий</div></div>
+  <div class="mini-card"><div class="mini-top">ОТМЕЧЕНО</div>
+   <div class="mini-value" id="doneTotal"></div><div class="mini-bottom" id="doneCaption"></div></div>
  </div>
  <div class="section-title"><h2>Сегодня</h2><button class="section-action" data-go="week">Вся неделя ↗</button></div>
  <div class="timeline" id="todayTimeline"></div>
@@ -344,123 +302,80 @@ body.animations-off .bulb{animation:none}
 </section>
 <section class="page" id="bells">
  <h1 class="page-title">Звонки<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Время начала и окончания занятий.</div>
- <div class="bell-intro"><div class="eyebrow">ШКОЛЬНЫЙ ГРАФИК</div><h2 id="bellRange"></h2><p>Временная сетка учебного дня</p></div>
- <div class="section-title"><h2>Учебные занятия</h2></div>
+ <div class="bell-intro"><div class="eyebrow" style="color:inherit">СЕТКА ЗВОНКОВ</div>
+  <h2 id="bellRange"></h2><p>Расписание уроков и перемен</p></div>
+ <div class="section-title"><h2>Уроки</h2></div>
  <div class="bell-list" id="bellList"></div>
  <div class="section-title"><h2>Перемены</h2></div>
  <div class="settings-group" id="breakList"></div>
 </section>
 <section class="page" id="calc">
  <h1 class="page-title">Калькулятор<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Вычисления, проценты и скобки.</div>
  <div class="calc-panel">
-  <div class="calc-display"><div id="calcExpr"></div><div id="calcResult" aria-live="polite">0</div></div>
+  <div class="calc-display"><div id="calcExpr"></div><div id="calcResult">0</div></div>
   <div class="calc-keys" id="calcKeys"></div>
  </div>
- <div class="section-title"><h2>История</h2><button class="section-action" id="clearCalc">Очистить</button></div>
+ <div class="section-title"><h2>История</h2><button class="section-action" id="clearHistory">Очистить</button></div>
  <div class="settings-group" id="calcHistory"></div>
 </section>
 <section class="page" id="settings">
  <h1 class="page-title">Настройки<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Оформление и поведение интерфейса.</div>
+ <div class="sub">Внешний вид, анимации и зимний декор</div>
  <div class="settings-section">
-  <div class="settings-section-title">🎄 Новогоднее оформление</div>
-  <div class="settings-group">
-   <div id="holidaySettings"></div>
-   <div class="setting-block">
-    <div class="setting-label">Интенсивность снегопада</div>
-    <div class="range-row"><input type="range" min="0" max="100" step="5" id="snowRange" aria-label="Интенсивность снегопада"><span class="range-value" id="snowValue"></span></div>
-   </div>
-   <div class="setting-block">
-    <div class="setting-label">Скорость снега</div>
-    <div class="range-row"><input type="range" min="25" max="200" step="25" id="snowSpeed" aria-label="Скорость снега"><span class="range-value" id="snowSpeedValue"></span></div>
-   </div>
-   <div class="setting-block">
-    <div class="setting-label">Режим гирлянды</div>
-    <div class="segmented" id="garlandMode">
-     <button data-value="steady">Статика</button><button data-value="twinkle">Мерцание</button><button data-value="wave">Волна</button>
-    </div>
-   </div>
-  </div>
- </div>
- <div class="settings-section">
-  <div class="settings-section-title">Темы оформления</div>
+  <div class="settings-section-title">Темы</div>
   <div class="theme-grid" id="themeGrid"></div>
  </div>
  <div class="settings-section">
   <div class="settings-section-title">Цвет акцента</div>
-  <div class="color-grid" id="colorGrid"></div>
-  <label class="custom-color"><input type="color" id="customColor"><span>Свой цвет акцента</span></label>
- </div>
- <div class="settings-section">
-  <div class="settings-section-title">Иконки и оформление</div>
-  <div class="settings-group">
-   <div class="setting-block">
-    <div class="setting-label">Стиль иконок</div>
-    <div class="segmented" id="iconStyle">
-     <button data-value="outline">Контур</button><button data-value="filled">Заливка</button><button data-value="minimal">Тонкие</button>
-    </div>
-   </div>
-   <div id="iconSettings"></div>
+  <div class="settings-group" style="padding:14px">
+   <div class="color-grid" id="colorGrid"></div>
+   <label class="custom-color"><input type="color" id="customColor"> Свой цвет</label>
   </div>
  </div>
  <div class="settings-section">
-  <div class="settings-section-title">Анимации и эффекты</div>
-  <div class="settings-group">
-   <div id="motionSettings"></div>
-   <div class="setting-block">
-    <div class="setting-label">Скорость анимаций</div>
-    <div class="segmented" id="motionSpeed">
-     <button data-value="fast">Быстро</button><button data-value="normal">Норма</button><button data-value="soft">Плавно</button><button data-value="luxury">Медленно</button>
-    </div>
-   </div>
-   <div class="setting-block">
-    <div class="setting-label">Интенсивность эффектов</div>
-    <div class="range-row"><input type="range" min="0" max="100" step="5" id="effectRange" aria-label="Интенсивность эффектов"><span class="range-value" id="effectValue"></span></div>
-   </div>
+  <div class="settings-section-title">❄ Зимнее оформление</div>
+  <div class="settings-group" id="winterSettings"></div>
+  <div class="setting-preview" style="margin-top:12px">
+   <div class="eyebrow">ПРЕДПРОСМОТР</div>
+   <div class="snow-preview" id="snowPreview"><strong>Карточка расписания</strong>
+    <div class="sub">Снег повторяет скругление этой карточки.</div></div>
   </div>
  </div>
  <div class="settings-section">
-  <div class="settings-section-title">Компоновка</div>
-  <div class="settings-group">
-   <div class="setting-block">
-    <div class="setting-label">Плотность расписания</div>
-    <div class="segmented" id="density">
-     <button data-value="compact">Плотно</button><button data-value="normal">Обычно</button><button data-value="comfortable">Свободно</button>
-    </div>
-   </div>
-   <div class="setting-block">
-    <div class="setting-label">Размер текста</div>
-    <div class="range-row"><input type="range" id="fontRange" min="90" max="115" step="5" aria-label="Размер текста"><span class="range-value" id="fontValue"></span></div>
-   </div>
-   <div class="setting-block">
-    <div class="setting-label">Скругление карточек</div>
-    <div class="range-row"><input type="range" id="radiusRange" min="8" max="28" step="2" aria-label="Скругление"><span class="range-value" id="radiusValue"></span></div>
-   </div>
-   <div id="layoutSettings"></div>
-  </div>
+  <div class="settings-section-title">Анимации</div>
+  <div class="settings-group" id="motionSettings"></div>
  </div>
  <div class="settings-section">
-  <div class="settings-section-title">Предпросмотр</div>
-  <div class="setting-preview">
-   <strong>Пример карточки</strong>
-   <div class="preview-card"><strong>Математика</strong><div class="sub">Кабинет 20 · 12:55–13:35</div></div>
-  </div>
+  <div class="settings-section-title">Интерфейс</div>
+  <div class="settings-group" id="layoutSettings"></div>
  </div>
  <div class="settings-section">
-  <div class="settings-section-title">Управление</div>
-  <button class="action-btn" id="resetAppearance">↺ Стандартное оформление</button>
-  <button class="action-btn danger" id="resetProgress">Удалить отметки уроков</button>
-  <div class="info-note">Настройки и отметки сохраняются на этом устройстве. Отметки относятся к повторяющемуся недельному расписанию.</div>
+  <div class="settings-section-title">Данные</div>
+  <button class="action-btn" id="resetAppearance">Сбросить оформление</button>
+  <button class="action-btn danger" id="resetProgress">Сбросить отметки уроков</button>
  </div>
 </section>
 </div>
-<nav class="bottom" aria-label="Навигация"><div class="nav" id="nav"></div></nav>
+<footer class="bottom"><nav class="nav" id="nav"></nav></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
-/* ДАННЫЕ: исходное расписание и звонки */
+const $=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const icons={
+ home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
+ week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18"/>',
+ bells:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
+ calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3 1 2h4l1-2 4 3-1 3 2 2 2 1-1 4-3 1-1 3-4 1-2-2-3 1-3-3 1-3-2-2 1-4 3-1z"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',
+ cards:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/>',
+ motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.sliders}</svg>`;
+$("logoMark").innerHTML=svg("cards");$("heroIcon").innerHTML=svg("bells");
 const schedule={
  1:[{n:1,s:"Разговоры о важном",r:"5"},{n:2,s:"Математика",r:"20"},{n:3,s:"Русский язык",r:"25"},{n:4,s:"Английский язык",r:"41/40"},{n:5,s:"Литература",r:"13"},{n:6,s:"ИЗО",r:"4"}],
  2:[{n:0,s:"История",r:"5"},{n:1,s:"Музыка",r:"51"},{n:2,s:"Литература",r:"13"},{n:3,s:"Биология",r:"13"},{n:4,s:"Математика",r:"20"},{n:5,s:"Русский язык",r:"25"},{n:6,s:"География",r:"24"}],
@@ -469,35 +384,9 @@ const schedule={
  5:[{n:0,s:"Математика",r:"37"},{n:1,s:"История",r:"5"},{n:2,s:"Физкультура",r:"—"},{n:3,s:"Русский язык",r:"25"},{n:4,s:"Литература",r:"13"},{n:5,s:"Родная литература",r:"13"}],
  0:[],6:[]
 };
-const times={
- 0:["12:10","12:50"],1:["12:55","13:35"],2:["13:45","14:25"],
- 3:["14:40","15:20"],4:["15:35","16:15"],5:["16:20","17:00"],
- 6:["17:05","17:45"],7:["17:50","18:30"]
-};
+const times={0:["12:10","12:50"],1:["12:55","13:35"],2:["13:45","14:25"],3:["14:40","15:20"],4:["15:35","16:15"],5:["16:20","17:00"],6:["17:05","17:45"],7:["17:50","18:30"]};
 const days=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
 const short=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
-const $=id=>document.getElementById(id);
-const all=s=>Array.from(document.querySelectorAll(s));
-const icons={
- home:'<path d="m3 10 9-7 9 7v10h-7v-7h-4v7H3z"/>',
- week:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5m10-5v5M3 9h18m-14 4h3m-3 4h3"/>',
- bells:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l5 3"/>',
- calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',
- settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3 1 2h4l1-2 4 3-1 3 2 3 2 1-1 4-3 1-2 3-1-2h-4l-1 2-4-3 1-3-2-3-2-1 1-4 3-1z"/>',
- check:'<path d="m5 12 4 4L19 6"/>',
- sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
- motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
- cards:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/>',
- snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>'
-};
-const svg=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.sliders}</svg>`;
-const defaults={
- theme:"light",accent:"#394be8",iconStyle:"outline",hideIcons:false,
- animations:true,spring:true,cards:true,motion:"normal",effects:60,
- density:"normal",font:100,radius:19,compactNav:false,
- holiday:true,garland:true,trees:true,snow:true,countdown:true,
- snowDensity:60,snowSpeed:100,garlandMode:"wave"
-};
 const themes={
  light:{bg:"#f5f5f2",paper:"#ffffff",paper2:"#efefed",ink:"#191a20",muted:"#747681",line:"#e4e4e1",accent:"#394be8",name:"Minimal Light",desc:"Светлая классика"},
  dark:{bg:"#151620",paper:"#20212e",paper2:"#2b2c3a",ink:"#f4f3fa",muted:"#a2a3b4",line:"#333443",accent:"#a18bff",name:"Midnight",desc:"Тёмная тема"},
@@ -505,202 +394,269 @@ const themes={
  ocean:{bg:"#e9f3f4",paper:"#ffffff",paper2:"#e0ebed",ink:"#173538",muted:"#597477",line:"#d7e5e6",accent:"#168c91",name:"Ocean",desc:"Морская палитра"}
 };
 const colors=[["#394be8","Синий"],["#8955dc","Фиолетовый"],["#e05d86","Розовый"],["#168c91","Бирюзовый"],["#d07837","Оранжевый"],["#518c45","Зелёный"]];
-function readStore(key,fallback){
- try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==="object"?v:fallback}catch{return fallback}
-}
-function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+const defaults={
+ theme:"light",accent:"#394be8",iconStyle:"outline",hideIcons:false,
+ animations:true,spring:true,cards:true,motion:"normal",effects:60,
+ density:"normal",font:100,radius:19,compactNav:false,
+ holiday:true,snow:true,snowDensity:60,snowSpeed:100,
+ snowShape:"mixed",snowSize:100,snowOpacity:75,snowWind:15,snowLayer:"front",
+ snowCaps:true,capDepth:10,capRough:55,capOpacity:100,
+ icicles:true,iceDensity:45,iceLength:32,iceWidth:9,iceOpacity:85,
+ iceColor:"blue",iceDetail:true,iceVariation:70
+};
+function readStore(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:f}catch{return f}}
+function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let settings={...defaults,...readStore("school-appearance",{})};
 if(!themes[settings.theme])settings.theme="light";
-let completed=readStore("school-progress",{});
-let history=readStore("school-calc-history",[]);
+let completed=readStore("school-progress",{}),history=readStore("school-calc-history",[]);
 if(!Array.isArray(history))history=[];
 let selectedDay=new Date().getDay();
 if(selectedDay===0||selectedDay===6)selectedDay=1;
-let currentPage="home",lastDay="",homeKey="",weekKey="",bellKey="",toastTimer;
+let currentPage="home",homeKey="",weekKey="",bellKey="",toastTimer;
 function saveSettings(){writeStore("school-appearance",settings)}
-function saveProgress(){writeStore("school-progress",completed)}
-function showToast(message){
- $("toast").textContent=message;$("toast").classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700);
-}
-function rgb(hex){
- const n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];
-}
-function mix(a,b,t){
- const x=rgb(a),y=rgb(b);
- return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");
-}
+function showToast(s){$("toast").textContent=s;$("toast").classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
+function rgb(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
 function applyAppearance(){
- const theme=themes[settings.theme]||themes.light;
- const accent=/^#[0-9a-f]{6}$/i.test(settings.accent)?settings.accent:theme.accent;
- const [r,g,b]=rgb(accent),lum=r*.299+g*.587+b*.114;
- const vars={...theme,accent,soft:mix(theme.paper,accent,settings.theme==="dark"?.20:.11),
- onAccent:lum>165?"#171821":"#ffffff",radius:settings.radius+"px",
- scale:settings.font/100,fx:settings.effects/100};
+ const t=themes[settings.theme],a=/^#[0-9a-f]{6}$/i.test(settings.accent)?settings.accent:t.accent;
+ const [r,g,b]=rgb(a),lum=r*.299+g*.587+b*.114;
+ const vars={...t,accent:a,soft:mix(t.paper,a,settings.theme==="dark"?.2:.11),
+ onAccent:lum>165?"#171821":"#ffffff",radius:settings.radius+"px",scale:settings.font/100,fx:settings.effects/100};
  delete vars.name;delete vars.desc;
  Object.entries(vars).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));
  const classes={
-  "animations-off":!settings.animations,"no-spring":!settings.spring,
-  "no-card-animation":!settings.cards,"hide-icons":settings.hideIcons,
-  "icons-filled":settings.iconStyle==="filled","icons-minimal":settings.iconStyle==="minimal",
-  "motion-fast":settings.motion==="fast","motion-soft":settings.motion==="soft",
-  "motion-luxury":settings.motion==="luxury","compact-density":settings.density==="compact",
-  "comfortable-density":settings.density==="comfortable","compact-nav":settings.compactNav,
-  "holiday-on":settings.holiday
+ "animations-off":!settings.animations,"no-spring":!settings.spring,"no-card-animation":!settings.cards,
+ "hide-icons":settings.hideIcons,"icons-filled":settings.iconStyle==="filled","icons-minimal":settings.iconStyle==="minimal",
+ "motion-fast":settings.motion==="fast","motion-soft":settings.motion==="soft","motion-luxury":settings.motion==="luxury",
+ "compact-density":settings.density==="compact","comfortable-density":settings.density==="comfortable","compact-nav":settings.compactNav
  };
  Object.entries(classes).forEach(([c,on])=>document.body.classList.toggle(c,!!on));
  document.documentElement.style.colorScheme=settings.theme==="dark"?"dark":"light";
- document.querySelector('meta[name="theme-color"]').content=theme.bg;
- all(".theme-option").forEach(b=>b.classList.toggle("selected",b.dataset.theme===settings.theme));
- all(".color-option").forEach(b=>b.classList.toggle("selected",b.dataset.color===accent.toLowerCase()));
- $("customColor").value=accent;
- all("[data-switch]").forEach(b=>{
-  const on=!!settings[b.dataset.switch];b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on));
- });
- [["iconStyle","iconStyle"],["motionSpeed","motion"],["density","density"],["garlandMode","garlandMode"]].forEach(([id,key])=>{
-  $(id).querySelectorAll("button").forEach(b=>{
-   const on=b.dataset.value===settings[key];b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));
-  });
- });
- [["effectRange","effects","effectValue","%"],["fontRange","font","fontValue","%"],
- ["radiusRange","radius","radiusValue","px"],["snowRange","snowDensity","snowValue","%"],
- ["snowSpeed","snowSpeed","snowSpeedValue","%"]].forEach(([id,key,out,unit])=>{
-  $(id).value=settings[key];$(out).textContent=settings[key]+unit;
- });
- updateHoliday();
+ document.querySelector('meta[name="theme-color"]').content=t.bg;
+ all("[data-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.theme===settings.theme));
+ all("[data-color]").forEach(b=>b.classList.toggle("selected",b.dataset.color===a.toLowerCase()));
+ $("customColor").value=a;
+ all("[data-switch]").forEach(b=>{const on=!!settings[b.dataset.switch];b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on))});
+ all("[data-segment]").forEach(b=>{const on=settings[b.dataset.segment]===b.dataset.value;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});
+ all("[data-range]").forEach(b=>{b.value=settings[b.dataset.range];$(b.id+"Value").textContent=b.value+b.dataset.unit});
+ $("winterSky").hidden=!settings.holiday;
+ updateSnow();queueCaps();
 }
-$("themeGrid").innerHTML=Object.entries(themes).map(([key,t])=>
- `<button class="theme-option" data-theme="${key}"><div class="theme-preview" style="background:${t.bg};--pa:${t.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join("");
+function changeSetting(k,v){settings[k]=v;saveSettings();applyAppearance()}
+function switchRow(k,label,desc,icon="sliders"){
+ return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch" role="switch" data-switch="${k}" aria-label="${label}"></button></div>`;
+}
+function rangeRow(k,label,min,max,step,unit){
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="range-row"><input id="r_${k}" type="range" min="${min}" max="${max}" step="${step}" data-range="${k}" data-unit="${unit}" aria-label="${label}"><span class="range-value" id="r_${k}Value"></span></div></div>`;
+}
+function segment(k,label,options){
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="segmented">${options.map(([v,n])=>`<button data-segment="${k}" data-value="${v}">${n}</button>`).join("")}</div></div>`;
+}
+$("themeGrid").innerHTML=Object.entries(themes).map(([k,t])=>`<button class="theme-option" data-theme="${k}"><div class="theme-preview" style="background:${t.bg};--pa:${t.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join("");
 $("colorGrid").innerHTML=colors.map(([c,n])=>`<button class="color-option" data-color="${c}" style="background:${c}" aria-label="${n}"></button>`).join("");
-function switchRow(key,label,desc,icon){
- return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch" role="switch" data-switch="${key}" aria-label="${label}"></button></div>`;
-}
-$("holidaySettings").innerHTML=[
- ["holiday","Новогодний режим","Включить весь праздничный декор","snow"],
- ["garland","Гирлянды","Цветные лампочки над шапкой","motion"],
- ["trees","Заснеженные ёлки","Декорации на праздничной карточке","cards"],
- ["snow","Снегопад","Детализированные падающие кристаллы","snow"],
- ["countdown","Отсчёт до Нового года","Таймер до 1 января","sliders"]
-].map(x=>switchRow(...x)).join("");
-$("iconSettings").innerHTML=switchRow("hideIcons","Скрыть лишние иконки","Убрать декоративные значки","sliders");
-$("motionSettings").innerHTML=[
- ["animations","Все анимации","Переходы и движение","motion"],
- ["spring","Пружинные эффекты","Мягкое уменьшение при нажатии","sliders"],
- ["cards","Появление карточек","Последовательное появление расписания","cards"]
-].map(x=>switchRow(...x)).join("");
-$("layoutSettings").innerHTML=switchRow("compactNav","Компактная навигация","Меньше пространства снизу","week");
-function changeSetting(key,value){settings[key]=value;saveSettings();applyAppearance()}
+$("winterSettings").innerHTML=
+ switchRow("holiday","Зимний режим","Зимний фон и декор","snow")+
+ switchRow("snowCaps","Снег на карточках","Повторяет реальные углы и ширину","snow")+
+ rangeRow("capDepth","Толщина снежного слоя",2,24,1," px")+
+ rangeRow("capRough","Неровность сугробов",0,100,5,"%")+
+ rangeRow("capOpacity","Плотность цвета снега",30,100,5,"%")+
+ switchRow("icicles","Ледяные сосульки","Разная длина, прозрачный лёд и блики","cards")+
+ rangeRow("iceDensity","Количество сосулек",0,100,5,"%")+
+ rangeRow("iceLength","Максимальная длина",8,70,2," px")+
+ rangeRow("iceWidth","Толщина сосулек",3,18,1," px")+
+ rangeRow("iceVariation","Разброс размеров",0,100,5,"%")+
+ rangeRow("iceOpacity","Прозрачность льда",25,100,5,"%")+
+ segment("iceColor","Цвет льда",[["blue","Голубой"],["clear","Прозрачный"],["frost","Морозный"]])+
+ switchRow("iceDetail","Детали льда","Блики и внутренние трещинки","motion")+
+ switchRow("snow","Снегопад","Падающие снежинки","snow")+
+ segment("snowShape","Форма снежинок",[["dots","Круги"],["crystal","Кристаллы"],["mixed","Смешанная"]])+
+ segment("snowLayer","Слой снегопада",[["back","Фон"],["front","Передний"]])+
+ rangeRow("snowDensity","Количество снежинок",0,150,5,"%")+
+ rangeRow("snowSpeed","Скорость падения",20,200,5,"%")+
+ rangeRow("snowSize","Размер снежинок",40,200,5,"%")+
+ rangeRow("snowOpacity","Непрозрачность",10,100,5,"%")+
+ rangeRow("snowWind","Ветер",0,100,5,"%");
+$("motionSettings").innerHTML=
+ switchRow("animations","Все анимации","Переходы и движение","motion")+
+ switchRow("spring","Пружинные эффекты","Реакция на нажатия")+
+ switchRow("cards","Появление карточек","Последовательное появление расписания","cards")+
+ segment("motion","Скорость анимаций",[["fast","Быстро"],["normal","Обычно"],["soft","Мягко"],["luxury","Плавно"]])+
+ rangeRow("effects","Сила эффектов",0,100,5,"%");
+$("layoutSettings").innerHTML=
+ switchRow("hideIcons","Скрыть лишние иконки","Убрать декоративные значки")+
+ switchRow("compactNav","Компактная навигация","Меньше пространства снизу","week")+
+ segment("iconStyle","Стиль иконок",[["outline","Контур"],["filled","Жирный"],["minimal","Тонкий"]])+
+ segment("density","Плотность",[["compact","Плотно"],["normal","Обычно"],["comfortable","Свободно"]])+
+ rangeRow("font","Размер текста",85,125,5,"%")+
+ rangeRow("radius","Скругление карточек",4,32,1," px");
 $("settings").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.theme){
-  settings.theme=b.dataset.theme;settings.accent=themes[settings.theme].accent;saveSettings();applyAppearance();showToast("Тема изменена");
- }else if(b.dataset.color){changeSetting("accent",b.dataset.color);showToast("Акцент изменён")}
- else if(b.dataset.switch){const key=b.dataset.switch;changeSetting(key,!settings[key])}
- else if(b.dataset.value){
-  const key={iconStyle:"iconStyle",motionSpeed:"motion",density:"density",garlandMode:"garlandMode"}[b.parentElement.id];
-  if(key)changeSetting(key,b.dataset.value);
- }
+ if(b.dataset.theme){settings.theme=b.dataset.theme;settings.accent=themes[settings.theme].accent;saveSettings();applyAppearance();showToast("Тема изменена")}
+ else if(b.dataset.color)changeSetting("accent",b.dataset.color);
+ else if(b.dataset.switch){const k=b.dataset.switch;changeSetting(k,!settings[k])}
+ else if(b.dataset.segment)changeSetting(b.dataset.segment,b.dataset.value);
 });
-$("customColor").addEventListener("input",e=>changeSetting("accent",e.target.value));
-[["effectRange","effects"],["fontRange","font"],["radiusRange","radius"],
- ["snowRange","snowDensity"],["snowSpeed","snowSpeed"]].forEach(([id,key])=>{
- $(id).addEventListener("input",e=>changeSetting(key,+e.target.value));
+$("settings").addEventListener("input",e=>{
+ const b=e.target;if(b.dataset.range)changeSetting(b.dataset.range,Number(b.value));
+ if(b.id==="customColor")changeSetting("accent",b.value);
 });
-$("resetAppearance").onclick=()=>{settings={...defaults};saveSettings();applyAppearance();showToast("Оформление сброшено")};
-$("resetProgress").onclick=()=>{
- if(!confirm("Удалить все отметки выполненных уроков?"))return;
- completed={};saveProgress();refreshLists();showToast("Отметки удалены");
-};
-/* ГИРЛЯНДА: провод, патроны, цветные лампы */
-let garlandWidth=0;
-function drawGarland(){
- const el=$("garland"),w=Math.max(280,Math.round(el.clientWidth||innerWidth));
- if(w===garlandWidth&&el.firstChild)return;
- garlandWidth=w;
- const count=Math.max(10,Math.round(w/27)),step=w/count;
- const colors=["#ff5b73","#ffd36b","#71e7b0","#7bb9ff","#d69aff"];
- const y=x=>7+5*Math.sin(Math.PI*x/w)+3*Math.sin(x/54);
- let bulbs="",wire="";
- for(let i=0;i<=count;i++){
-  const x=i*step,yy=y(x);
-  wire+=(i?" L":"M")+x.toFixed(1)+" "+yy.toFixed(1);
-  if(i===count)continue;
-  const c=colors[i%colors.length],x2=x+step*.48,by=y(x2);
-  const angle=(i%3-1)*9;
-  bulbs+=`<g transform="translate(${x2.toFixed(1)} ${by.toFixed(1)}) rotate(${angle})">
-   <g class="bulb" style="--delay:${(-i*.17).toFixed(2)}s">
-    <ellipse cx="0" cy="13" rx="10" ry="12" fill="${c}" opacity=".16"/>
-    <rect x="-3.3" y="0" width="6.6" height="6" rx="1.5" fill="#435a61"/>
-    <path d="M-4 6 Q-7 11 -3 17 Q0 21 3 17 Q7 11 4 6Z" fill="${c}"/>
-    <ellipse cx="-1.7" cy="9" rx="1.3" ry="2.5" fill="white" opacity=".8"/>
-   </g></g>`;
- }
- el.innerHTML=`<svg viewBox="0 0 ${w} 45" preserveAspectRatio="none">
- <path d="${wire}" fill="none" stroke="#435a61" stroke-width="2.2"/>${bulbs}</svg>`;
+$("resetAppearance").onclick=()=>{if(confirm("Сбросить оформление?")){settings={...defaults};saveSettings();applyAppearance();showToast("Оформление сброшено")}};
+$("resetProgress").onclick=()=>{if(confirm("Снять все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
+/* СНЕЖНЫЕ ШАПКИ И ЛЕДЯНЫЕ СОСУЛЬКИ
+   Геометрия берётся из getComputedStyle, включая реальный радиус.
+   Снег строится вдоль верхнего контура, включая дуги углов.
+   Генератор детерминированный: при обновлении времени снег не прыгает. */
+const NS="http://www.w3.org/2000/svg";
+let capFrame=0,capCounter=0;
+const capSelector=".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.day-summary,.day-btn,.calc-panel,.settings-group,.theme-option,.snow-preview,.empty";
+const capObserver=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>queueCaps()):null;
+const observed=new WeakSet();
+function queueCaps(){
+ if(capFrame)return;
+ capFrame=requestAnimationFrame(()=>{capFrame=0;drawCaps()});
 }
-function setGarlandMode(){
- const bulbs=all("#garland .bulb");
- bulbs.forEach((b,i)=>{
-  b.style.animationName=settings.garlandMode==="steady"||!settings.animations?"none":"glow";
-  b.style.animationDuration=settings.garlandMode==="wave"?"2.1s":(1.5+(i%4)*.35)+"s";
-  b.style.animationDelay=settings.garlandMode==="wave"?(-i*.16)+"s":(-i*.37)+"s";
+function rng(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+function seedFor(el){
+ if(!el.dataset.snowSeed)el.dataset.snowSeed=String(++capCounter*7919+131);
+ return Number(el.dataset.snowSeed);
+}
+function makeSVG(tag,attrs={}){
+ const el=document.createElementNS(NS,tag);
+ Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+ return el;
+}
+function drawCaps(){
+ const enabled=settings.holiday&&(settings.snowCaps||settings.icicles);
+ const hosts=all(capSelector);
+ hosts.forEach(el=>{
+  let layer=Array.from(el.children).find(c=>c.classList.contains("snow-surface"));
+  if(!enabled){
+   if(layer)layer.remove();el.classList.remove("snow-host");return;
+  }
+  if(!observed.has(el)){observed.add(el);if(capObserver)capObserver.observe(el)}
+  const w=el.clientWidth,h=el.clientHeight;
+  if(!w||!h||!el.getClientRects().length)return;
+  el.classList.add("snow-host");
+  const cs=getComputedStyle(el);
+  function radius(v){
+   const parts=v.split(/\s+/);
+   const cv=(s,base)=>s.endsWith("%")?parseFloat(s)*base/100:parseFloat(s)||0;
+   return [cv(parts[0],w),cv(parts[1]||parts[0],h)];
+  }
+  let [lx,ly]=radius(cs.borderTopLeftRadius),[rx,ry]=radius(cs.borderTopRightRadius);
+  const factor=Math.min(1,w/Math.max(1,lx+rx),h/Math.max(1,ly),h/Math.max(1,ry));
+  lx*=factor;ly*=factor;rx*=factor;ry*=factor;
+  const seed=seedFor(el);
+  const sig=[w,h,lx,ly,rx,ry,JSON.stringify([
+   settings.snowCaps,settings.capDepth,settings.capRough,settings.capOpacity,
+   settings.icicles,settings.iceDensity,settings.iceLength,settings.iceWidth,
+   settings.iceVariation,settings.iceOpacity,settings.iceColor,settings.iceDetail
+  ])].join("|");
+  if(layer&&layer.dataset.signature===sig)return;
+  if(!layer){layer=document.createElement("div");layer.className="snow-surface";layer.setAttribute("aria-hidden","true");el.appendChild(layer)}
+  layer.dataset.signature=sig;
+  const rand=rng(seed),depth=settings.capDepth,rough=settings.capRough/100;
+  const border=parseFloat(cs.borderTopWidth)||0;
+  const left=border/2,right=w+border/2;
+  const topAt=x=>{
+   if(lx>0&&x<lx){const u=Math.max(-1,Math.min(1,(x-lx)/lx));return ly*(1-Math.sqrt(1-u*u))}
+   if(rx>0&&x>w-rx){const u=Math.max(-1,Math.min(1,(x-(w-rx))/rx));return ry*(1-Math.sqrt(1-u*u))}
+   return 0;
+  };
+  const id="ice"+seed;
+  const s=makeSVG("svg",{viewBox:`0 0 ${w} 1`,preserveAspectRatio:"none"});
+  s.style.width=w+"px";s.style.height="1px";
+  // A 1px viewport with visible overflow keeps coordinates in CSS pixels.
+  const defs=makeSVG("defs");
+  function gradient(name,stops,vertical=false){
+   const g=makeSVG("linearGradient",{id:id+name,x1:"0%",y1:"0%",x2:vertical?"0%":"100%",y2:vertical?"100%":"0%"});
+   stops.forEach(([o,c,a])=>g.appendChild(makeSVG("stop",{offset:o,"stop-color":c,"stop-opacity":a})));
+   defs.appendChild(g);return `url(#${id+name})`;
+  }
+  const palette=settings.iceColor==="clear"?["#e8faff","#a5d6e8","#ffffff","#83b6ce"]:
+   settings.iceColor==="frost"?["#d9e8ff","#839bc9","#f6f7ff","#627eb3"]:
+   ["#d9f7ff","#6bb9e7","#f2fdff","#3783bb"];
+  const iceFill=gradient("body",[[0,palette[3],.95],[.22,palette[0],.85],[.44,palette[2],.95],[.68,palette[1],.72],[1,palette[3],.9]]);
+  const snowFill=gradient("snow",[[0,"#ffffff",1],[.48,"#f7fcff",1],[.78,"#dbeaf8",1],[1,"#a8c6e4",1]],true);
+  s.appendChild(defs);
+  const path=(d,fill,attrs={})=>s.appendChild(makeSVG("path",{d,fill,...attrs}));
+  const fmt=n=>Number(n.toFixed(2));
+  if(settings.icicles&&settings.iceDensity>0){
+   const n=Math.max(1,Math.round(w/17*settings.iceDensity/100));
+   for(let i=0;i<n;i++){
+    const x=(i+.35+rand()*.3)*w/n;
+    const variation=settings.iceVariation/100;
+    const length=settings.iceLength*(1-variation*.85+rand()*variation*.85);
+    const width=settings.iceWidth*(1-variation*.5+rand()*variation*.8);
+    const y=topAt(x)+(settings.snowCaps?depth*.35:0);
+    const tip=x+(rand()-.5)*width*.42;
+    const L=x-width/2,R=x+width/2;
+    const d=`M ${fmt(L)} ${fmt(y)} Q ${fmt(L+width*.08)} ${fmt(y+length*.4)} ${fmt(tip)} ${fmt(y+length)} Q ${fmt(R-width*.08)} ${fmt(y+length*.36)} ${fmt(R)} ${fmt(y)} Z`;
+    path(d,iceFill,{opacity:settings.iceOpacity/100,stroke:palette[3],"stroke-width":.55,"stroke-opacity":.7});
+    if(settings.iceDetail){
+     path(`M ${fmt(x-width*.22)} ${fmt(y+2)} Q ${fmt(x-width*.2)} ${fmt(y+length*.35)} ${fmt(tip)} ${fmt(y+length*.88)}`,"none",
+      {stroke:"#ffffff","stroke-width":Math.max(.7,width*.12),"stroke-linecap":"round",opacity:.83});
+     if(length>17)path(`M ${fmt(x+width*.15)} ${fmt(y+length*.12)} l ${fmt(-width*.18)} ${fmt(length*.19)} l ${fmt(width*.16)} ${fmt(length*.12)}`,"none",
+      {stroke:palette[3],"stroke-width":.6,opacity:.65});
+    }
+   }
+  }
+  if(settings.snowCaps){
+   const top=[],bottom=[];
+   const steps=Math.max(12,Math.ceil(w/4));
+   const phase=rand()*6.28,phase2=rand()*6.28;
+   for(let i=0;i<=steps;i++){
+    const x=w*i/steps,base=topAt(x);
+    const edge=Math.min(1,Math.min(x,w-x)/Math.max(5,Math.min(lx,rx)*.7));
+    const wave=(Math.sin(x*.09+phase)*.18+Math.sin(x*.22+phase2)*.08)*rough;
+    const thick=depth*(.72+wave+rand()*.12)*(.28+.72*edge);
+    top.push([x,base-thick*.52]);
+    bottom.push([x,base+thick*(.48+rand()*.18)]);
+   }
+   function smooth(points){
+    let d="";
+    for(let i=1;i<points.length-1;i++){
+     const [x,y]=points[i],next=points[i+1];
+     d+=` Q ${fmt(x)} ${fmt(y)} ${fmt((x+next[0])/2)} ${fmt((y+next[1])/2)}`;
+    }
+    const last=points[points.length-1];return d+` L ${fmt(last[0])} ${fmt(last[1])}`;
+   }
+   const first=top[0],rev=bottom.slice().reverse();
+   const d=`M ${fmt(first[0])} ${fmt(first[1])}`+smooth(top)+
+    ` L ${fmt(rev[0][0])} ${fmt(rev[0][1])}`+smooth(rev)+" Z";
+   path(d,snowFill,{opacity:settings.capOpacity/100,stroke:"#bdd5ec","stroke-width":.6,"stroke-linejoin":"round"});
+   const hi=top.map(([x,y])=>[x,y+depth*.18]);
+   path(`M ${fmt(hi[0][0])} ${fmt(hi[0][1])}`+smooth(hi),"none",
+    {stroke:"#ffffff","stroke-width":1.2,"stroke-linecap":"round",opacity:.8*settings.capOpacity/100});
+  }
+  layer.replaceChildren(s);
  });
 }
-/* ЁЛКИ: векторная иллюстрация с ярусами хвои, снегом и игрушками */
-function tree(x,y,scale,seed){
- const ornaments=["#ff697d","#ffd579","#8fd8ff","#c5a1ff"];
- let s=`<g transform="translate(${x} ${y}) scale(${scale})">
- <path d="M-5 0v-24h10V0Z" fill="#775644"/>`;
- for(let j=0;j<5;j++){
-  const top=-116+j*18,half=13+j*8,base=top+35;
-  s+=`<path d="M0 ${top} L${-half} ${base-5} l${half*.33} -3 l${-half*.13} 7
-   L${-half*.22} ${base-3} L0 ${base+1} L${half*.25} ${base-3}
-   l${half*.57} 3 l${-half*.15} -7 L${half} ${base-5}Z" fill="${["#287d73","#216e63","#1b6359","#17594f","#124c46"][j]}"/>
-   <path d="M0 ${top} L${-half*.77} ${base-13} Q${-half*.4} ${base-11} ${-half*.2} ${base-17}
-   L0 ${base-11} L${half*.27} ${base-17} Q${half*.55} ${base-12} ${half*.77} ${base-13}Z" fill="#e1f4ff"/>
-   <path d="M0 ${top+5} L${half*.62} ${base-5} L0 ${base-1}Z" fill="#0c3f3d" opacity=".28"/>`;
-  if(j>0){
-   const ox=((j+seed)%2?1:-1)*half*.42,oy=base-4;
-   s+=`<circle cx="${ox}" cy="${oy}" r="3.7" fill="${ornaments[(j+seed)%4]}"/>
-   <circle cx="${ox-1}" cy="${oy-1.4}" r="1" fill="#fff" opacity=".8"/>`;
-  }
- }
- s+=`<path d="M0 -131l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#ffdb83"/>
- <path d="M-38 -2 Q-15 -13 1 -6 Q22 -13 40 -1Z" fill="#e8f4ff"/></g>`;
- return s;
-}
-$("winterArt").innerHTML=`<svg viewBox="0 0 150 160" preserveAspectRatio="xMaxYMax slice">
- <circle cx="113" cy="32" r="22" fill="#c6e4ff" opacity=".18"/>
- <g fill="#e1f3ff" opacity=".8"><circle cx="20" cy="24" r="2"/><circle cx="58" cy="13" r="1.5"/><circle cx="137" cy="61" r="2"/><circle cx="37" cy="53" r="1.5"/></g>
- <path d="M0 151 Q42 130 78 146 T150 141 V160H0Z" fill="#b9d8ee"/>
- ${tree(48,151,.75,1)}${tree(109,153,1.08,2)}
- <path d="M0 155 Q40 145 79 156 T150 150 V160H0Z" fill="#e9f5ff"/>
- </svg>`;
-/* СНЕГОПАД: шестилучевые кристаллы и мелкий снег */
+const mutationObserver=new MutationObserver(records=>{
+ if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.closest(".snow-surface")&&!n.classList.contains("snow-surface"))))queueCaps();
+});
+mutationObserver.observe(document.querySelector(".app"),{childList:true,subtree:true});
+window.addEventListener("resize",queueCaps);
+</script>
+<script>
+/* ПАДАЮЩИЙ СНЕГ */
 const snowCanvas=$("snowCanvas"),ctx=snowCanvas.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 let flakes=[],snowW=0,snowH=0,snowRAF=0,snowPrev=0,snowSignature="";
 function crystalSprite(variant){
  const c=document.createElement("canvas");c.width=96;c.height=96;
  const p=c.getContext("2d");p.translate(48,48);
- p.strokeStyle=variant%2?"#f5fbff":"#b9d9f6";p.lineWidth=2.2;p.lineCap="round";
+ p.strokeStyle=variant?"#eaf7ff":"#b9d9f6";p.lineWidth=2.3;p.lineCap="round";
  p.shadowColor="#8fb9e7";p.shadowBlur=3;
  for(let i=0;i<6;i++){
-  p.save();p.rotate(i*Math.PI/3);
-  p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
+  p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
   for(const [a,b] of [[15,8],[24,9],[31,6]]){
-   p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);
-   p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
+   p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
   }
   p.stroke();p.restore();
  }
- p.beginPath();
- for(let i=0;i<=6;i++){
-  const a=i*Math.PI/3,r=variant%2?7:10;
-  if(i===0)p.moveTo(Math.cos(a)*r,Math.sin(a)*r);
-  else p.lineTo(Math.cos(a)*r,Math.sin(a)*r);
- }
- p.stroke();return c;
+ return c;
 }
 const crystals=[crystalSprite(0),crystalSprite(1)];
 function initSnow(){
@@ -708,32 +664,30 @@ function initSnow(){
  const dpr=Math.min(devicePixelRatio||1,2);
  snowCanvas.width=Math.round(snowW*dpr);snowCanvas.height=Math.round(snowH*dpr);
  ctx.setTransform(dpr,0,0,dpr,0,0);
- const n=Math.round(Math.min(180,Math.max(35,snowW*snowH/5500))*settings.snowDensity/60);
+ const n=Math.round(Math.min(180,Math.max(30,snowW*snowH/5500))*settings.snowDensity/60);
  flakes=Array.from({length:n},(_,i)=>{
-  const detailed=i%3===0;
+  const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
   return {x:Math.random()*snowW,y:Math.random()*snowH,
-   size:detailed?12+Math.random()*17:2+Math.random()*5,
-   speed:detailed?14+Math.random()*23:10+Math.random()*26,
-   alpha:.35+Math.random()*.55,phase:Math.random()*6.28,
-   angle:Math.random()*6.28,spin:(Math.random()-.5)*.8,
-   detailed,variant:i%2};
+   size:(detailed?12+Math.random()*17:2+Math.random()*5)*settings.snowSize/100,
+   speed:12+Math.random()*30,alpha:.45+Math.random()*.55,phase:Math.random()*6.28,
+   angle:Math.random()*6.28,spin:(Math.random()-.5)*.8,detailed,variant:i%2};
  });
 }
 function paintSnow(dt,t){
  ctx.clearRect(0,0,snowW,snowH);
  for(const f of flakes){
   f.y+=f.speed*dt*settings.snowSpeed/100;
-  f.x+=Math.sin(t*.0008+f.phase)*12*dt;
+  f.x+=(Math.sin(t*.0008+f.phase)*12+settings.snowWind*.35)*dt;
   f.angle+=f.spin*dt;
-  if(f.y>snowH+25){f.y=-25;f.x=Math.random()*snowW}
-  if(f.x<-25)f.x=snowW+20;
-  if(f.x>snowW+25)f.x=-20;
-  ctx.globalAlpha=f.alpha;
+  if(f.y>snowH+30){f.y=-30;f.x=Math.random()*snowW}
+  if(f.x<-35)f.x=snowW+25;
+  if(f.x>snowW+35)f.x=-25;
+  ctx.globalAlpha=f.alpha*settings.snowOpacity/100;
   if(f.detailed){
    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
    ctx.drawImage(crystals[f.variant],-f.size/2,-f.size/2,f.size,f.size);ctx.restore();
   }else{
-   ctx.beginPath();ctx.fillStyle="#eaf6ff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.fillStyle="#d8edff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill();
   }
  }
  ctx.globalAlpha=1;
@@ -744,44 +698,24 @@ function snowFrame(t){
  paintSnow(dt,t);snowRAF=requestAnimationFrame(snowFrame);
 }
 function updateSnow(){
+ const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.snowShape,
+ settings.snowSize,settings.snowOpacity,settings.snowWind,settings.snowLayer,settings.animations,
+ reduced.matches,document.hidden,innerWidth,innerHeight].join("|");
+ if(sig===snowSignature)return;snowSignature=sig;
  cancelAnimationFrame(snowRAF);snowRAF=0;snowPrev=0;
  const show=settings.holiday&&settings.snow&&settings.snowDensity>0;
  snowCanvas.hidden=!show;
+ snowCanvas.style.zIndex=settings.snowLayer==="back"?"1":"5";
  if(!show||document.hidden)return;
  initSnow();
  if(settings.animations&&!reduced.matches)snowRAF=requestAnimationFrame(snowFrame);
  else paintSnow(0,0);
 }
-function updateHoliday(){
- $("holidaySky").hidden=!settings.holiday;
- $("garland").hidden=!(settings.holiday&&settings.garland);
- $("holidayBanner").hidden=!(settings.holiday&&(settings.trees||settings.countdown));
- $("winterArt").hidden=!settings.trees;
- $("winterCount").hidden=!settings.countdown;
- $("winterTitle").textContent=settings.countdown?"До Нового года":"Зимний сезон";
- if(settings.holiday&&settings.garland){drawGarland();setGarlandMode()}
- const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.animations].join("|");
- if(sig!==snowSignature){snowSignature=sig;updateSnow()}
- updateCountdown();
-}
-function updateCountdown(){
- if(!settings.holiday||!settings.countdown)return;
- const now=new Date(),target=new Date(now.getFullYear()+1,0,1);
- const sec=Math.max(0,Math.ceil((target-now)/1000));
- const vals=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60];
- ["cdDays","cdHours","cdMinutes","cdSeconds"].forEach((id,i)=>setText(id,String(vals[i]).padStart(2,"0")));
-}
-window.addEventListener("resize",()=>{
- if(settings.holiday&&settings.garland)drawGarland();
- updateSnow();
-});
+window.addEventListener("resize",updateSnow);
 document.addEventListener("visibilitychange",updateSnow);
 if(reduced.addEventListener)reduced.addEventListener("change",updateSnow);
-/* ВРЕМЯ И СОСТОЯНИЯ */
-function timeOnDate(value,base){
- const [h,m]=value.split(":").map(Number),d=new Date(base);
- d.setHours(h,m,0,0);return d.getTime();
-}
+/* РАСПИСАНИЕ И ТАЙМЕРЫ */
+function timeOnDate(value,base){const [h,m]=value.split(":").map(Number),d=new Date(base);d.setHours(h,m,0,0);return d.getTime()}
 function bounds(l,date){return times[l.n].map(t=>timeOnDate(t,date))}
 function stateFor(date){
  const list=schedule[date.getDay()]||[],now=date.getTime();
@@ -790,15 +724,14 @@ function stateFor(date){
   const l=list[i],[start,end]=bounds(l,date);
   if(now>=start&&now<end)return {type:"lesson",lesson:l,start,end,next:list[i+1]||null};
   if(now<start){
-   if(i===0)return {type:"before",next:l,start,end:start};
+   if(i===0)return {type:"before",next:l,start:now,end:start};
    return {type:"break",next:l,start:bounds(list[i-1],date)[1],end:start};
   }
  }
  return {type:"finished"};
 }
 function remaining(ms){
- const sec=Math.max(0,Math.ceil(ms/1000));
- const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
  return h?`${h} ч ${String(m).padStart(2,"0")} мин`:`${m} мин ${String(s).padStart(2,"0")} сек`;
 }
 function percent(start,end,now){return end>start?Math.max(0,Math.min(100,(now-start)/(end-start)*100)):0}
@@ -806,71 +739,58 @@ function room(l){return l.r==="—"?"Кабинет не указан":"Каби
 function lessonNumber(n){return n===0?"Нулевой урок":"Урок "+n}
 function isDone(day,l){return !!completed[day+"_"+l.n]}
 function dateText(d){return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}
-function setText(id,value){const el=$(id);if(el&&el.textContent!==String(value))el.textContent=value}
+function setText(id,v){const el=$(id);if(el&&el.textContent!==String(v))el.textContent=v}
 function renderHero(date){
  const state=stateFor(date),now=date.getTime(),day=date.getDay(),list=schedule[day]||[];
  const count=list.filter(l=>isDone(day,l)).length;
  setText("dateTitle",days[day]+", "+dateText(date));
  const year=date.getFullYear(),month=date.getMonth();
  setText("yearChip",month>=8?`${year} / ${String(year+1).slice(-2)}`:month<6?`${year-1} / ${String(year).slice(-2)}`:"ЛЕТО");
- setText("lessonTotal",list.length);
- setText("doneTotal",(list.length?Math.round(count/list.length*100):0)+"%");
+ setText("lessonTotal",list.length);setText("doneTotal",(list.length?Math.round(count/list.length*100):0)+"%");
  setText("doneCaption",`${count} из ${list.length} уроков`);
- let title,label,status,description,countdown="",countLabel="",caption="",p=0,next=null,nextLabel="ДАЛЬШЕ ПО РАСПИСАНИЮ",nextName="",nextTime="";
- let showProgress=false;
+ let title,label,status,description,countLabel="",caption="",p=0,next=null,nextLabel="ДАЛЬШЕ ПО РАСПИСАНИЮ",nextName="",nextTime="",showProgress=false;
  if(state.type==="lesson"){
-  title=state.lesson.s;label=lessonNumber(state.lesson.n).toUpperCase();
-  status="ИДЁТ УРОК";description=room(state.lesson);
-  countdown=remaining(state.end-now);countLabel="До конца урока";
-  p=percent(state.start,state.end,now);caption="Пройдено урока";showProgress=true;
-  next=state.next;nextLabel="СЛЕДУЮЩИЙ УРОК";nextName=next?next.s:"Последний урок дня";
- }else if(state.type==="break"){
-  title="Перемена";label="ПЕРЕРЫВ МЕЖДУ УРОКАМИ";status="ПЕРЕМЕНА";
-  description="До следующего занятия";countdown=remaining(state.end-now);countLabel="До звонка";
-  p=percent(state.start,state.end,now);caption="Прошло перемены";showProgress=true;
-  next=state.next;nextLabel="СЛЕДУЮЩИЙ УРОК";nextName=next.s;
- }else if(state.type==="before"){
-  title=state.next.s;label="ПЕРВОЕ ЗАНЯТИЕ";status="ДО НАЧАЛА";
-  description=room(state.next);countdown=remaining(state.end-now);countLabel="До начала";
-  next=state.next;nextLabel="НАЧАЛО ЗАНЯТИЙ";nextName=lessonNumber(next.n);
+  title=state.lesson.s;label=lessonNumber(state.lesson.n);status="СЕЙЧАС ИДЁТ УРОК";
+  description=room(state.lesson);countLabel="до конца урока";caption="Прогресс урока";
+  p=percent(state.start,state.end,now);showProgress=true;next=state.next;
+ }else if(state.type==="break"||state.type==="before"){
+  title=state.type==="break"?"Перемена":"До начала занятий";
+  label=state.type==="break"?"ПЕРЕРЫВ":"ШКОЛЬНЫЙ ДЕНЬ";
+  status=state.type==="break"?"СЕЙЧАС ПЕРЕМЕНА":"ДО ПЕРВОГО УРОКА";
+  description="Следующий урок: "+state.next.s;countLabel="до звонка";next=state.next;
+  if(state.type==="break"){p=percent(state.start,state.end,now);caption="Прогресс перемены";showProgress=true}
  }else{
-  const off=state.type==="off";
-  title=off?"Свободный день":"Уроки окончены";
-  label=off?"НЕТ ЗАНЯТИЙ":"ШКОЛЬНЫЙ ДЕНЬ";
-  status=off?"ВЫХОДНОЙ":"ЗАВЕРШЕНО";description=off?"Сегодня уроков нет":"На сегодня всё";
-  nextLabel="РАСПИСАНИЕ";nextName=off?"Отдых":"Все занятия закончились";
+  title=state.type==="off"?"Выходной":"Уроки закончились";
+  label="РАСПИСАНИЕ";status=state.type==="off"?"СВОБОДНЫЙ ДЕНЬ":"ШКОЛЬНЫЙ ДЕНЬ ЗАВЕРШЁН";
+  description=state.type==="off"?"Сегодня занятий нет":"Все занятия по расписанию завершены";
  }
- if(next)nextTime=times[next.n][0];
- setText("heroStatus",status);setText("heroLabel",label);setText("heroSubject",title);
- setText("heroRoom",description);setText("countdown",countdown);setText("countdownLabel",countLabel);
- $("countWrap").hidden=!countdown;$("progressWrap").hidden=!showProgress;
- $("liveDot").style.background=state.type==="off"||state.type==="finished"?"currentColor":"var(--good)";
- $("heroProgress").style.width=p+"%";
+ if(next){nextName=next.s;nextTime=times[next.n][0]}
+ else{nextLabel="РАСПИСАНИЕ";nextName="Больше уроков сегодня нет";nextTime=""}
+ setText("heroStatus",status);setText("heroLabel",label);setText("heroSubject",title);setText("heroRoom",description);
+ $("countWrap").hidden=!(state.type==="lesson"||state.type==="break"||state.type==="before");
+ setText("countdown",state.end?remaining(state.end-now):"");setText("countdownLabel",countLabel);
+ $("progressWrap").hidden=!showProgress;$("heroProgress").style.width=p+"%";
  setText("progressCaption",caption);setText("progressPercent",Math.floor(p)+"%");
  setText("nextLabel",nextLabel);setText("nextSubject",nextName);setText("nextTime",nextTime);
 }
-/* КАРТОЧКИ: без перерисовки каждую секунду */
-function lessonHTML(day,l,liveDay,date,index){
- const [start,end]=bounds(l,date),state=liveDay?stateFor(date):{type:"off"};
- const active=state.type==="lesson"&&state.lesson.n===l.n;
- const next=(state.type==="before"||state.type==="break")&&state.next.n===l.n;
- const done=isDone(day,l),status=active?"СЕЙЧАС":next?"СЛЕДУЮЩИЙ":"";
- return `<div class="lesson ${active?"current":""} ${next?"next":""} ${done?"done":""} ${settings.cards?"appear":""}" style="--delay:${Math.min(index,6)*.025}s">
-  <div class="node"></div><div class="lesson-card">
-   <div class="number">${l.n}</div><div>
-    <div class="lesson-name">${l.s}</div>
-    <div class="lesson-meta">${room(l)} ${status?`· <span class="lesson-status">${status}</span>`:""}</div>
-    <div class="lesson-time">${times[l.n].join(" — ")}</div>
-   </div>
-   <button class="check-btn" data-check-day="${day}" data-check-n="${l.n}" aria-label="${done?"Снять отметку":"Отметить урок"}: ${l.s}" aria-pressed="${done}">${done?svg("check"):""}</button>
-   ${active?`<div class="lesson-live" data-live-start="${start}" data-live-end="${end}">
-    <div class="live-info"><span data-live-left></span><span data-live-percent></span></div>
-    <div class="live-track"><div data-live-bar></div></div></div>`:""}
-  </div></div>`;
+function lessonHTML(day,l,liveDay,date,i){
+ const state=stateFor(date),done=isDone(day,l),current=liveDay&&state.type==="lesson"&&state.lesson.n===l.n;
+ const next=liveDay&&state.next&&state.next.n===l.n;
+ const [start,end]=bounds(l,date);
+ return `<div class="lesson ${done?"done":""} ${current?"current":""} ${next?"next":""} ${settings.cards?"appear":""}" style="--delay:${Math.min(i*.035,.2)}s">
+ <div class="node"></div><div class="lesson-card">
+ <div class="number">${l.n}</div><div><div class="lesson-name">${l.s}</div>
+ <div class="lesson-meta">${room(l)}</div><div class="lesson-time">${times[l.n].join(" — ")}</div>
+ ${current?'<div class="lesson-status">Сейчас идёт</div>':next?'<div class="lesson-status">Следующий</div>':""}</div>
+ <button class="check-btn" data-check-day="${day}" data-check-n="${l.n}" aria-pressed="${done}" aria-label="${done?"Снять отметку":"Отметить урок"}">${done?svg("check"):""}</button>
+ ${current?`<div class="lesson-live" data-live-start="${start}" data-live-end="${end}">
+ <div class="live-info"><span data-live-left></span><span data-live-percent></span></div>
+ <div class="live-track"><div data-live-bar></div></div></div>`:""}
+ </div></div>`;
 }
 function listHTML(day,date){
  const list=schedule[day]||[],liveDay=day===date.getDay();
- if(!list.length)return `<div class="empty"><strong>Занятий нет</strong><p>На этот день уроки не назначены.</p></div>`;
+ if(!list.length)return '<div class="empty"><strong>Занятий нет</strong><p>На этот день уроки не назначены.</p></div>';
  return list.map((l,i)=>lessonHTML(day,l,liveDay,date,i)).join("");
 }
 function updateLiveCards(){
@@ -885,8 +805,8 @@ function updateLiveCards(){
 function renderHome(force=false){
  const date=new Date(),day=date.getDay(),state=stateFor(date);
  renderHero(date);
- const key=day+"_"+date.toDateString()+"_"+state.type+"_"+(state.lesson?.n??state.next?.n??"")+"_"+JSON.stringify(completed);
- if(force||key!==homeKey){homeKey=key;$("todayTimeline").innerHTML=listHTML(day,date)}
+ const key=[day,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
+ if(force||key!==homeKey){homeKey=key;$("todayTimeline").innerHTML=listHTML(day,date);queueCaps()}
  updateLiveCards();
 }
 function renderWeek(force=false){
@@ -894,8 +814,7 @@ function renderWeek(force=false){
  monday.setDate(date.getDate()-(today+6)%7);
  const friday=new Date(monday);friday.setDate(monday.getDate()+4);
  setText("weekRange",dateText(monday)+" — "+dateText(friday));
- const state=stateFor(date);
- const key=[selectedDay,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
+ const state=stateFor(date),key=[selectedDay,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
  if(force||key!==weekKey){
   weekKey=key;
   $("daySelector").innerHTML=[1,2,3,4,5].map(day=>{
@@ -903,10 +822,8 @@ function renderWeek(force=false){
    return `<button class="day-btn ${day===selectedDay?"selected":""} ${day===today?"today":""}" data-day="${day}" aria-pressed="${day===selectedDay}"><span class="day-name">${short[day]}</span><span class="day-date">${d.getDate()}</span></button>`;
   }).join("");
   const list=schedule[selectedDay]||[],count=list.filter(l=>isDone(selectedDay,l)).length;
-  setText("selectedDayTitle",days[selectedDay]);
-  setText("selectedDaySubtitle",`${count} из ${list.length} уроков отмечено`);
-  setText("selectedDayCount",list.length);
-  $("weekTimeline").innerHTML=listHTML(selectedDay,date);
+  setText("selectedDayTitle",days[selectedDay]);setText("selectedDaySubtitle",`${count} из ${list.length} уроков отмечено`);
+  setText("selectedDayCount",list.length);$("weekTimeline").innerHTML=listHTML(selectedDay,date);queueCaps();
  }
  updateLiveCards();
 }
@@ -914,8 +831,7 @@ function renderBells(force=false){
  const date=new Date(),now=date.getTime(),weekday=date.getDay();
  const active=weekday>=1&&weekday<=5?Object.entries(times).find(([n,t])=>now>=timeOnDate(t[0],date)&&now<timeOnDate(t[1],date)):null;
  const key=date.toDateString()+"_"+(active?active[0]:"none");
- if(!force&&key===bellKey)return;
- bellKey=key;
+ if(!force&&key===bellKey)return;bellKey=key;
  const entries=Object.entries(times);
  setText("bellRange",entries[0][1][0]+" — "+entries[entries.length-1][1][1]);
  $("bellList").innerHTML=entries.map(([n,t])=>{
@@ -924,87 +840,50 @@ function renderBells(force=false){
  }).join("");
  $("breakList").innerHTML=entries.slice(0,-1).map(([n,t],i)=>{
   const next=entries[i+1][1][0],duration=(timeOnDate(next,date)-timeOnDate(t[1],date))/60000;
-  return `<div class="break-row"><div><div class="break-name">Перемена ${i+1}</div><div class="break-time">${t[1]} — ${next}</div></div><div class="break-duration">${duration} мин</div></div>`;
- }).join("");
+  return `<div class="break-row"><div><div class="break-name">Перемена ${i+1}</div><div class="break-time">${t[1]} — ${next}</div></div><span class="chip">${duration} мин</span></div>`;
+ }).join("");queueCaps();
 }
-function refreshLists(){
- homeKey="";weekKey="";
- if(currentPage==="home")renderHome(true);
- if(currentPage==="week")renderWeek(true);
-}
+$("daySelector").addEventListener("click",e=>{
+ const b=e.target.closest("[data-day]");if(!b)return;selectedDay=+b.dataset.day;renderWeek(true);
+});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-check-day]");if(!b)return;
- const day=+b.dataset.checkDay,n=+b.dataset.checkN;
+ const day=+b.dataset.checkDay,n=+b.dataset.checkN,key=day+"_"+n;
  if(!schedule[day]?.some(l=>l.n===n))return;
- const key=day+"_"+n;
  if(completed[key])delete completed[key];else completed[key]=true;
- saveProgress();
- all(`[data-check-day="${day}"][data-check-n="${n}"]`).forEach(btn=>{
-  const on=!!completed[key];btn.setAttribute("aria-pressed",String(on));
-  btn.setAttribute("aria-label",on?"Снять отметку":"Отметить урок");
-  btn.innerHTML=on?svg("check"):"";btn.closest(".lesson").classList.toggle("done",on);
- });
- homeKey="";weekKey="";
- if(currentPage==="home")renderHero(new Date());
- if(currentPage==="week"){
-  const list=schedule[selectedDay],count=list.filter(l=>isDone(selectedDay,l)).length;
-  setText("selectedDaySubtitle",`${count} из ${list.length} уроков отмечено`);
- }
+ writeStore("school-progress",completed);homeKey=weekKey="";
+ if(currentPage==="home")renderHome(true);
+ if(currentPage==="week")renderWeek(true);
  showToast(completed[key]?"Урок отмечен ✓":"Отметка снята");
 });
-$("daySelector").addEventListener("click",e=>{
- const b=e.target.closest("[data-day]");if(!b)return;
- selectedDay=+b.dataset.day;renderWeek(true);
-});
-/* КАЛЬКУЛЯТОР: арифметический парсер без eval */
+/* КАЛЬКУЛЯТОР БЕЗ EVAL */
 let expression="",calcResult="",finished=false,calcError=false;
 function calculate(input){
- const s=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
- let i=0;
+ const s=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");let i=0;
  function atom(){
   let v;
   if(s[i]==="-"){i++;v=-atom()}
   else if(s[i]==="+"){i++;v=atom()}
   else if(s[i]==="("){i++;v=sum();if(s[i]!==")")throw Error();i++}
-  else{
-   const m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-   if(!m)throw Error();v=Number(m[0]);i+=m[0].length;
-  }
-  while(s[i]==="%"){v/=100;i++}
-  return v;
+  else{const m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error();v=Number(m[0]);i+=m[0].length}
+  while(s[i]==="%"){v/=100;i++}return v;
  }
- function product(){
-  let v=atom();
-  while(s[i]==="*"||s[i]==="/"){const op=s[i++],w=atom();v=op==="*"?v*w:v/w}
-  return v;
- }
- function sum(){
-  let v=product();
-  while(s[i]==="+"||s[i]==="-"){const op=s[i++],w=product();v=op==="+"?v+w:v-w}
-  return v;
- }
+ function product(){let v=atom();while(s[i]==="*"||s[i]==="/"){const op=s[i++],w=atom();v=op==="*"?v*w:v/w}return v}
+ function sum(){let v=product();while(s[i]==="+"||s[i]==="-"){const op=s[i++],w=product();v=op==="+"?v+w:v-w}return v}
  const v=sum();if(i!==s.length||!Number.isFinite(v))throw Error();
  return Number(v.toPrecision(12)).toString();
 }
-function updateCalc(){
- setText("calcExpr",expression||"");
- setText("calcResult",calcError?"Ошибка":calcResult||(!expression?"0":"…"));
-}
-function previewCalc(){
- calcError=false;
- try{calcResult=expression?calculate(expression):""}catch{calcResult=""}
- updateCalc();
-}
-function renderHistory(){
- $("calcHistory").innerHTML=history.length?history.map((h,i)=>
- `<button class="calc-history" data-history="${i}"><div class="sub">${escapeHTML(h.e)} =</div><strong>${escapeHTML(h.r)}</strong></button>`).join(""):'<div class="empty"><p>Пока нет вычислений</p></div>';
-}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateCalc(){
+ setText("calcExpr",expression||"");setText("calcResult",calcError?"Ошибка":calcResult||(!expression?"0":"…"));
+}
+function previewCalc(){calcError=false;try{calcResult=expression?calculate(expression):""}catch{calcResult=""}updateCalc()}
+function renderHistory(){
+ $("calcHistory").innerHTML=history.length?history.map((h,i)=>`<button class="calc-history" data-history="${i}"><div class="sub">${escapeHTML(h.e)} =</div><strong>${escapeHTML(h.r)}</strong></button>`).join(""):'<div class="empty"><p>Пока нет вычислений</p></div>';
+}
 const keys=[["AC","fn"],["±","fn"],["%","fn"],["÷","op"],
- ["7",""],["8",""],["9",""],["×","op"],
- ["4",""],["5",""],["6",""],["−","op"],
- ["1",""],["2",""],["3",""],["+","op"],
- ["(","fn"],[")","fn"],["⌫","fn"],["=","eq"],["0","zero"],[".",""]];
+ ["7",""],["8",""],["9",""],["×","op"],["4",""],["5",""],["6",""],["−","op"],
+ ["1",""],["2",""],["3",""],["+","op"],["(","fn"],[")","fn"],["⌫","fn"],["=","eq"],["0","zero"],[".",""]];
 $("calcKeys").innerHTML=keys.map(([k,c])=>`<button class="calc-key ${c}" data-key="${k}">${k}</button>`).join("");
 function calcKey(k){
  if(k==="="){
@@ -1016,88 +895,53 @@ function calcKey(k){
   }catch{calcError=true;finished=false}
   updateCalc();return;
  }
- if(k==="AC"){expression="";calcResult="";finished=false;calcError=false;updateCalc();return}
+ if(k==="AC"){expression="";finished=false;previewCalc();return}
  if(k==="⌫"){expression=expression.slice(0,-1);finished=false;previewCalc();return}
  if(k==="±"){
-  if(/^-?\d*\.?\d+(?:e[+-]?\d+)?$/i.test(expression))expression=expression.startsWith("-")?expression.slice(1):"-"+expression;
-  else if(expression.startsWith("−(")&&expression.endsWith(")"))expression=expression.slice(2,-1);
-  else expression=expression?"−("+expression+")":"-";
+  if(expression.startsWith("-(")&&expression.endsWith(")"))expression=expression.slice(2,-1);
+  else if(expression)expression="-("+expression+")";
   finished=false;previewCalc();return;
  }
- if(calcError){expression="";calcError=false}
- const op=["+","−","×","÷"].includes(k);
- if(finished&&!op&&k!=="%")expression="";
+ if(finished&&/^[0-9.(]$/.test(k))expression="";
  finished=false;
- if(expression.length>100)return;
- if(op&&/[+−×÷]$/.test(expression))expression=expression.slice(0,-1)+k;
- else if(k==="."){
-  const part=expression.split(/[+−×÷()%]/).pop();
-  if(!part.includes("."))expression+=part?".":"0.";
- }else if(k==="("&&/[\d)]$/.test(expression))expression+="×(";
- else if(/^\d$/.test(k)&&/\)$/.test(expression))expression+="×"+k;
- else expression+=k;
- previewCalc();
+ if(expression.length>=120)return;
+ const v=k==="−"?"-":k;
+ if(/^[+×÷]$/.test(k)&&!expression)return;
+ if(/^[+−×÷]$/.test(k)&&/[+×÷-]$/.test(expression))expression=expression.slice(0,-1);
+ if(k==="."){
+  const last=expression.split(/[+×÷()%-]/).pop();if(last.includes("."))return;
+  if(!last)expression+="0";
+ }
+ expression+=v;previewCalc();
 }
-$("calcKeys").addEventListener("click",e=>{
- const b=e.target.closest("[data-key]");if(b)calcKey(b.dataset.key);
-});
+$("calcKeys").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)calcKey(b.dataset.key)});
 $("calcHistory").addEventListener("click",e=>{
  const b=e.target.closest("[data-history]");if(!b)return;
- expression=String(history[+b.dataset.history].r);calcResult=expression;finished=true;calcError=false;updateCalc();
+ const h=history[+b.dataset.history];if(h){expression=h.r;finished=true;previewCalc()}
 });
-$("clearCalc").onclick=()=>{
- if(!history.length)return;
- if(!confirm("Очистить историю вычислений?"))return;
- history=[];writeStore("school-calc-history",history);renderHistory();showToast("История очищена");
-};
-document.addEventListener("keydown",e=>{
- if(currentPage!=="calc"||["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==="Enter"&&e.target.closest("button"))return;
- const map={"*":"×","/":"÷","-":"−","Enter":"=","Backspace":"⌫","Escape":"AC"};
- const k=map[e.key]||e.key;
- if(/^[0-9.+%()]$/.test(k)||["×","÷","−","=","⌫","AC"].includes(k)){e.preventDefault();calcKey(k)}
-});
-/* НАВИГАЦИЯ */
-const pages=[["home","Главная"],["week","Неделя"],["bells","Звонки"],["calc","Кальк."],["settings","Настройки"]];
-$("nav").innerHTML=pages.map(([id,label])=>`<button class="nav-btn" data-go="${id}"><span class="nav-icon">${svg(id)}</span><span>${label}</span></button>`).join("");
-function navigate(page){
- if(!pages.some(([id])=>id===page))return;
- if(currentPage===page){window.scrollTo({top:0,behavior:settings.animations?"smooth":"auto"});return}
+$("clearHistory").onclick=()=>{history=[];writeStore("school-calc-history",history);renderHistory()};
+const pages=[["home","Главная","home"],["week","Неделя","week"],["bells","Звонки","bells"],["calc","Счёт","calc"],["settings","Настройки","settings"]];
+$("nav").innerHTML=pages.map(([id,label,icon])=>`<button class="nav-btn" data-go="${id}"><span class="nav-icon">${svg(icon)}</span><span>${label}</span></button>`).join("");
+function go(page){
+ if(!pages.some(p=>p[0]===page))return;
  currentPage=page;
- all(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- all(".nav-btn").forEach(b=>{
-  const active=b.dataset.go===page;b.classList.toggle("active",active);
-  if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
- });
+ all(".page").forEach(el=>el.classList.toggle("active",el.id===page));
+ all(".nav-btn").forEach(b=>{const on=b.dataset.go===page;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});
  if(page==="home")renderHome(true);
  if(page==="week")renderWeek(true);
  if(page==="bells")renderBells(true);
- if(page==="calc"){updateCalc();renderHistory()}
- window.scrollTo({top:0,behavior:"auto"});
+ if(page==="calc"){renderHistory();updateCalc()}
+ window.scrollTo({top:0,behavior:"instant"});queueCaps();
 }
-document.addEventListener("click",e=>{
- const b=e.target.closest("[data-go]");if(b)navigate(b.dataset.go);
-});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 function tick(){
- const date=new Date(),day=date.toDateString();
- if(lastDay!==day){
-  lastDay=day;homeKey="";weekKey="";bellKey="";
-  if(date.getDay()>=1&&date.getDay()<=5)selectedDay=date.getDay();
- }
- updateCountdown();
  if(currentPage==="home")renderHome();
  else if(currentPage==="week")renderWeek();
  else if(currentPage==="bells")renderBells();
 }
-/* ЗАПУСК */
-applyAppearance();
-all(".nav-btn").forEach(b=>{
- const on=b.dataset.go==="home";b.classList.toggle("active",on);
- if(on)b.setAttribute("aria-current","page");
-});
-tick();
+applyAppearance();renderHistory();go("home");
 setInterval(tick,1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();queueCaps()}});
 </script>
 </body>
 </html>
