@@ -18,10 +18,12 @@ html{scroll-behavior:smooth;scroll-padding-bottom:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(14px * var(--scale)) system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#winterSky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#winterSky,#autumnSky{position:fixed;inset:0;pointer-events:none;z-index:0}
+#winterSky{background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
+#autumnSky{background:radial-gradient(ellipse at 0% 0%,#d99b5433,transparent 55%),radial-gradient(ellipse at 100% 80%,#a65b3430,transparent 60%)}
+#weatherCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .app{position:relative;z-index:2;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 18px calc(105px + env(safe-area-inset-bottom))}
 .topbar,.logo,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.setting-left,.break-row,.range-row,.bell-row{display:flex;align-items:center;gap:10px}
 .topbar,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.break-row{justify-content:space-between}
@@ -42,7 +44,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .sub{font-size:12px;color:var(--muted);line-height:1.5}
 .hero{background:var(--accent);color:var(--onAccent);border-radius:calc(var(--radius) + 6px);padding:21px;position:relative;box-shadow:0 9px 25px color-mix(in srgb,var(--accent) 18%,transparent)}
 .hero:before{content:"";position:absolute;width:190px;height:190px;right:0;top:0;border:1px solid currentColor;opacity:.10;border-radius:50%;pointer-events:none}
-.hero>*:not(.snow-surface){position:relative}
+.hero>*:not(.decor-layer):not(.decor-grab){position:relative}
 .live{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
 .hero-icon{width:34px;height:34px;border:1px solid currentColor;border-radius:11px;display:grid;place-items:center;opacity:.8}
@@ -63,7 +65,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .hero-next-name{font-size:13px;font-weight:750;margin-top:4px}
 .hero-next-time{font-size:12px;font-weight:700;white-space:nowrap}
 .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.mini-card,.lesson-card,.bell-row,.settings-group,.theme-option,.setting-preview,.empty,.calc-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.mini-card,.lesson-card,.bell-row,.settings-group,.theme-option,.empty,.calc-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
 .mini-card{padding:14px}
 .mini-top{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.5px}
 .mini-value{font-size:26px;font-weight:800;letter-spacing:-1px;margin-top:6px}
@@ -98,7 +100,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .day-selector{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:20px 0 15px}
 .day-btn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 2px;position:relative}
 .day-name{display:block;font-size:11px;color:var(--muted);font-weight:700}.day-date{display:block;font-size:20px;font-weight:800;margin-top:3px}
-.day-btn.selected{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}.day-btn.selected .day-name{color:inherit}
+.day-btn.selected{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}
+.day-btn.selected .day-name{color:inherit}
 .day-btn.today:after{content:"";position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
 .day-summary{background:var(--soft);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .day-summary span{font-size:11px;color:var(--muted)}
@@ -112,7 +115,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .setting,.break-row{padding:13px 0;border-bottom:1px solid var(--line)}
 .setting:last-child,.break-row:last-child,.setting-block:last-child{border-bottom:0}
 .setting-left{min-width:0}.setting-icon{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.setting-label{font-size:13px;font-weight:750}.setting-desc,.info-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.setting-label{font-size:13px;font-weight:750}.setting-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 .switch{width:44px;height:26px;padding:3px;border-radius:20px;background:#a5a6af;flex-shrink:0}
 .switch:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform var(--duration) var(--ease)}
 .switch.on{background:var(--accent)}.switch.on:after{transform:translateX(18px)}
@@ -133,6 +136,13 @@ input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
 .range-row{margin-top:8px;gap:12px}.range-row input{width:100%;min-width:0;accent-color:var(--accent)}
 .range-value{font-size:11px;font-weight:750;color:var(--accent);min-width:45px;text-align:right}
 .action-btn{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;font-size:12px;font-weight:750;margin-top:8px}.action-btn.danger{color:#d34a4a}
+details.settings-group{padding:0 14px}
+details.settings-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;font-weight:800}
+details.settings-group>summary::-webkit-details-marker{display:none}
+details.settings-group>summary:after{content:"⌄";font-size:20px;color:var(--accent);transition:transform .2s}
+details.settings-group[open]>summary:after{transform:rotate(180deg)}
+details.settings-group[open]>summary{border-bottom:1px solid var(--line)}
+details .settings-group{border:0;padding:0}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .nav{max-width:510px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);padding:3px 1px}
@@ -149,6 +159,13 @@ input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
 .calc-key.op{background:var(--soft);color:var(--accent)}.calc-key.eq{background:var(--accent);color:var(--onAccent)}
 .calc-key.fn{font-size:15px;color:var(--muted)}.calc-key.zero{grid-column:span 2}
 .calc-history{width:100%;text-align:right;padding:12px 0;border-bottom:1px solid var(--line)}
+/* Декор: отдельный слой не перекрывает кнопки карточек. */
+.decor-host{position:relative;overflow:visible}
+.decor-layer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+.decor-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.decor-grab{position:absolute;left:0;top:-4px;width:100%;height:22px;z-index:5;touch-action:none;cursor:grab;background:transparent}
+.decor-grab:active{cursor:grabbing}
+.decor-preview{margin:20px 0 8px;padding:24px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
 body.motion-fast{--duration:.18s}body.motion-soft{--duration:.55s}body.motion-luxury{--duration:.75s}
 body.animations-off *,body.animations-off *:before,body.animations-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.no-card-animation .lesson{animation:none}
@@ -159,21 +176,14 @@ body.compact-nav .bottom{padding-top:4px;padding-bottom:calc(4px + env(safe-area
 body.compact-nav .nav-btn{gap:0}
 body:not(.no-spring) button:active{transform:scale(.97)}
 body:not(.animations-off) button{transition:background var(--duration),transform var(--duration) var(--ease)}
-/* Декорации не обрезаются границами панели. */
-.snow-host{position:relative;overflow:visible}
-.snow-surface{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.snow-surface svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:none;pointer-events:none}
-.snow-grab{position:absolute;left:0;top:-5px;width:100%;height:22px;z-index:5;touch-action:none;cursor:grab;background:transparent}
-.snow-grab:active{cursor:grabbing}
-.snow-preview{margin:20px 0 8px;padding:24px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
-.snow-host .snow-surface *{pointer-events:none}
 @media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:16px}.lesson-card{gap:6px}.node{width:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="winterSky" hidden></div>
-<canvas id="snowCanvas" aria-hidden="true" hidden></canvas>
+<div id="autumnSky" hidden></div>
+<canvas id="weatherCanvas" aria-hidden="true" hidden></canvas>
 <div class="app">
 <header class="topbar">
  <div class="logo"><div class="logo-mark" id="logoMark"></div><div><div class="logo-name">SCHOOL<span>.</span></div><div class="logo-sub">STUDENT PLANNER</div></div></div>
@@ -215,11 +225,22 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 </section>
 <section class="page" id="settings">
  <h1 class="page-title">Настройки<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Внешний вид, анимации и зимний декор</div>
+ <div class="sub">Внешний вид, анимации и сезонный декор</div>
  <div class="settings-section"><div class="settings-section-title">Темы</div><div class="theme-grid" id="themeGrid"></div></div>
  <div class="settings-section"><div class="settings-section-title">Цвет акцента</div><div class="settings-group" style="padding:14px"><div class="color-grid" id="colorGrid"></div><label class="custom-color"><input type="color" id="customColor"> Свой цвет</label></div></div>
- <div class="settings-section"><div class="settings-section-title">❄ Зимнее оформление</div><div class="settings-group" id="winterSettings"></div>
- <div class="snow-preview" id="snowPreview"><strong>Проверка снега и льда</strong><div class="sub">Проведи по верхнему краю карточки пальцем или мышью.</div></div></div>
+ <div class="settings-section">
+  <details class="settings-group"><summary>❄ Зимнее оформление</summary><div id="winterSettings"></div>
+   <div class="decor-preview" id="snowPreview"><strong>Проверка снега и льда</strong><div class="sub">Проведи по верхнему краю карточки.</div></div>
+  </details>
+ </div>
+ <div class="settings-section">
+  <details class="settings-group"><summary>🍂 Осеннее оформление</summary><div id="autumnSettings"></div>
+   <div class="decor-preview" id="leafPreview"><strong>Проверка листьев</strong><div class="sub">Смахни листья с верхнего края карточки.</div></div>
+  </details>
+ </div>
+ <div class="settings-section">
+  <details class="settings-group"><summary>🌧 Дождь</summary><div id="rainSettings"></div></details>
+ </div>
  <div class="settings-section"><div class="settings-section-title">Анимации</div><div class="settings-group" id="motionSettings"></div></div>
  <div class="settings-section"><div class="settings-section-title">Интерфейс</div><div class="settings-group" id="layoutSettings"></div></div>
  <div class="settings-section"><div class="settings-section-title">Данные</div>
@@ -232,20 +253,6 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 "use strict";
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
-const icons={
- home:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/>',
- week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18"/>',
- bells:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
- calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',
- settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
- check:'<path d="m5 12 4 4L19 6"/>',
- snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',
- cards:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/>',
- motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
- sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>'
-};
-const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.sliders}</svg>`;
-$("logoMark").innerHTML=svg("cards");$("heroIcon").innerHTML=svg("bells");
 const schedule={
  1:[{n:1,s:"Разговоры о важном",r:"5"},{n:2,s:"Математика",r:"20"},{n:3,s:"Русский язык",r:"25"},{n:4,s:"Английский язык",r:"41/40"},{n:5,s:"Литература",r:"13"},{n:6,s:"ИЗО",r:"4"}],
  2:[{n:0,s:"История",r:"5"},{n:1,s:"Музыка",r:"51"},{n:2,s:"Литература",r:"13"},{n:3,s:"Биология",r:"13"},{n:4,s:"Математика",r:"20"},{n:5,s:"Русский язык",r:"25"},{n:6,s:"География",r:"24"}],
@@ -257,6 +264,22 @@ const schedule={
 const times={0:["12:10","12:50"],1:["12:55","13:35"],2:["13:45","14:25"],3:["14:40","15:20"],4:["15:35","16:15"],5:["16:20","17:00"],6:["17:05","17:45"],7:["17:50","18:30"]};
 const days=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
 const short=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const icons={
+ home:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/>',
+ week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18"/>',
+ bells:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
+ calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',
+ settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>',
+ cards:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/>',
+ motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+ leaf:'<path d="M20 3C8 2 2 10 7 17s17 1 13-14Z"/><path d="M3 21 16 8"/>',
+ rain:'<path d="M5 15a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1 1 7M8 17l-2 4m8-4-2 4m8-4-2 4"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.sliders}</svg>`;
+$("logoMark").innerHTML=svg("cards");$("heroIcon").innerHTML=svg("bells");
 const themes={
  light:{bg:"#f5f5f2",paper:"#ffffff",paper2:"#efefed",ink:"#191a20",muted:"#747681",line:"#e4e4e1",accent:"#394be8",name:"Minimal Light",desc:"Светлая классика"},
  dark:{bg:"#151620",paper:"#20212e",paper2:"#2b2c3a",ink:"#f4f3fa",muted:"#a2a3b4",line:"#333443",accent:"#a18bff",name:"Midnight",desc:"Тёмная тема"},
@@ -266,7 +289,7 @@ const themes={
 const colors=[["#394be8","Синий"],["#8955dc","Фиолетовый"],["#e05d86","Розовый"],["#168c91","Бирюзовый"],["#d07837","Оранжевый"],["#518c45","Зелёный"]];
 const defaults={
  theme:"light",accent:"#394be8",iconStyle:"outline",hideIcons:false,
- animations:true,spring:true,cards:true,motion:"normal",effects:60,
+ animations:true,spring:true,cards:true,motion:"normal",
  density:"normal",font:100,radius:19,compactNav:false,
  holiday:true,snow:true,snowDensity:60,snowSpeed:100,snowShape:"mixed",
  snowSize:100,snowOpacity:75,snowWind:15,snowLayer:"front",
@@ -274,7 +297,11 @@ const defaults={
  interact:true,interactionMode:"push",pushPower:65,brush:35,
  refill:true,refillDelay:3,refillSpeed:40,
  icicles:true,iceDensity:45,iceLength:32,iceWidth:9,iceOpacity:85,
- iceColor:"blue",iceDetail:true,iceVariation:70
+ iceColor:"blue",iceDetail:true,iceVariation:70,
+ autumn:false,leaves:true,leafDensity:55,leafSpeed:85,leafSize:100,
+ leafWind:25,leafShape:"mixed",leafLayer:"front",leafCaps:true,
+ leafAmount:45,leafInteract:true,leafRefill:true,leafDelay:8,
+ rain:false,rainDensity:65,rainSpeed:100,rainOpacity:45,rainWind:20,rainLength:100
 };
 function readStore(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:f}catch{return f}}
 function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -311,7 +338,8 @@ function applyAppearance(){
  all("[data-segment]").forEach(b=>{const on=settings[b.dataset.segment]===b.dataset.value;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});
  all("[data-range]").forEach(b=>{b.value=settings[b.dataset.range];$(b.id+"Value").textContent=b.value+b.dataset.unit});
  $("winterSky").hidden=!settings.holiday;
- updateSnow();queueCaps();
+ $("autumnSky").hidden=!settings.autumn;
+ updateWeather();queueDecor();
 }
 function changeSetting(k,v){settings[k]=v;saveSettings();applyAppearance()}
 function switchRow(k,label,desc,icon="sliders"){
@@ -354,6 +382,27 @@ $("winterSettings").innerHTML=
  rangeRow("snowSize","Размер снежинок",40,200,5,"%")+
  rangeRow("snowOpacity","Непрозрачность",10,100,5,"%")+
  rangeRow("snowWind","Ветер",0,100,5,"%");
+$("autumnSettings").innerHTML=
+ switchRow("autumn","Осенний режим","Тёплый фон и осенний декор","leaf")+
+ switchRow("leaves","Листопад","Листья плавно кружатся и падают","leaf")+
+ segment("leafShape","Форма листьев",[["maple","Кленовые"],["oval","Овальные"],["mixed","Разные"]])+
+ segment("leafLayer","Слой листопада",[["back","Фон"],["front","Передний"]])+
+ rangeRow("leafDensity","Количество листьев",0,150,5,"%")+
+ rangeRow("leafSpeed","Скорость падения",20,200,5,"%")+
+ rangeRow("leafSize","Размер листьев",40,200,5,"%")+
+ rangeRow("leafWind","Ветер",0,100,5,"%")+
+ switchRow("leafCaps","Листья на карточках","Осенние листья лежат на верхних краях","cards")+
+ rangeRow("leafAmount","Количество на карточках",0,100,5,"%")+
+ switchRow("leafInteract","Смахивание листьев","Проведи пальцем по листьям","motion")+
+ switchRow("leafRefill","Возвращать листья","Новые листья постепенно появляются","leaf")+
+ rangeRow("leafDelay","Пауза до появления",1,30,1," сек");
+$("rainSettings").innerHTML=
+ switchRow("rain","Дождь","Дождевые полосы с наклоном от ветра","rain")+
+ rangeRow("rainDensity","Интенсивность",0,150,5,"%")+
+ rangeRow("rainSpeed","Скорость капель",20,200,5,"%")+
+ rangeRow("rainOpacity","Прозрачность дождя",5,100,5,"%")+
+ rangeRow("rainWind","Наклон от ветра",0,100,5,"%")+
+ rangeRow("rainLength","Длина капель",40,200,5,"%");
 $("motionSettings").innerHTML=
  switchRow("animations","Все анимации","Переходы и движение","motion")+
  switchRow("spring","Пружинные эффекты","Реакция на нажатия")+
@@ -373,187 +422,176 @@ $("settings").addEventListener("click",e=>{
  else if(b.dataset.segment)changeSetting(b.dataset.segment,b.dataset.value);
 });
 $("settings").addEventListener("input",e=>{
- const b=e.target;if(b.dataset.range)changeSetting(b.dataset.range,Number(b.value));
- if(b.id==="customColor")changeSetting("accent",b.value);
+ const b=e.target;
+ if(b.dataset.range)changeSetting(b.dataset.range,Number(b.value));
+ else if(b.id==="customColor")changeSetting("accent",b.value);
 });
 $("resetAppearance").onclick=()=>{if(confirm("Сбросить оформление?")){settings={...defaults};saveSettings();applyAppearance();showToast("Оформление сброшено")}};
-$("resetProgress").onclick=()=>{if(confirm("Снять все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
-/* ФИЗИКА СНЕГА И ЛЁД */
+$("resetProgress").onclick=()=>{if(confirm("Сбросить все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
+/* ДЕКОР НА КАРТОЧКАХ */
 const NS="http://www.w3.org/2000/svg";
-const capSelector=".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.day-summary,.day-btn,.calc-panel,.settings-group,.theme-option,.snow-preview,.empty";
-const capStates=new WeakMap();
-let capFrame=0,capCounter=0,physicsRAF=0,lastPhysics=0;
-function rng(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 function makeSVG(tag,attrs={}){
  const el=document.createElementNS(NS,tag);
- Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;
+ Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+ return el;
 }
-function queueCaps(){
- if(capFrame)return;
- capFrame=requestAnimationFrame(()=>{capFrame=0;drawCaps()});
+function rng(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+const capSelector=".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.day-summary,.day-btn,.calc-panel,.settings-group,.theme-option,.decor-preview,.empty";
+const decorStates=new Map();
+let decorRAF=0,physicsRAF=0,lastPhysics=0,capCounter=0;
+function queueDecor(){if(!decorRAF)decorRAF=requestAnimationFrame(()=>{decorRAF=0;drawDecor()})}
+const capObserver=typeof ResizeObserver!=="undefined"?new ResizeObserver(queueDecor):null;
+function removeDecor(el,st){
+ st.layer.remove();st.grab?.remove();el.classList.remove("decor-host");
+ capObserver?.unobserve(el);decorStates.delete(el);
 }
-const capObserver=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>queueCaps()):null;
-const fmt=n=>Number(n.toFixed(2));
-function radiusPair(v,w,h){
- const p=v.split(/\s+/),cv=(s,b)=>s.endsWith("%")?parseFloat(s)*b/100:parseFloat(s)||0;
- return [cv(p[0],w),cv(p[1]||p[0],h)];
-}
-function geometry(el){
- const cs=getComputedStyle(el),w=el.offsetWidth,h=el.offsetHeight;
- let [lx,ly]=radiusPair(cs.borderTopLeftRadius,w,h),[rx,ry]=radiusPair(cs.borderTopRightRadius,w,h);
- let [blx,bly]=radiusPair(cs.borderBottomLeftRadius,w,h),[brx,bry]=radiusPair(cs.borderBottomRightRadius,w,h);
- const f=Math.min(1,w/Math.max(1,lx+rx),w/Math.max(1,blx+brx),h/Math.max(1,ly+bly),h/Math.max(1,ry+bry));
- lx*=f;ly*=f;rx*=f;ry*=f;blx*=f;bly*=f;brx*=f;bry*=f;
- const top=x=>x<lx&&lx>0?ly*(1-Math.sqrt(Math.max(0,1-((x-lx)/lx)**2))):x>w-rx&&rx>0?ry*(1-Math.sqrt(Math.max(0,1-((x-w+rx)/rx)**2))):0;
- const bottom=x=>x<blx&&blx>0?h-bly*(1-Math.sqrt(Math.max(0,1-((x-blx)/blx)**2))):x>w-brx&&brx>0?h-bry*(1-Math.sqrt(Math.max(0,1-((x-w+brx)/brx)**2))):h;
- return {w,h,top,bottom,lx,rx,ly,ry,blx,brx};
-}
-function smooth(points){
- let d="";
- for(let i=1;i<points.length-1;i++){
-  const [x,y]=points[i],n=points[i+1];
-  d+=` Q ${fmt(x)} ${fmt(y)} ${fmt((x+n[0])/2)} ${fmt((y+n[1])/2)}`;
- }
- const p=points[points.length-1];return d+` L ${fmt(p[0])} ${fmt(p[1])}`;
-}
-function path(s,d,fill,attrs={}){
- s.appendChild(makeSVG("path",{d,fill,...attrs}));
-}
-function gradient(defs,id,stops,x2="100%",y2="0%"){
- const g=makeSVG("linearGradient",{id,x1:"0%",y1:"0%",x2,y2});
- stops.forEach(([o,c,a])=>g.appendChild(makeSVG("stop",{offset:o,"stop-color":c,"stop-opacity":a})));
- defs.appendChild(g);return `url(#${id})`;
-}
-function drawCaps(){
- const enabled=settings.holiday&&(settings.snowCaps||settings.icicles);
+function drawDecor(){
+ for(const [el,st] of decorStates)if(!el.isConnected)removeDecor(el,st);
+ const winter=settings.holiday&&(settings.snowCaps||settings.icicles);
+ const autumn=settings.autumn&&settings.leafCaps&&settings.leafAmount>0;
  all(capSelector).forEach(el=>{
-  let st=capStates.get(el);
-  if(!enabled){
-   if(st){st.layer.remove();st.grab?.remove();capObserver?.unobserve(el);capStates.delete(el);el.classList.remove("snow-host")}
-   return;
-  }
+  if(el.tagName==="DETAILS")return;
+  let st=decorStates.get(el);
+  if(!winter&&!autumn){if(st)removeDecor(el,st);return}
   if(!el.getClientRects().length||!el.offsetWidth)return;
   if(!st){
-   el.classList.add("snow-host");
-   const layer=document.createElement("div");layer.className="snow-surface";layer.setAttribute("aria-hidden","true");el.appendChild(layer);
-   st={el,layer,seed:++capCounter*7919+131,heights:[],signature:"",lastTouch:0,grab:null,active:false};
-   capStates.set(el,st);capObserver?.observe(el);
+   el.classList.add("decor-host");
+   const layer=document.createElement("div");layer.className="decor-layer";layer.setAttribute("aria-hidden","true");el.appendChild(layer);
+   st={el,layer,seed:++capCounter*7919+131,signature:"",heights:[],leaves:[],lastTouch:0,active:false,grab:null};
+   decorStates.set(el,st);capObserver?.observe(el);
   }
-  const g=geometry(el);
-  const sig=JSON.stringify([g.w,g.h,g.lx,g.ly,g.rx,g.ry,g.blx,g.brx,
-   settings.snowCaps,settings.capDepth,settings.capRough,settings.capOpacity,
-   settings.icicles,settings.iceDensity,settings.iceLength,settings.iceWidth,
-   settings.iceVariation,settings.iceOpacity,settings.iceColor,settings.iceDetail]);
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const sig=JSON.stringify([w,h,settings.radius,winter,autumn,settings.snowCaps,settings.capDepth,settings.capRough,settings.capOpacity,settings.icicles,settings.iceDensity,settings.iceLength,settings.iceWidth,settings.iceVariation,settings.iceOpacity,settings.iceColor,settings.iceDetail,settings.leafAmount,settings.leafShape]);
   if(st.signature!==sig){
-   const count=Math.max(16,Math.ceil(g.w/3));
-   const old=st.heights;
+   st.signature=sig;st.w=w;st.h=h;
+   const count=Math.max(16,Math.ceil(w/3)),old=st.heights;
    st.heights=Array.from({length:count+1},(_,i)=>old.length?old[Math.round(i/count*(old.length-1))]??1:1);
-   st.g=g;st.signature=sig;
-   buildIce(st);paintCap(st);
+   buildDecor(st,winter,autumn);
   }
-  const interactive=settings.snowCaps&&settings.interact;
+  const interactive=(winter&&settings.snowCaps&&settings.interact)||(autumn&&settings.leafInteract);
   if(interactive&&!st.grab){
-   const grab=document.createElement("div");grab.className="snow-grab";grab.setAttribute("aria-hidden","true");
-   el.appendChild(grab);st.grab=grab;bindGrab(st);
+   st.grab=document.createElement("div");st.grab.className="decor-grab";st.grab.setAttribute("aria-hidden","true");el.appendChild(st.grab);bindGrab(st);
   }else if(!interactive&&st.grab){st.grab.remove();st.grab=null;st.active=false}
-  if(st.grab){
-   st.grab.style.height=Math.max(14,settings.capDepth+8)+"px";
-   st.grab.style.top=-Math.ceil(settings.capDepth*.4)+"px";
-  }
+  if(st.grab)st.grab.style.height=Math.max(22,settings.capDepth+10)+"px";
  });
 }
-function buildIce(st){
- const {g,layer,seed}=st,{w,h}=g;
+function leafPath(type){
+ return type==="maple"?"M0 10 L-2 4 L-10 5 L-7 0 L-12 -4 L-6 -5 L-7 -11 L-2 -8 L0 -15 L3 -8 L8 -11 L7 -5 L12 -4 L8 0 L10 5 L2 4 Z":
+ "M0 10 C-15 3 -9 -9 0 -15 C9 -9 15 3 0 10 Z";
+}
+const leafColors=[["#e5a331","#a65322"],["#d76828","#973a20"],["#c34b32","#802e23"],["#e3bf55","#aa7527"],["#aa7837","#724822"]];
+function buildDecor(st,winter,autumn){
+ const {w,h,seed}=st,rand=rng(seed);
  const s=makeSVG("svg",{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:"none"});
  const defs=makeSVG("defs");s.appendChild(defs);
- const id="ice"+seed;
- st.ice=makeSVG("g");st.cap=makeSVG("g");s.append(st.ice,st.cap);
- const palette=settings.iceColor==="clear"?["#739eb4","#eafaff","#ffffff","#a9d8e9"]:
- settings.iceColor==="frost"?["#607cae","#d9e8ff","#f6f7ff","#839bc9"]:
- ["#3783bb","#d9f7ff","#f2fdff","#6bb9e7"];
- const fill=gradient(defs,id+"body",[[0,palette[0],.92],[.16,palette[1],.83],[.33,palette[2],.96],[.51,palette[3],.65],[.72,palette[1],.88],[1,palette[0],.9]]);
- const facet=gradient(defs,id+"facet",[[0,"#ffffff",.9],[.45,palette[1],.5],[1,palette[0],.65]],"40%","100%");
- st.snowFill=gradient(defs,id+"snow",[[0,"#ffffff",1],[.42,"#f7fcff",1],[.75,"#dbeaf8",1],[1,"#a8c6e4",1]],"0%","100%");
- const rand=rng(seed);
- if(settings.icicles&&settings.iceDensity>0){
-  const n=Math.max(1,Math.round(w/17*settings.iceDensity/100));
-  const cell=w/n;
+ const grad=(id,stops,x2="100%",y2="0%")=>{
+  const g=makeSVG("linearGradient",{id,x1:"0%",y1:"0%",x2,y2});
+  stops.forEach(([o,c,a=1])=>g.appendChild(makeSVG("stop",{offset:o,"stop-color":c,"stop-opacity":a})));defs.appendChild(g);return `url(#${id})`;
+ };
+ const path=(g,d,fill,attrs={})=>g.appendChild(makeSVG("path",{d,fill,...attrs}));
+ const rad=Math.min(settings.radius,w/2,h/2);
+ const edge=x=>{const d=Math.min(x,w-x);return d>=rad?0:rad-Math.sqrt(Math.max(0,rad*rad-(rad-d)*(rad-d)))};
+ const bottom=x=>h-edge(x);
+ st.cap=makeSVG("g");st.ice=makeSVG("g");st.leafGroup=makeSVG("g");
+ s.append(st.ice,st.cap,st.leafGroup);
+ st.edge=edge;st.snowFill=grad("snow"+seed,[[0,"#ffffff"],[.5,"#f2faff"],[1,"#a8c6e4"]],"0%","100%");
+ if(winter&&settings.icicles&&settings.iceDensity>0){
+  const palette=settings.iceColor==="clear"?["#739eb4","#eafaff","#ffffff","#a9d8e9"]:settings.iceColor==="frost"?["#607cae","#d9e8ff","#f6f7ff","#839bc9"]:["#3783bb","#d9f7ff","#f2fdff","#6bb9e7"];
+  const fill=grad("ice"+seed,[[0,palette[0]],[.16,palette[1]],[.33,palette[2]],[.51,palette[3]],[.72,palette[1]],[1,palette[0]]]);
   st.ice.setAttribute("opacity",settings.iceOpacity/100);
+  const n=Math.max(1,Math.round(w/17*settings.iceDensity/100)),cell=w/n;
   for(let i=0;i<n;i++){
-   const x=(i+.5+(rand()-.5)*.32)*cell;
-   const variation=settings.iceVariation/100;
-   const len=settings.iceLength*(1-variation*.85+rand()*variation*.85);
-   const width=Math.min(cell*.85,settings.iceWidth*(1-variation*.45+rand()*variation*.8));
-   const y=g.bottom(x)-1;
-   const L=x-width/2,R=x+width/2,tip=x+(rand()-.5)*width*.5;
-   const y1=y+len*.28,y2=y+len*.66;
-   const d=`M ${fmt(L)} ${fmt(y)} Q ${fmt(L-width*.08)} ${fmt(y1)} ${fmt(L+width*.17)} ${fmt(y2)} Q ${fmt(tip-width*.08)} ${fmt(y+len*.88)} ${fmt(tip)} ${fmt(y+len)} Q ${fmt(R-width*.12)} ${fmt(y+len*.65)} ${fmt(R)} ${fmt(y)} Z`;
-   path(st.ice,d,fill,{stroke:palette[0],"stroke-width":.6,"stroke-opacity":.8});
-   path(st.ice,`M ${fmt(x-width*.12)} ${fmt(y+1)} L ${fmt(R-width*.1)} ${fmt(y+2)} Q ${fmt(R-width*.15)} ${fmt(y+len*.45)} ${fmt(tip)} ${fmt(y+len*.97)} Z`,facet);
-   if(settings.iceDetail){
-    path(st.ice,`M ${fmt(L+width*.22)} ${fmt(y+2)} Q ${fmt(L+width*.25)} ${fmt(y+len*.42)} ${fmt(tip)} ${fmt(y+len*.85)}`,"none",{stroke:"#fff","stroke-width":Math.max(.7,width*.12),"stroke-linecap":"round",opacity:.9});
-    if(len>15){
-     path(st.ice,`M ${fmt(x+width*.17)} ${fmt(y+len*.1)} l ${fmt(-width*.22)} ${fmt(len*.21)} l ${fmt(width*.14)} ${fmt(len*.13)} l ${fmt(-width*.07)} ${fmt(len*.18)}`,"none",{stroke:palette[0],"stroke-width":.65,opacity:.75});
-     path(st.ice,`M ${fmt(x)} ${fmt(y+len*.2)} l ${fmt(width*.1)} ${fmt(len*.12)} l ${fmt(-width*.06)} ${fmt(len*.15)}`,"none",{stroke:"#fff","stroke-width":.65,opacity:.8});
-    }
-   }
+   const x=(i+.5+(rand()-.5)*.32)*cell,v=settings.iceVariation/100;
+   const len=settings.iceLength*(1-v*.85+rand()*v*.85);
+   const width=Math.min(cell*.85,settings.iceWidth*(1-v*.45+rand()*v*.8));
+   const y=bottom(x)-1,L=x-width/2,R=x+width/2,tip=x+(rand()-.5)*width*.5;
+   path(st.ice,`M${L} ${y} Q${L} ${y+len*.5} ${tip} ${y+len} Q${R} ${y+len*.5} ${R} ${y}Z`,fill,{stroke:palette[0],"stroke-width":.6});
+   if(settings.iceDetail)path(st.ice,`M${L+width*.25} ${y+2} Q${L+width*.25} ${y+len*.5} ${tip} ${y+len*.86}`,"none",{stroke:"#fff","stroke-width":Math.max(.7,width*.12),"stroke-linecap":"round",opacity:.9});
   }
  }
- layer.replaceChildren(s);
+ st.snowEnabled=winter&&settings.snowCaps;
+ paintCap(st);
+ if(autumn){
+  const n=Math.max(1,Math.round(w/13*settings.leafAmount/100));
+  st.leaves=Array.from({length:n},(_,i)=>{
+   const x=(i+.5+(rand()-.5)*.4)*w/n;
+   const type=settings.leafShape==="mixed"?(rand()<.5?"maple":"oval"):settings.leafShape;
+   const color=leafColors[Math.floor(rand()*leafColors.length)];
+   const angle=rand()*100-50,size=.55+rand()*.45;
+   const g=makeSVG("g");
+   path(g,leafPath(type),color[0],{stroke:color[1],"stroke-width":.8,"stroke-linejoin":"round"});
+   path(g,"M0 13 0 -10 M0 3 -6 -2 M0 0 6 -5","none",{stroke:color[1],"stroke-width":1,"stroke-linecap":"round"});
+   st.leafGroup.appendChild(g);
+   return {x,angle,size,g,visible:true,removed:0};
+  });
+ }else st.leaves=[];
+ st.layer.replaceChildren(s);paintLeaves(st);
 }
 function paintCap(st){
- const {g,cap}=st;if(!g||!cap)return;
- cap.replaceChildren();
- if(!settings.snowCaps)return;
- const {w,top,lx,rx}=g,depth=settings.capDepth,rough=settings.capRough/100;
- const rand=rng(st.seed),phase=rand()*6.28,phase2=rand()*6.28;
- const a=[],b=[],hi=[],N=st.heights.length-1;
+ if(!st.cap)return;
+ st.cap.replaceChildren();
+ if(!st.snowEnabled)return;
+ const {w,heights,edge}=st,depth=settings.capDepth,rough=settings.capRough/100;
+ const N=heights.length-1,pts=[];
  for(let i=0;i<=N;i++){
-  const x=w*i/N,base=top(x);
-  const edge=Math.min(1,Math.min(x,w-x)/Math.max(5,Math.min(lx,rx)*.7));
-  const wave=(Math.sin(x*.09+phase)*.18+Math.sin(x*.22+phase2)*.08)*rough;
-  const thick=depth*(.72+wave+rand()*.12)*(.28+.72*edge)*st.heights[i];
-  a.push([x,base-thick*.52]);b.push([x,base+thick*(.48+rand()*.18)]);
-  hi.push([x,base-thick*.34]);
+  const x=i/N*w,y=edge(x)-depth*heights[i]*(.7+rough*.25*Math.sin(i*.65+st.seed)+rough*.12*Math.sin(i*1.7));
+  pts.push([x,y]);
  }
- const rev=b.reverse(),first=a[0];
- const d=`M ${fmt(first[0])} ${fmt(first[1])}`+smooth(a)+` L ${fmt(rev[0][0])} ${fmt(rev[0][1])}`+smooth(rev)+" Z";
- cap.setAttribute("opacity",settings.capOpacity/100);
- path(cap,d,st.snowFill,{stroke:"#bdd5ec","stroke-width":.6,"stroke-linejoin":"round"});
- path(cap,`M ${fmt(hi[0][0])} ${fmt(hi[0][1])}`+smooth(hi),"none",{stroke:"#fff","stroke-width":1.2,opacity:.8,"stroke-linecap":"round"});
+ let d=`M0 ${edge(0)+2} L${pts[0][0]} ${pts[0][1]}`;
+ for(let i=1;i<pts.length;i++){
+  const a=pts[i-1],b=pts[i];d+=` Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`;
+ }
+ d+=` L${w} ${edge(w)+2}`;
+ for(let i=N;i>=0;i--)d+=` L${i/N*w} ${edge(i/N*w)+2}`;
+ d+=" Z";
+ st.cap.setAttribute("opacity",settings.capOpacity/100);
+ st.cap.appendChild(makeSVG("path",{d,fill:st.snowFill,stroke:"#bdd5ec","stroke-width":.6,"stroke-linejoin":"round"}));
+}
+function paintLeaves(st){
+ for(const l of st.leaves){
+  l.g.setAttribute("visibility",l.visible?"visible":"hidden");
+  l.g.setAttribute("transform",`translate(${l.x} ${st.edge(l.x)-2}) rotate(${l.angle}) scale(${l.size})`);
+ }
 }
 function bindGrab(st){
- const el=st.grab;
- let pointer=null,prev=0;
+ const el=st.grab;let pointer=null,prev=0;
  function disturb(x,dx){
-  const {g,heights}=st;if(!g)return;
-  const N=heights.length-1,rad=settings.brush/2,power=settings.pushPower/100;
-  const old=heights.slice(),dir=dx>=0?1:-1;
-  for(let i=0;i<=N;i++){
-   const px=g.w*i/N,dist=Math.abs(px-x);
-   if(dist>rad)continue;
-   const weight=(1-dist/rad)**1.4;
-   if(settings.interactionMode==="clear"){
-    heights[i]=Math.max(0,old[i]-weight*power*.55);
-   }else{
-    const j=i-dir*Math.max(1,Math.round(Math.abs(dx)/g.w*N*.7));
-    const shifted=j>=0&&j<=N?old[j]:0;
-    heights[i]=Math.max(0,Math.min(1.7,old[i]+(shifted-old[i])*weight*power));
+  if(st.snowEnabled&&settings.interact){
+   const N=st.heights.length-1,rad=settings.brush/2,power=settings.pushPower/100;
+   const old=st.heights.slice();
+   for(let i=0;i<=N;i++){
+    const px=i/N*st.w,dist=Math.abs(px-x);
+    if(dist>rad)continue;
+    const f=(1-dist/rad)*power;
+    if(settings.interactionMode==="clear")st.heights[i]=Math.max(0,old[i]-f*.65);
+    else{
+     const j=Math.max(0,Math.min(N,Math.round(i-dx*N/st.w)));
+     st.heights[i]=Math.max(0,Math.min(1.7,old[i]*(1-f)+old[j]*f));
+    }
    }
+   paintCap(st);
   }
-  st.lastTouch=performance.now();paintCap(st);startPhysics();
+  if(settings.autumn&&settings.leafCaps&&settings.leafInteract){
+   for(const l of st.leaves){
+    if(l.visible&&Math.abs(l.x-x)<Math.max(12,settings.brush/2)){
+     l.visible=false;l.removed=performance.now();
+     spawnFallingLeaf(st.el,l);
+    }
+   }
+   paintLeaves(st);
+  }
+  st.lastTouch=performance.now();startPhysics();
  }
  el.addEventListener("pointerdown",e=>{
-  if(!settings.interact||!settings.snowCaps)return;
   e.preventDefault();pointer=e.pointerId;st.active=true;
-  const r=st.el.getBoundingClientRect();prev=(e.clientX-r.left)*st.g.w/r.width;
+  const r=st.el.getBoundingClientRect();prev=(e.clientX-r.left)*st.w/r.width;
   el.setPointerCapture(e.pointerId);
-  if(settings.interactionMode==="clear")disturb(prev,0);
+  if(settings.interactionMode==="clear"||settings.autumn)disturb(prev,0);
  });
  el.addEventListener("pointermove",e=>{
   if(pointer!==e.pointerId)return;
-  const r=st.el.getBoundingClientRect(),x=Math.max(0,Math.min(st.g.w,(e.clientX-r.left)*st.g.w/r.width));
-  const dx=x-prev;if(Math.abs(dx)<.5)return;
+  const r=st.el.getBoundingClientRect(),x=Math.max(0,Math.min(st.w,(e.clientX-r.left)*st.w/r.width)),dx=x-prev;
+  if(Math.abs(dx)<.5)return;
   const steps=Math.max(1,Math.ceil(Math.abs(dx)/5));
   for(let k=1;k<=steps;k++)disturb(prev+dx*k/steps,dx/steps);
   prev=x;
@@ -562,97 +600,159 @@ function bindGrab(st){
  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("lostpointercapture",end);
 }
 function startPhysics(){
- if(physicsRAF||!settings.refill||!settings.holiday||!settings.snowCaps||document.hidden)return;
+ if(physicsRAF||document.hidden)return;
  lastPhysics=performance.now();physicsRAF=requestAnimationFrame(physicsTick);
 }
 function physicsTick(t){
- physicsRAF=0;
- if(!settings.refill||!settings.holiday||!settings.snowCaps||document.hidden)return;
+ physicsRAF=0;if(document.hidden)return;
  const dt=Math.min(.1,(t-lastPhysics)/1000);lastPhysics=t;
  let pending=false;
- all(capSelector).forEach(el=>{
-  const st=capStates.get(el);if(!st||!el.getClientRects().length)return;
-  if(st.active||t-st.lastTouch<settings.refillDelay*1000){if(st.heights.some(v=>Math.abs(v-1)>.005))pending=true;return}
-  let changed=false;
-  for(let i=0;i<st.heights.length;i++){
-   const v=st.heights[i],step=dt*settings.refillSpeed/100;
-   if(Math.abs(v-1)<.005){st.heights[i]=1;continue}
-   st.heights[i]=v<1?Math.min(1,v+step):Math.max(1,v-step*.35);
-   changed=true;
+ for(const st of decorStates.values()){
+  if(!st.el.getClientRects().length)continue;
+  if(settings.holiday&&st.snowEnabled&&settings.refill){
+   let changed=false;
+   for(let i=0;i<st.heights.length;i++){
+    const v=st.heights[i];if(Math.abs(v-1)<.005)continue;
+    pending=true;
+    if(st.active||t-st.lastTouch<settings.refillDelay*1000)continue;
+    const step=dt*settings.refillSpeed/100;
+    st.heights[i]=v<1?Math.min(1,v+step):Math.max(1,v-step*.35);changed=true;
+   }
+   if(changed)paintCap(st);
   }
-  if(changed){paintCap(st);pending=true}
- });
+  if(settings.autumn&&settings.leafCaps&&settings.leafRefill){
+   let changed=false;
+   for(const l of st.leaves)if(!l.visible){
+    pending=true;
+    if(!st.active&&t-l.removed>=settings.leafDelay*1000){l.visible=true;changed=true}
+   }
+   if(changed)paintLeaves(st);
+  }
+ }
  if(pending)physicsRAF=requestAnimationFrame(physicsTick);
 }
 const mutationObserver=new MutationObserver(records=>{
- if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.closest(".snow-surface")&&!n.classList.contains("snow-surface")&&!n.classList.contains("snow-grab"))))queueCaps();
+ if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.closest(".decor-layer")&&!n.classList.contains("decor-layer")&&!n.classList.contains("decor-grab"))))queueDecor();
 });
 mutationObserver.observe(document.querySelector(".app"),{childList:true,subtree:true});
-window.addEventListener("resize",queueCaps);
-/* ПАДАЮЩИЙ СНЕГ */
-const snowCanvas=$("snowCanvas"),ctx=snowCanvas.getContext("2d");
+window.addEventListener("resize",queueDecor);
+/* СНЕГОПАД, ЛИСТОПАД И ДОЖДЬ */
+const canvas=$("weatherCanvas"),ctx=canvas.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let flakes=[],snowW=0,snowH=0,snowRAF=0,snowPrev=0,snowSignature="";
-function crystalSprite(variant){
+let particles=[],rainDrops=[],falling=[],weatherRAF=0,weatherPrev=0,weatherSig="",W=0,H=0;
+function sprite(kind,variant){
  const c=document.createElement("canvas");c.width=96;c.height=96;
  const p=c.getContext("2d");p.translate(48,48);
- p.strokeStyle=variant?"#eaf7ff":"#b9d9f6";p.lineWidth=2.3;p.lineCap="round";
- p.shadowColor="#8fb9e7";p.shadowBlur=3;
- for(let i=0;i<6;i++){
-  p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
-  for(const [a,b] of [[15,8],[24,9],[31,6]]){
-   p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
+ if(kind==="snow"){
+  p.strokeStyle=variant?"#eaf7ff":"#b9d9f6";p.lineWidth=2.3;p.lineCap="round";
+  p.shadowColor="#8fb9e7";p.shadowBlur=3;
+  for(let i=0;i<6;i++){
+   p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
+   for(const [a,b] of [[15,8],[24,9],[31,6]]){
+    p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
+   }
+   p.stroke();p.restore();
   }
-  p.stroke();p.restore();
+ }else{
+  const type=settings.leafShape==="mixed"?(variant%2?"oval":"maple"):settings.leafShape;
+  const colors=leafColors[variant%leafColors.length];
+  p.scale(2.4,2.4);p.translate(0,2);
+  const shape=new Path2D(leafPath(type));
+  const g=p.createLinearGradient(-10,-10,10,10);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);
+  p.fillStyle=g;p.fill(shape);p.strokeStyle=colors[1];p.lineWidth=.8;p.stroke(shape);
+  p.beginPath();p.moveTo(0,13);p.lineTo(0,-11);p.moveTo(0,3);p.lineTo(-6,-2);p.moveTo(0,0);p.lineTo(6,-5);p.stroke();
  }
  return c;
 }
-const crystals=[crystalSprite(0),crystalSprite(1)];
-function initSnow(){
- snowW=innerWidth;snowH=innerHeight;
- const dpr=Math.min(devicePixelRatio||1,2);
- snowCanvas.width=Math.round(snowW*dpr);snowCanvas.height=Math.round(snowH*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
- const n=Math.round(Math.min(180,Math.max(30,snowW*snowH/5500))*settings.snowDensity/60);
- flakes=Array.from({length:n},(_,i)=>{
-  const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
-  return {x:Math.random()*snowW,y:Math.random()*snowH,size:(detailed?12+Math.random()*17:2+Math.random()*5)*settings.snowSize/100,
-   speed:12+Math.random()*30,alpha:.45+Math.random()*.55,phase:Math.random()*6.28,
-   angle:Math.random()*6.28,spin:(Math.random()-.5)*.8,detailed,variant:i%2};
- });
+const crystals=[sprite("snow",0),sprite("snow",1)];
+let leafSprites=[];
+function spawnFallingLeaf(el,l){
+ if(!settings.animations||reduced.matches)return;
+ const r=el.getBoundingClientRect();
+ falling.push({x:r.left+l.x,y:r.top-3,angle:l.angle*Math.PI/180,size:30*l.size,vy:35,vx:(Math.random()-.5)*70,phase:Math.random()*6,life:0,variant:Math.floor(Math.random()*5)});
+ if(!weatherRAF){weatherPrev=0;weatherRAF=requestAnimationFrame(weatherFrame)}
 }
-function paintSnow(dt,t){
- ctx.clearRect(0,0,snowW,snowH);
- for(const f of flakes){
-  f.y+=f.speed*dt*settings.snowSpeed/100;
-  f.x+=(Math.sin(t*.0008+f.phase)*12+settings.snowWind*.35)*dt;f.angle+=f.spin*dt;
-  if(f.y>snowH+30){f.y=-30;f.x=Math.random()*snowW}
-  if(f.x<-35)f.x=snowW+25;if(f.x>snowW+35)f.x=-25;
-  ctx.globalAlpha=f.alpha*settings.snowOpacity/100;
-  if(f.detailed){
-   ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.drawImage(crystals[f.variant],-f.size/2,-f.size/2,f.size,f.size);ctx.restore();
+function updateWeather(){
+ const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.snowShape,settings.snowSize,settings.snowOpacity,settings.snowWind,settings.snowLayer,settings.autumn,settings.leaves,settings.leafDensity,settings.leafSpeed,settings.leafSize,settings.leafWind,settings.leafShape,settings.leafLayer,settings.rain,settings.rainDensity,settings.rainSpeed,settings.rainOpacity,settings.rainWind,settings.rainLength,settings.animations,reduced.matches,document.hidden,innerWidth,innerHeight].join("|");
+ if(sig===weatherSig)return;weatherSig=sig;
+ cancelAnimationFrame(weatherRAF);weatherRAF=0;weatherPrev=0;
+ W=innerWidth;H=innerHeight;
+ const snow=settings.holiday&&settings.snow&&settings.snowDensity>0;
+ const leaves=settings.autumn&&settings.leaves&&settings.leafDensity>0;
+ const rain=settings.rain&&settings.rainDensity>0;
+ const show=snow||leaves||rain||falling.length>0;
+ canvas.hidden=!show;
+ canvas.style.zIndex=(snow&&settings.snowLayer==="front")||(leaves&&settings.leafLayer==="front")||rain?"5":"1";
+ if(!show||document.hidden)return;
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ leafSprites=Array.from({length:5},(_,i)=>sprite("leaf",i));
+ particles=[];
+ const base=Math.min(180,Math.max(30,W*H/5500));
+ function add(kind,n){
+  for(let i=0;i<n;i++){
+   const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
+   particles.push({kind,x:Math.random()*W,y:Math.random()*H,
+    size:kind==="leaf"?(20+Math.random()*22)*settings.leafSize/100:(detailed?12+Math.random()*17:2+Math.random()*5)*settings.snowSize/100,
+    speed:kind==="leaf"?25+Math.random()*45:12+Math.random()*30,
+    alpha:.45+Math.random()*.55,phase:Math.random()*6.28,angle:Math.random()*6.28,spin:(Math.random()-.5)*1.5,detailed,variant:i%5});
+  }
+ }
+ if(snow)add("snow",Math.round(base*settings.snowDensity/60));
+ if(leaves)add("leaf",Math.round(base*.55*settings.leafDensity/60));
+ rainDrops=rain?Array.from({length:Math.round(base*2*settings.rainDensity/60)},()=>({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*.7})): [];
+ if(settings.animations&&!reduced.matches)weatherRAF=requestAnimationFrame(weatherFrame);
+ else paintWeather(0,0);
+}
+function paintWeather(dt,t){
+ ctx.clearRect(0,0,W,H);
+ if(settings.rain){
+  ctx.strokeStyle=settings.theme==="dark"?"#c3d8f1":"#7b9bb9";ctx.lineWidth=1;ctx.lineCap="round";
+  ctx.globalAlpha=settings.rainOpacity/100*.65;
+  ctx.beginPath();
+  for(const d of rainDrops){
+   const speed=(320+d.s*260)*settings.rainSpeed/100;
+   d.y+=speed*dt;d.x+=settings.rainWind*1.5*dt;
+   if(d.y>H+30){d.y=-35;d.x=Math.random()*W}
+   if(d.x>W+40)d.x=-40;
+   const len=(12+d.s*12)*settings.rainLength/100;
+   ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-settings.rainWind*.13,d.y-len);
+  }
+  ctx.stroke();
+ }
+ for(const f of particles){
+  const leaf=f.kind==="leaf";
+  f.y+=f.speed*dt*(leaf?settings.leafSpeed:settings.snowSpeed)/100;
+  f.x+=(Math.sin(t*.0008+f.phase)*(leaf?24:12)+(leaf?settings.leafWind:settings.snowWind)*.35)*dt;
+  f.angle+=f.spin*dt;
+  if(f.y>H+40){f.y=-40;f.x=Math.random()*W}
+  if(f.x<-45)f.x=W+35;if(f.x>W+45)f.x=-35;
+  ctx.globalAlpha=f.alpha*(leaf?.9:settings.snowOpacity/100);
+  if(leaf||f.detailed){
+   ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
+   const size=f.size,flip=leaf?.65+.35*Math.abs(Math.cos(f.angle)):1;
+   ctx.drawImage(leaf?leafSprites[f.variant]:crystals[f.variant%2],-size/2,-size/2,size*flip,size);ctx.restore();
   }else{ctx.beginPath();ctx.fillStyle="#d8edff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill()}
+ }
+ for(let i=falling.length-1;i>=0;i--){
+  const f=falling[i];f.life+=dt;f.vy+=65*dt;f.y+=f.vy*dt;f.x+=(f.vx+Math.sin(t*.003+f.phase)*25)*dt;f.angle+=dt*2;
+  if(f.y>H+40||f.life>5){falling.splice(i,1);continue}
+  ctx.globalAlpha=Math.max(0,1-f.life/5);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
+  ctx.drawImage(leafSprites[f.variant],-f.size/2,-f.size/2,f.size,f.size);ctx.restore();
  }
  ctx.globalAlpha=1;
 }
-function snowFrame(t){
- if(!snowPrev)snowPrev=t;
- const dt=Math.min(.06,(t-snowPrev)/1000);snowPrev=t;
- paintSnow(dt,t);snowRAF=requestAnimationFrame(snowFrame);
+function weatherFrame(t){
+ weatherRAF=0;if(document.hidden)return;
+ if(!weatherPrev)weatherPrev=t;
+ const dt=Math.min(.06,(t-weatherPrev)/1000);weatherPrev=t;
+ paintWeather(dt,t);
+ if(!particles.length&&!rainDrops.length&&!falling.length){canvas.hidden=true;return}
+ weatherRAF=requestAnimationFrame(weatherFrame);
 }
-function updateSnow(){
- const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.snowShape,settings.snowSize,settings.snowOpacity,settings.snowWind,settings.snowLayer,settings.animations,reduced.matches,document.hidden,innerWidth,innerHeight].join("|");
- if(sig===snowSignature)return;snowSignature=sig;
- cancelAnimationFrame(snowRAF);snowRAF=0;snowPrev=0;
- const show=settings.holiday&&settings.snow&&settings.snowDensity>0;
- snowCanvas.hidden=!show;snowCanvas.style.zIndex=settings.snowLayer==="back"?"1":"5";
- if(!show||document.hidden)return;
- initSnow();
- if(settings.animations&&!reduced.matches)snowRAF=requestAnimationFrame(snowFrame);else paintSnow(0,0);
-}
-window.addEventListener("resize",updateSnow);
-document.addEventListener("visibilitychange",updateSnow);
-if(reduced.addEventListener)reduced.addEventListener("change",updateSnow);
+window.addEventListener("resize",updateWeather);
+document.addEventListener("visibilitychange",()=>{updateWeather();if(!document.hidden){tick();queueDecor();startPhysics()}});
+if(reduced.addEventListener)reduced.addEventListener("change",updateWeather);
 /* РАСПИСАНИЕ И ТАЙМЕРЫ */
 function timeOnDate(value,base){const [h,m]=value.split(":").map(Number),d=new Date(base);d.setHours(h,m,0,0);return d.getTime()}
 function bounds(l,date){return times[l.n].map(t=>timeOnDate(t,date))}
@@ -742,7 +842,7 @@ function renderHome(force=false){
  const date=new Date(),day=date.getDay(),state=stateFor(date);
  renderHero(date);
  const key=[day,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
- if(force||key!==homeKey){homeKey=key;$("todayTimeline").innerHTML=listHTML(day,date);queueCaps()}
+ if(force||key!==homeKey){homeKey=key;$("todayTimeline").innerHTML=listHTML(day,date);queueDecor()}
  updateLiveCards();
 }
 function renderWeek(force=false){
@@ -759,7 +859,7 @@ function renderWeek(force=false){
   }).join("");
   const list=schedule[selectedDay]||[],count=list.filter(l=>isDone(selectedDay,l)).length;
   setText("selectedDayTitle",days[selectedDay]);setText("selectedDaySubtitle",`${count} из ${list.length} уроков отмечено`);
-  setText("selectedDayCount",list.length);$("weekTimeline").innerHTML=listHTML(selectedDay,date);queueCaps();
+  setText("selectedDayCount",list.length);$("weekTimeline").innerHTML=listHTML(selectedDay,date);queueDecor();
  }
  updateLiveCards();
 }
@@ -777,7 +877,7 @@ function renderBells(force=false){
  $("breakList").innerHTML=entries.slice(0,-1).map(([n,t],i)=>{
   const next=entries[i+1][1][0],duration=(timeOnDate(next,date)-timeOnDate(t[1],date))/60000;
   return `<div class="break-row"><div><div class="break-name">Перемена ${i+1}</div><div class="break-time">${t[1]} — ${next}</div></div><span class="chip">${duration} мин</span></div>`;
- }).join("");queueCaps();
+ }).join("");queueDecor();
 }
 $("daySelector").addEventListener("click",e=>{
  const b=e.target.closest("[data-day]");if(!b)return;selectedDay=+b.dataset.day;renderWeek(true);
@@ -863,7 +963,7 @@ function go(page){
  if(page==="week")renderWeek(true);
  if(page==="bells")renderBells(true);
  if(page==="calc"){renderHistory();updateCalc()}
- window.scrollTo({top:0,behavior:"instant"});queueCaps();
+ window.scrollTo({top:0,behavior:"auto"});queueDecor();startPhysics();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 function tick(){
@@ -873,7 +973,6 @@ function tick(){
 }
 applyAppearance();renderHistory();go("home");
 setInterval(tick,1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();queueCaps();startPhysics()}});
 </script>
 </body>
 </html>
