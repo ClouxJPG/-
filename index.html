@@ -6,52 +6,59 @@
 <meta name="theme-color" content="#f5f5f2">
 <title>SCHOOL. — 6Г</title>
 <style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 :root{
  --bg:#f5f5f2;--paper:#fff;--paper2:#efefed;--ink:#191a20;
  --muted:#747681;--line:#e4e4e1;--accent:#394be8;--soft:#e9ebfc;
- --onAccent:#fff;--good:#b7ef83;--radius:19px;--pad:14px;--scale:1;
- --duration:.35s;--ease:cubic-bezier(.22,1,.36,1)
+ --onAccent:#fff;--good:#b7ef83;--radius:19px;--pad:14px;
+ --scale:1;--duration:.35s;--ease:cubic-bezier(.22,1,.36,1);
+ color-scheme:light
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-bottom:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(14px * var(--scale)) system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#winterSky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.app{position:relative;z-index:2;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 18px calc(105px + env(safe-area-inset-bottom))}
-.topbar,.logo,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.setting-left,.break-row,.range-row,.bell-row{display:flex;align-items:center;gap:10px}
-.topbar,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.break-row{justify-content:space-between}
+#winterSky,#autumnSky{position:fixed;inset:0;pointer-events:none;z-index:0}
+#winterSky{background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
+#autumnSky{background:radial-gradient(ellipse at 0% 0%,#e6a65040,transparent 65%),radial-gradient(ellipse at 100% 80%,#a86b3830,transparent 60%)}
+.fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fxBack{z-index:1}
+#fxFront{z-index:5}
+.app{position:relative;z-index:2;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 18px calc(94px + env(safe-area-inset-bottom))}
+.topbar,.logo,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.setting-left,.range-row,.break-row,.bell-row,.day-summary{display:flex;align-items:center;gap:10px}
+.topbar,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.break-row,.day-summary{justify-content:space-between}
 .topbar{height:74px}
-.logo-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--accent);color:var(--onAccent);border-radius:13px}
+.logo-mark,.avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;font-weight:800}
+.logo-mark{background:var(--accent);color:var(--onAccent)}
+.avatar{background:var(--ink);color:var(--bg);font-size:12px}
 .logo-name{font-size:19px;font-weight:850;letter-spacing:-1px;line-height:1.1}
 .logo-name span{color:var(--accent)}
 .logo-sub,.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.2px;color:var(--muted)}
 .logo-sub{font-size:8px;margin-top:3px}
-.avatar{width:39px;height:39px;border-radius:13px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px}
-.page{display:none}.page.active{display:block;animation:enter var(--duration) var(--ease)}
+.page{display:none}
+.page.active{display:block;animation:enter var(--duration) var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes pulse{50%{box-shadow:0 0 0 5px transparent}0%,100%{box-shadow:0 0 0 2px #b7ef8340}}
 .date-row{margin:12px 0 17px}
 .date-title,.page-title{font-size:clamp(22px,6vw,29px);font-weight:800;letter-spacing:-1.1px;line-height:1.15;margin:5px 0 0}
 .page-title{margin:15px 0 6px}
 .chip{background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:10px;font-weight:750;white-space:nowrap}
-.sub{font-size:12px;color:var(--muted);line-height:1.5}
+.sub,.info-note{font-size:12px;color:var(--muted);line-height:1.5}
 .hero{background:var(--accent);color:var(--onAccent);border-radius:calc(var(--radius) + 6px);padding:21px;position:relative;box-shadow:0 9px 25px color-mix(in srgb,var(--accent) 18%,transparent)}
-.hero:before{content:"";position:absolute;width:190px;height:190px;right:0;top:0;border:1px solid currentColor;opacity:.10;border-radius:50%;pointer-events:none}
-.hero>*:not(.snow-surface){position:relative}
+.hero:before{content:"";position:absolute;width:190px;height:190px;right:0;top:0;border:1px solid currentColor;opacity:.1;border-radius:50%;pointer-events:none}
+.hero>*{position:relative}
 .live{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px transparent}0%,100%{box-shadow:0 0 0 2px #b7ef8340}}
 .hero-icon{width:34px;height:34px;border:1px solid currentColor;border-radius:11px;display:grid;place-items:center;opacity:.8}
 .hero-label{font-size:10px;font-weight:750;letter-spacing:1px;opacity:.8;margin-top:18px}
 .hero-subject{font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;margin-top:5px;overflow-wrap:anywhere}
 .hero-bottom{margin-top:16px;align-items:end}
 .hero-room{font-size:12px;opacity:.85;line-height:1.4}
 .hero-count{text-align:right;flex-shrink:0}
-.hero-count strong{display:block;font-size:clamp(18px,5vw,27px);font-weight:750;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.1}
+.hero-count strong{display:block;font-size:clamp(18px,5vw,27px);font-weight:750;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
 .hero-count span{font-size:10px;opacity:.85}
 .hero-progress,.live-track{height:6px;border-radius:20px;overflow:hidden}
 .hero-progress{background:color-mix(in srgb,currentColor 22%,transparent);margin-top:17px}
@@ -62,7 +69,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .hero-next-label{font-size:9px;letter-spacing:.8px;font-weight:750;opacity:.8}
 .hero-next-name{font-size:13px;font-weight:750;margin-top:4px}
 .hero-next-time{font-size:12px;font-weight:700;white-space:nowrap}
-.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .mini-card,.lesson-card,.bell-row,.settings-group,.theme-option,.setting-preview,.empty,.calc-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
 .mini-card{padding:14px}
 .mini-top{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.5px}
@@ -71,12 +78,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .section-title{margin:24px 0 12px}
 .section-title h2{font-size:18px;letter-spacing:-.5px;margin:0}
 .section-action{color:var(--accent);font-weight:750;font-size:12px;padding:9px 4px}
-.timeline,.bell-list{display:flex;flex-direction:column;gap:20px}
+.timeline,.bell-list{display:flex;flex-direction:column;gap:9px}
 .lesson{display:flex;gap:9px;align-items:stretch}
 .lesson.appear{animation:enter var(--duration) var(--ease) both;animation-delay:var(--delay,0s)}
 .node{width:17px;position:relative;display:grid;place-items:center;flex-shrink:0}
-.node:before{content:"";position:absolute;top:-20px;bottom:-20px;width:1px;background:var(--line)}
-.lesson:first-child .node:before{top:50%}.lesson:last-child .node:before{bottom:50%}
+.node:before{content:"";position:absolute;top:-9px;bottom:-9px;width:1px;background:var(--line)}
+.lesson:first-child .node:before{top:50%}
+.lesson:last-child .node:before{bottom:50%}
 .node:after{content:"";width:9px;height:9px;background:var(--muted);border:3px solid var(--bg);border-radius:50%;z-index:1}
 .lesson.current .node:after{background:var(--accent);box-shadow:0 0 0 2px var(--soft)}
 .lesson.done .node:after{background:#75b454}
@@ -86,58 +94,93 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .number,.bell-index{display:grid;place-items:center;background:var(--paper2);border-radius:10px;font-size:12px;font-weight:800;width:32px;height:32px}
 .lesson.current .number{background:var(--accent);color:var(--onAccent)}
 .lesson-name{font-weight:750;font-size:calc(14px * var(--scale));line-height:1.3;overflow-wrap:anywhere}
-.lesson-meta,.lesson-time{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.lesson-meta,.lesson-time,.bell-sub,.break-time{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
 .lesson-status{color:var(--accent);font-weight:750;font-size:10px}
 .check-btn{width:34px;height:34px;display:grid;place-items:center;background:var(--paper2);border-radius:10px}
+.check-btn svg{width:17px;height:17px}
 .check-btn[aria-pressed=true]{background:var(--good);color:#28441d}
 .lesson.done .lesson-name{text-decoration:line-through;color:var(--muted)}
 .lesson-live{grid-column:1/-1;padding-top:7px;border-top:1px solid var(--line)}
-.live-track{height:4px;background:var(--paper2)}.live-track>div{background:var(--accent)}
-.live-info{display:flex;justify-content:space-between;font-size:10px;color:var(--accent);font-weight:700;margin-bottom:6px}
-.empty{text-align:center;padding:25px 15px}.empty strong{display:block;font-size:15px}.empty p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.live-track{height:4px;background:var(--paper2)}
+.live-track>div{background:var(--accent)}
+.live-info{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.empty{text-align:center;padding:25px 15px}
+.empty strong{display:block;font-size:15px}
+.empty p{font-size:12px;color:var(--muted);margin:7px 0 0}
 .day-selector{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:20px 0 15px}
 .day-btn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 2px;position:relative}
-.day-name{display:block;font-size:11px;color:var(--muted);font-weight:700}.day-date{display:block;font-size:20px;font-weight:800;margin-top:3px}
-.day-btn.selected{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}.day-btn.selected .day-name{color:inherit}
+.day-name{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.day-date{display:block;font-size:20px;font-weight:800;margin-top:3px}
+.day-btn.selected{background:var(--accent);color:var(--onAccent);border-color:var(--accent)}
+.day-btn.selected .day-name{color:inherit;opacity:.8}
 .day-btn.today:after{content:"";position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
-.day-summary{background:var(--soft);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.day-summary{background:var(--soft);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.day-summary strong{font-size:14px}
 .day-summary span{font-size:11px;color:var(--muted)}
-.bell-intro{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:20px;margin-top:18px}
-.bell-intro h2{font-size:26px;margin:8px 0 4px;letter-spacing:-1px}.bell-intro p{font-size:12px;opacity:.7;margin:0}
-.bell-row{padding:13px;gap:12px}.bell-details{flex:1}
-.bell-title,.break-name{font-size:13px;font-weight:750}.bell-sub,.break-time{font-size:11px;color:var(--muted);margin-top:3px}
-.bell-time{font-size:12px;font-weight:750;white-space:nowrap}.bell-row.active-bell{border-color:var(--accent);background:var(--soft)}
-.settings-section{margin-top:24px}.settings-section-title{font-size:15px;font-weight:800;margin-bottom:11px}
+.bell-intro{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:20px;margin:18px 0}
+.bell-intro h2{font-size:26px;margin:8px 0 4px;letter-spacing:-1px}
+.bell-intro p{font-size:12px;opacity:.7;margin:0}
+.bell-row{gap:12px;padding:13px}
+.bell-details{flex:1}
+.bell-title,.break-name{font-size:13px;font-weight:750}
+.bell-time{font-size:12px;font-weight:750;white-space:nowrap}
+.bell-row.active-bell{border-color:var(--accent);background:var(--soft)}
+.settings-section{margin-top:24px}
+.settings-section-title{font-size:15px;font-weight:800;margin-bottom:11px}
 .settings-group{padding:3px 14px}
-.setting,.break-row{padding:13px 0;border-bottom:1px solid var(--line)}
-.setting:last-child,.break-row:last-child,.setting-block:last-child{border-bottom:0}
-.setting-left{min-width:0}.setting-icon{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.setting-label{font-size:13px;font-weight:750}.setting-desc,.info-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.setting,.setting-block,.break-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.setting:last-child,.setting-block:last-child,.break-row:last-child{border-bottom:0}
+.setting-left{min-width:0}
+.setting-icon{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.setting-label{font-size:13px;font-weight:750}
+.setting-desc,.info-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 .switch{width:44px;height:26px;padding:3px;border-radius:20px;background:#a5a6af;flex-shrink:0}
 .switch:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform var(--duration) var(--ease)}
-.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(18px)}
+.switch.on{background:var(--accent)}
+.switch.on:after{transform:translateX(18px)}
 .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.theme-option{padding:9px;text-align:left;border-width:2px}.theme-option.selected{border-color:var(--accent)}
+.theme-option{padding:9px;text-align:left;border-width:2px}
+.theme-option.selected{border-color:var(--accent)}
 .theme-preview{height:53px;border-radius:10px;padding:8px;display:flex;gap:5px}
-.theme-preview span{border-radius:5px;height:100%}.theme-preview span:first-child{width:32%;background:var(--pa)}.theme-preview span:last-child{flex:1;background:var(--pp)}
-.theme-option strong,.theme-option small{display:block;margin:7px 2px 0}.theme-option strong{font-size:12px}.theme-option small{font-size:10px;color:var(--muted);margin-top:3px}
+.theme-preview span{border-radius:5px;height:100%}
+.theme-preview span:first-child{width:32%;background:var(--pa)}
+.theme-preview span:last-child{flex:1;background:var(--pp)}
+.theme-option strong,.theme-option small{display:block;margin:7px 2px 0}
+.theme-option strong{font-size:12px}
+.theme-option small{font-size:10px;color:var(--muted);margin-top:3px}
 .color-grid{display:flex;gap:12px;flex-wrap:wrap}
 .color-option{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);outline:1px solid var(--line)}
 .color-option.selected{outline:2px solid var(--ink)}
 .custom-color{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:12px}
 input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
-.setting-block{padding:14px 0;border-bottom:1px solid var(--line)}
 .segmented{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:12px;margin-top:9px}
-.segmented button{flex:1;min-width:0;border-radius:9px;padding:9px 2px;font-size:10px;font-weight:750;color:var(--muted)}
+.segmented button{flex:1;min-width:0;border-radius:9px;padding:9px 2px;font-size:11px;font-weight:750;color:var(--muted)}
 .segmented button.selected{background:var(--paper);color:var(--accent);box-shadow:0 2px 7px #0001}
-.range-row{margin-top:8px;gap:12px}.range-row input{width:100%;min-width:0;accent-color:var(--accent)}
+.range-row{gap:12px;margin-top:8px}
+.range-row input{width:100%;min-width:0;accent-color:var(--accent)}
 .range-value{font-size:11px;font-weight:750;color:var(--accent);min-width:45px;text-align:right}
-.action-btn{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;font-size:12px;font-weight:750;margin-top:8px}.action-btn.danger{color:#d34a4a}
+.action-btn{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;font-size:12px;font-weight:750;margin-top:8px}
+.action-btn.danger{color:#d34a4a}
+.season{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);margin:12px 0}
+.season summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px;list-style:none;font-weight:800}
+.season summary::-webkit-details-marker{display:none}
+.season summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 5px auto;transition:transform .2s}
+.season[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.season-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:22px}
+.autumn-mark{background:linear-gradient(135deg,#f9d49b,#c8753b)}
+.winter-mark{background:linear-gradient(135deg,#d9edff,#80a9dc)}
+.season-body{padding:0 14px 12px;border-top:1px solid var(--line)}
+.season-body .settings-group{border:0;padding:0}
+.season-caption{font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:3px}
+.setting-preview{padding:14px;margin-top:12px}
+.snow-preview{margin:16px 0 4px;padding:22px 14px;background:var(--soft);border-radius:var(--radius);position:relative}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .nav{max-width:510px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);padding:3px 1px}
 .nav-icon{display:grid;place-items:center;width:43px;height:27px;border-radius:10px}
-.nav-btn span:last-child{font-size:10px;font-weight:750}.nav-btn.active{color:var(--accent)}.nav-btn.active .nav-icon{background:var(--soft)}
+.nav-btn span:last-child{font-size:10px;font-weight:750}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active .nav-icon{background:var(--soft)}
 .toast{position:fixed;z-index:50;bottom:calc(83px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .calc-panel{padding:16px;margin-top:16px}
@@ -146,47 +189,69 @@ input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
 #calcResult{font-size:clamp(30px,9vw,48px);font-weight:800;letter-spacing:-1.5px;line-height:1.2}
 .calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .calc-key{background:var(--paper2);border-radius:15px;min-height:55px;font-size:21px;font-weight:700}
-.calc-key.op{background:var(--soft);color:var(--accent)}.calc-key.eq{background:var(--accent);color:var(--onAccent)}
-.calc-key.fn{font-size:15px;color:var(--muted)}.calc-key.zero{grid-column:span 2}
+.calc-key.op{background:var(--soft);color:var(--accent)}
+.calc-key.eq{background:var(--accent);color:var(--onAccent)}
+.calc-key.fn{font-size:15px;color:var(--muted)}
+.calc-key.zero{grid-column:span 2}
 .calc-history{width:100%;text-align:right;padding:12px 0;border-bottom:1px solid var(--line)}
-body.motion-fast{--duration:.18s}body.motion-soft{--duration:.55s}body.motion-luxury{--duration:.75s}
+body.motion-fast{--duration:.18s}
+body.motion-soft{--duration:.55s}
+body.motion-luxury{--duration:.75s}
 body.animations-off *,body.animations-off *:before,body.animations-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-body.no-card-animation .lesson{animation:none}
+body.no-card-animation .lesson{animation:none!important}
 body.hide-icons .setting-icon,body.hide-icons .hero-icon{display:none}
-body.icons-minimal svg{stroke-width:1.3}body.icons-filled .nav-btn svg{stroke-width:2.8}
-body.compact-density{--pad:9px}body.comfortable-density{--pad:20px}
+body.icons-minimal svg{stroke-width:1.3}
+body.icons-filled .nav-btn svg{stroke-width:2.8}
+body.compact-density{--pad:9px}
+body.comfortable-density{--pad:20px}
 body.compact-nav .bottom{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
 body.compact-nav .nav-btn{gap:0}
 body:not(.no-spring) button:active{transform:scale(.97)}
 body:not(.animations-off) button{transition:background var(--duration),transform var(--duration) var(--ease)}
-/* Декорации не обрезаются границами панели. */
-.snow-host{position:relative;overflow:visible}
-.snow-surface{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.snow-surface svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:none;pointer-events:none}
-.snow-grab{position:absolute;left:0;top:-5px;width:100%;height:22px;z-index:5;touch-action:none;cursor:grab;background:transparent}
-.snow-grab:active{cursor:grabbing}
-.snow-preview{margin:20px 0 8px;padding:24px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
-.snow-host .snow-surface *{pointer-events:none}
+.snow-host,.leaf-host{position:relative}
+.snow-surface{position:absolute;left:0;top:0;width:100%;height:1px;overflow:visible;pointer-events:none;z-index:3}
+.snow-surface svg{position:absolute;left:0;top:0;width:100%;height:1px;overflow:visible;fill:none;stroke:none;pointer-events:none}
+.rest-leaf{position:absolute;z-index:4;display:block;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.rest-leaf svg,.loose-leaf svg{width:100%;height:100%;stroke:none;pointer-events:none}
+.loose-leaf{position:fixed;z-index:8;pointer-events:none}
 @media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:16px}.lesson-card{gap:6px}.node{width:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="winterSky" hidden></div>
-<canvas id="snowCanvas" aria-hidden="true" hidden></canvas>
+<div id="autumnSky" hidden></div>
+<canvas class="fx-canvas" id="fxBack" aria-hidden="true"></canvas>
+<canvas class="fx-canvas" id="fxFront" aria-hidden="true"></canvas>
 <div class="app">
 <header class="topbar">
- <div class="logo"><div class="logo-mark" id="logoMark"></div><div><div class="logo-name">SCHOOL<span>.</span></div><div class="logo-sub">STUDENT PLANNER</div></div></div>
+ <div class="logo">
+  <div class="logo-mark" id="logoMark"></div>
+  <div><div class="logo-name">SCHOOL<span>.</span></div><div class="logo-sub">STUDENT PLANNER</div></div>
+ </div>
  <div class="avatar">6Г</div>
 </header>
 <section class="page active" id="home">
- <div class="date-row"><div><div class="eyebrow">ШКОЛЬНЫЙ ДЕНЬ</div><div class="date-title" id="dateTitle"></div></div><div class="chip" id="yearChip"></div></div>
+ <div class="date-row">
+  <div><div class="eyebrow">ШКОЛЬНЫЙ ДЕНЬ</div><div class="date-title" id="dateTitle"></div></div>
+  <div class="chip" id="yearChip"></div>
+ </div>
  <div class="hero">
   <div class="hero-top"><div class="live"><div class="live-dot"></div><span id="heroStatus"></span></div><div class="hero-icon" id="heroIcon"></div></div>
-  <div class="hero-label" id="heroLabel"></div><div class="hero-subject" id="heroSubject"></div>
-  <div class="hero-bottom"><div class="hero-room" id="heroRoom"></div><div class="hero-count" id="countWrap"><strong id="countdown"></strong><span id="countdownLabel"></span></div></div>
-  <div id="progressWrap"><div class="hero-progress"><div id="heroProgress"></div></div><div class="hero-progress-info"><span id="progressCaption"></span><span id="progressPercent"></span></div></div>
-  <div class="hero-next"><div><div class="hero-next-label" id="nextLabel"></div><div class="hero-next-name" id="nextSubject"></div></div><div class="hero-next-time" id="nextTime"></div></div>
+  <div class="hero-label" id="heroLabel"></div>
+  <div class="hero-subject" id="heroSubject"></div>
+  <div class="hero-bottom">
+   <div class="hero-room" id="heroRoom"></div>
+   <div class="hero-count" id="countWrap"><strong id="countdown"></strong><span id="countdownLabel"></span></div>
+  </div>
+  <div id="progressWrap">
+   <div class="hero-progress"><div id="heroProgress"></div></div>
+   <div class="hero-progress-info"><span id="progressCaption"></span><span id="progressPercent"></span></div>
+  </div>
+  <div class="hero-next">
+   <div><div class="hero-next-label" id="nextLabel"></div><div class="hero-next-name" id="nextSubject"></div></div>
+   <div class="hero-next-time" id="nextTime"></div>
+  </div>
  </div>
  <div class="mini-grid">
   <div class="mini-card"><div class="mini-top">УРОКОВ СЕГОДНЯ</div><div class="mini-value" id="lessonTotal"></div><div class="mini-bottom">Учебных занятий</div></div>
@@ -196,34 +261,60 @@ body:not(.animations-off) button{transition:background var(--duration),transform
  <div class="timeline" id="todayTimeline"></div>
 </section>
 <section class="page" id="week">
- <h1 class="page-title">Моя неделя<span style="color:var(--accent)">.</span></h1><div class="sub" id="weekRange"></div>
+ <h1 class="page-title">Моя неделя<span style="color:var(--accent)">.</span></h1>
+ <div class="sub" id="weekRange"></div>
  <div class="day-selector" id="daySelector"></div>
- <div class="day-summary"><div><strong id="selectedDayTitle"></strong><br><span id="selectedDaySubtitle"></span></div><div style="text-align:right"><strong id="selectedDayCount"></strong><br><span>УРОКОВ</span></div></div>
+ <div class="day-summary">
+  <div><strong id="selectedDayTitle"></strong><br><span id="selectedDaySubtitle"></span></div>
+  <div style="text-align:right"><strong id="selectedDayCount"></strong><br><span>УРОКОВ</span></div>
+ </div>
  <div class="timeline" id="weekTimeline"></div>
 </section>
 <section class="page" id="bells">
  <h1 class="page-title">Звонки<span style="color:var(--accent)">.</span></h1>
  <div class="bell-intro"><div class="eyebrow" style="color:inherit">СЕТКА ЗВОНКОВ</div><h2 id="bellRange"></h2><p>Расписание уроков и перемен</p></div>
- <div class="section-title"><h2>Уроки</h2></div><div class="bell-list" id="bellList"></div>
- <div class="section-title"><h2>Перемены</h2></div><div class="settings-group" id="breakList"></div>
+ <div class="section-title"><h2>Уроки</h2></div>
+ <div class="bell-list" id="bellList"></div>
+ <div class="section-title"><h2>Перемены</h2></div>
+ <div class="settings-group" id="breakList"></div>
 </section>
 <section class="page" id="calc">
  <h1 class="page-title">Калькулятор<span style="color:var(--accent)">.</span></h1>
- <div class="calc-panel"><div class="calc-display"><div id="calcExpr"></div><div id="calcResult">0</div></div><div class="calc-keys" id="calcKeys"></div></div>
+ <div class="calc-panel">
+  <div class="calc-display"><div id="calcExpr"></div><div id="calcResult">0</div></div>
+  <div class="calc-keys" id="calcKeys"></div>
+ </div>
  <div class="section-title"><h2>История</h2><button class="section-action" id="clearHistory">Очистить</button></div>
  <div class="settings-group" id="calcHistory"></div>
 </section>
 <section class="page" id="settings">
- <h1 class="page-title">Настройки<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Внешний вид, анимации и зимний декор</div>
+ <h1 class="page-title">Настройки</h1>
+ <div class="sub">Внешний вид, анимации и сезонные эффекты</div>
  <div class="settings-section"><div class="settings-section-title">Темы</div><div class="theme-grid" id="themeGrid"></div></div>
- <div class="settings-section"><div class="settings-section-title">Цвет акцента</div><div class="settings-group" style="padding:14px"><div class="color-grid" id="colorGrid"></div><label class="custom-color"><input type="color" id="customColor"> Свой цвет</label></div></div>
- <div class="settings-section"><div class="settings-section-title">❄ Зимнее оформление</div><div class="settings-group" id="winterSettings"></div>
- <div class="snow-preview" id="snowPreview"><strong>Проверка снега и льда</strong><div class="sub">Проведи по верхнему краю карточки пальцем или мышью.</div></div></div>
+ <div class="settings-section">
+  <div class="settings-section-title">Цвет акцента</div>
+  <div class="settings-group" style="padding:14px"><div class="color-grid" id="colorGrid"></div><label class="custom-color"><input type="color" id="customColor"> Свой цвет</label></div>
+ </div>
+ <div class="settings-section">
+  <div class="settings-section-title">Сезонные обновления</div>
+  <details class="season" id="winterSection">
+   <summary><span class="season-mark winter-mark">❄️</span><div>Новогоднее обновление<span class="season-caption">Снег, сугробы и сосульки</span></div></summary>
+   <div class="season-body"><div class="settings-group" id="winterSettings"></div>
+    <div class="setting-preview"><div class="eyebrow">ПРЕДПРОСМОТР</div><div class="snow-preview" id="snowPreview"><strong>Карточка расписания</strong><div class="sub">Снег повторяет край панели.</div></div></div>
+   </div>
+  </details>
+  <details class="season" id="autumnSection">
+   <summary><span class="season-mark autumn-mark">🍂</span><div>Осеннее обновление<span class="season-caption">Листопад, листья на панелях и дождь</span></div></summary>
+   <div class="season-body"><div class="settings-group" id="autumnSettings"></div></div>
+  </details>
+ </div>
  <div class="settings-section"><div class="settings-section-title">Анимации</div><div class="settings-group" id="motionSettings"></div></div>
  <div class="settings-section"><div class="settings-section-title">Интерфейс</div><div class="settings-group" id="layoutSettings"></div></div>
- <div class="settings-section"><div class="settings-section-title">Данные</div>
- <button class="action-btn" id="resetAppearance">Сбросить оформление</button><button class="action-btn danger" id="resetProgress">Сбросить отметки уроков</button></div>
+ <div class="settings-section">
+  <div class="settings-section-title">Данные</div>
+  <button class="action-btn" id="resetAppearance">Сбросить оформление</button>
+  <button class="action-btn danger" id="resetProgress">Сбросить отметки уроков</button>
+ </div>
 </section>
 </div>
 <footer class="bottom"><nav class="nav" id="nav"></nav></footer>
@@ -233,19 +324,18 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
 const icons={
- home:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/>',
+ home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
  week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18"/>',
  bells:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
  calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8v4H8zM8 14h1m6 0h1m-8 4h1m6 0h1"/>',
- settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+ settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--paper)"/><circle cx="15" cy="17" r="3" fill="var(--paper)"/>',
  check:'<path d="m5 12 4 4L19 6"/>',
- snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',
- cards:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/>',
- motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
- sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>'
+ book:'<path d="M3 5q5-2 9 2 4-4 9-2v14q-5-2-9 1-4-3-9-1zM12 7v13"/>',
+ snow:'<path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 3 4-3M8 20l4-3 4 3"/>',
+ leaf:'<path d="M4 20Q2 3 21 3q0 17-17 17ZM4 20 17 8"/>',
+ rain:'<path d="M5 14a5 5 0 0 1 1-10 7 7 0 0 1 12 4 3 3 0 0 1 1 6zM8 17l-2 4m8-4-2 4m8-4-2 4"/>'
 };
-const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.sliders}</svg>`;
-$("logoMark").innerHTML=svg("cards");$("heroIcon").innerHTML=svg("bells");
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.settings}</svg>`;
 const schedule={
  1:[{n:1,s:"Разговоры о важном",r:"5"},{n:2,s:"Математика",r:"20"},{n:3,s:"Русский язык",r:"25"},{n:4,s:"Английский язык",r:"41/40"},{n:5,s:"Литература",r:"13"},{n:6,s:"ИЗО",r:"4"}],
  2:[{n:0,s:"История",r:"5"},{n:1,s:"Музыка",r:"51"},{n:2,s:"Литература",r:"13"},{n:3,s:"Биология",r:"13"},{n:4,s:"Математика",r:"20"},{n:5,s:"Русский язык",r:"25"},{n:6,s:"География",r:"24"}],
@@ -256,624 +346,567 @@ const schedule={
 };
 const times={0:["12:10","12:50"],1:["12:55","13:35"],2:["13:45","14:25"],3:["14:40","15:20"],4:["15:35","16:15"],5:["16:20","17:00"],6:["17:05","17:45"],7:["17:50","18:30"]};
 const days=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
-const short=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const shortDays=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
 const themes={
- light:{bg:"#f5f5f2",paper:"#ffffff",paper2:"#efefed",ink:"#191a20",muted:"#747681",line:"#e4e4e1",accent:"#394be8",name:"Minimal Light",desc:"Светлая классика"},
- dark:{bg:"#151620",paper:"#20212e",paper2:"#2b2c3a",ink:"#f4f3fa",muted:"#a2a3b4",line:"#333443",accent:"#a18bff",name:"Midnight",desc:"Тёмная тема"},
- warm:{bg:"#f1ebe3",paper:"#fffaf4",paper2:"#eee4d9",ink:"#30271f",muted:"#79695d",line:"#e6dbce",accent:"#b56f4c",name:"Warm Paper",desc:"Тёплая бумага"},
- ocean:{bg:"#e9f3f4",paper:"#ffffff",paper2:"#e0ebed",ink:"#173538",muted:"#597477",line:"#d7e5e6",accent:"#168c91",name:"Ocean",desc:"Морская палитра"}
+ light:{name:"Светлая",bg:"#f5f5f2",paper:"#ffffff",paper2:"#efefed",ink:"#191a20",muted:"#747681",line:"#e4e4e1"},
+ dark:{name:"Тёмная",bg:"#111218",paper:"#1d1f29",paper2:"#292c38",ink:"#f4f4fa",muted:"#a0a3b4",line:"#353744"},
+ warm:{name:"Тёплая",bg:"#f4ece0",paper:"#fff8ef",paper2:"#e9ddcc",ink:"#382a20",muted:"#887667",line:"#e0d1bf"},
+ ocean:{name:"Океан",bg:"#0d202b",paper:"#173442",paper2:"#234654",ink:"#e8faff",muted:"#a0bfca",line:"#315361"}
 };
-const colors=[["#394be8","Синий"],["#8955dc","Фиолетовый"],["#e05d86","Розовый"],["#168c91","Бирюзовый"],["#d07837","Оранжевый"],["#518c45","Зелёный"]];
+const colors=["#394be8","#7955db","#d64e86","#c46b2a","#14856d","#167fb4","#444952"];
 const defaults={
- theme:"light",accent:"#394be8",iconStyle:"outline",hideIcons:false,
- animations:true,spring:true,cards:true,motion:"normal",effects:60,
- density:"normal",font:100,radius:19,compactNav:false,
- holiday:true,snow:true,snowDensity:60,snowSpeed:100,snowShape:"mixed",
- snowSize:100,snowOpacity:75,snowWind:15,snowLayer:"front",
- snowCaps:true,capDepth:10,capRough:55,capOpacity:100,
- interact:true,interactionMode:"push",pushPower:65,brush:35,
- refill:true,refillDelay:3,refillSpeed:40,
- icicles:true,iceDensity:45,iceLength:32,iceWidth:9,iceOpacity:85,
- iceColor:"blue",iceDetail:true,iceVariation:70
+ theme:"light",accent:"#394be8",animations:true,cardAnimation:true,spring:true,
+ motion:"normal",icons:"regular",showIcons:true,density:"normal",font:100,radius:19,compactNav:false,
+ winter:false,snow:true,snowCount:75,snowSize:100,snowSpeed:100,snowWind:15,snowOpacity:85,
+ snowShape:"mixed",snowLayer:"front",snowCards:true,snowSwipe:true,snowDepth:100,icicles:true,iceSize:100,iceCount:8,snowRefill:12,
+ autumn:false,leafFall:true,leafCards:true,leafSwipe:true,leafCount:20,leafSize:100,leafSpeed:100,leafWind:25,leafOpacity:90,leafLayer:"front",leafShape:"mixed",cardCount:3,cardSize:100,leafRefill:12,
+ rain:true,rainCount:100,rainSpeed:100,rainSize:100,rainOpacity:55,rainWind:20,rainLayer:"front"
 };
-function readStore(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:f}catch{return f}}
-function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-let settings={...defaults,...readStore("school-appearance",{})};
-if(!themes[settings.theme])settings.theme="light";
-let completed=readStore("school-progress",{}),history=readStore("school-calc-history",[]);
-if(!Array.isArray(history))history=[];
-let selectedDay=new Date().getDay();
-if(selectedDay===0||selectedDay===6)selectedDay=1;
-let currentPage="home",homeKey="",weekKey="",bellKey="",toastTimer;
-function saveSettings(){writeStore("school-appearance",settings)}
-function showToast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
-function rgb(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
-function mix(a,b,t){const x=rgb(a),y=rgb(b);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
-function applyAppearance(){
- const t=themes[settings.theme],a=/^#[0-9a-f]{6}$/i.test(settings.accent)?settings.accent:t.accent;
- const [r,g,b]=rgb(a),lum=r*.299+g*.587+b*.114;
- const vars={...t,accent:a,soft:mix(t.paper,a,settings.theme==="dark"?.2:.11),onAccent:lum>165?"#171821":"#ffffff",radius:settings.radius+"px",scale:settings.font/100};
- delete vars.name;delete vars.desc;
- Object.entries(vars).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));
- const classes={
- "animations-off":!settings.animations,"no-spring":!settings.spring,"no-card-animation":!settings.cards,
- "hide-icons":settings.hideIcons,"icons-filled":settings.iconStyle==="filled","icons-minimal":settings.iconStyle==="minimal",
- "motion-fast":settings.motion==="fast","motion-soft":settings.motion==="soft","motion-luxury":settings.motion==="luxury",
- "compact-density":settings.density==="compact","comfortable-density":settings.density==="comfortable","compact-nav":settings.compactNav
- };
- Object.entries(classes).forEach(([c,on])=>document.body.classList.toggle(c,!!on));
- document.documentElement.style.colorScheme=settings.theme==="dark"?"dark":"light";
- document.querySelector('meta[name="theme-color"]').content=t.bg;
- all("[data-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.theme===settings.theme));
- all("[data-color]").forEach(b=>b.classList.toggle("selected",b.dataset.color===a.toLowerCase()));
- $("customColor").value=a;
- all("[data-switch]").forEach(b=>{const on=!!settings[b.dataset.switch];b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on))});
- all("[data-segment]").forEach(b=>{const on=settings[b.dataset.segment]===b.dataset.value;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});
- all("[data-range]").forEach(b=>{b.value=settings[b.dataset.range];$(b.id+"Value").textContent=b.value+b.dataset.unit});
- $("winterSky").hidden=!settings.holiday;
- updateSnow();queueCaps();
-}
-function changeSetting(k,v){settings[k]=v;saveSettings();applyAppearance()}
-function switchRow(k,label,desc,icon="sliders"){
- return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch" role="switch" data-switch="${k}" aria-label="${label}"></button></div>`;
-}
-function rangeRow(k,label,min,max,step,unit){
- return `<div class="setting-block"><div class="setting-label">${label}</div><div class="range-row"><input id="r_${k}" type="range" min="${min}" max="${max}" step="${step}" data-range="${k}" data-unit="${unit}" aria-label="${label}"><span class="range-value" id="r_${k}Value"></span></div></div>`;
-}
-function segment(k,label,options){
- return `<div class="setting-block"><div class="setting-label">${label}</div><div class="segmented">${options.map(([v,n])=>`<button data-segment="${k}" data-value="${v}">${n}</button>`).join("")}</div></div>`;
-}
-$("themeGrid").innerHTML=Object.entries(themes).map(([k,t])=>`<button class="theme-option" data-theme="${k}"><div class="theme-preview" style="background:${t.bg};--pa:${t.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join("");
-$("colorGrid").innerHTML=colors.map(([c,n])=>`<button class="color-option" data-color="${c}" style="background:${c}" aria-label="${n}"></button>`).join("");
-$("winterSettings").innerHTML=
- switchRow("holiday","Зимний режим","Зимний фон и декор","snow")+
- switchRow("snowCaps","Снег на карточках","Повторяет реальные углы и ширину","snow")+
- rangeRow("capDepth","Толщина снежного слоя",2,24,1," px")+
- rangeRow("capRough","Неровность сугробов",0,100,5,"%")+
- rangeRow("capOpacity","Непрозрачность снега",30,100,5,"%")+
- switchRow("interact","Взаимодействие со снегом","Проводи по верхнему краю карточки","motion")+
- segment("interactionMode","Действие пальца",[["push","Сдвигать"],["clear","Смахивать"]])+
- rangeRow("pushPower","Сила воздействия",10,100,5,"%")+
- rangeRow("brush","Ширина воздействия",10,90,5," px")+
- switchRow("refill","Восстановление снега","Снег постепенно накапливается заново","snow")+
- rangeRow("refillDelay","Пауза перед восстановлением",0,15,1," сек")+
- rangeRow("refillSpeed","Скорость накопления",5,100,5,"%")+
- switchRow("icicles","Сосульки снизу","Лёд свисает с нижней кромки панели","cards")+
- rangeRow("iceDensity","Количество сосулек",0,100,5,"%")+
- rangeRow("iceLength","Максимальная длина",8,80,2," px")+
- rangeRow("iceWidth","Ширина сосулек",3,20,1," px")+
- rangeRow("iceVariation","Разброс размеров",0,100,5,"%")+
- rangeRow("iceOpacity","Непрозрачность льда",25,100,5,"%")+
- segment("iceColor","Цвет льда",[["blue","Голубой"],["clear","Прозрачный"],["frost","Морозный"]])+
- switchRow("iceDetail","Детали льда","Блики и внутренние прожилки","motion")+
- switchRow("snow","Снегопад","Падающие снежинки","snow")+
- segment("snowShape","Форма снежинок",[["dots","Круги"],["crystal","Кристаллы"],["mixed","Смешанная"]])+
- segment("snowLayer","Слой снегопада",[["back","Фон"],["front","Передний"]])+
- rangeRow("snowDensity","Количество снежинок",0,150,5,"%")+
- rangeRow("snowSpeed","Скорость падения",20,200,5,"%")+
- rangeRow("snowSize","Размер снежинок",40,200,5,"%")+
- rangeRow("snowOpacity","Непрозрачность",10,100,5,"%")+
- rangeRow("snowWind","Ветер",0,100,5,"%");
-$("motionSettings").innerHTML=
- switchRow("animations","Все анимации","Переходы и движение","motion")+
- switchRow("spring","Пружинные эффекты","Реакция на нажатия")+
- switchRow("cards","Появление карточек","Последовательное появление расписания","cards")+
- segment("motion","Скорость анимаций",[["fast","Быстро"],["normal","Обычно"],["soft","Мягко"],["luxury","Плавно"]]);
-$("layoutSettings").innerHTML=
- switchRow("hideIcons","Скрыть лишние иконки","Убрать декоративные значки")+
- switchRow("compactNav","Компактная навигация","Меньше пространства снизу","week")+
- segment("iconStyle","Стиль иконок",[["outline","Контур"],["filled","Жирный"],["minimal","Тонкий"]])+
- segment("density","Плотность",[["compact","Плотно"],["normal","Обычно"],["comfortable","Свободно"]])+
- rangeRow("font","Размер текста",85,125,5,"%")+rangeRow("radius","Скругление карточек",4,32,1," px");
-$("settings").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.theme){settings.theme=b.dataset.theme;settings.accent=themes[settings.theme].accent;saveSettings();applyAppearance();showToast("Тема изменена")}
- else if(b.dataset.color)changeSetting("accent",b.dataset.color);
- else if(b.dataset.switch){const k=b.dataset.switch;changeSetting(k,!settings[k])}
- else if(b.dataset.segment)changeSetting(b.dataset.segment,b.dataset.value);
-});
-$("settings").addEventListener("input",e=>{
- const b=e.target;if(b.dataset.range)changeSetting(b.dataset.range,Number(b.value));
- if(b.id==="customColor")changeSetting("accent",b.value);
-});
-$("resetAppearance").onclick=()=>{if(confirm("Сбросить оформление?")){settings={...defaults};saveSettings();applyAppearance();showToast("Оформление сброшено")}};
-$("resetProgress").onclick=()=>{if(confirm("Снять все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
-/* ФИЗИКА СНЕГА И ЛЁД */
-const NS="http://www.w3.org/2000/svg";
-const capSelector=".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.day-summary,.day-btn,.calc-panel,.settings-group,.theme-option,.snow-preview,.empty";
-const capStates=new WeakMap();
-let capFrame=0,capCounter=0,physicsRAF=0,lastPhysics=0;
-function rng(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
-function makeSVG(tag,attrs={}){
- const el=document.createElementNS(NS,tag);
- Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;
-}
-function queueCaps(){
- if(capFrame)return;
- capFrame=requestAnimationFrame(()=>{capFrame=0;drawCaps()});
-}
-const capObserver=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>queueCaps()):null;
-const fmt=n=>Number(n.toFixed(2));
-function radiusPair(v,w,h){
- const p=v.split(/\s+/),cv=(s,b)=>s.endsWith("%")?parseFloat(s)*b/100:parseFloat(s)||0;
- return [cv(p[0],w),cv(p[1]||p[0],h)];
-}
-function geometry(el){
- const cs=getComputedStyle(el),w=el.offsetWidth,h=el.offsetHeight;
- let [lx,ly]=radiusPair(cs.borderTopLeftRadius,w,h),[rx,ry]=radiusPair(cs.borderTopRightRadius,w,h);
- let [blx,bly]=radiusPair(cs.borderBottomLeftRadius,w,h),[brx,bry]=radiusPair(cs.borderBottomRightRadius,w,h);
- const f=Math.min(1,w/Math.max(1,lx+rx),w/Math.max(1,blx+brx),h/Math.max(1,ly+bly),h/Math.max(1,ry+bry));
- lx*=f;ly*=f;rx*=f;ry*=f;blx*=f;bly*=f;brx*=f;bry*=f;
- const top=x=>x<lx&&lx>0?ly*(1-Math.sqrt(Math.max(0,1-((x-lx)/lx)**2))):x>w-rx&&rx>0?ry*(1-Math.sqrt(Math.max(0,1-((x-w+rx)/rx)**2))):0;
- const bottom=x=>x<blx&&blx>0?h-bly*(1-Math.sqrt(Math.max(0,1-((x-blx)/blx)**2))):x>w-brx&&brx>0?h-bry*(1-Math.sqrt(Math.max(0,1-((x-w+brx)/brx)**2))):h;
- return {w,h,top,bottom,lx,rx,ly,ry,blx,brx};
-}
-function smooth(points){
- let d="";
- for(let i=1;i<points.length-1;i++){
-  const [x,y]=points[i],n=points[i+1];
-  d+=` Q ${fmt(x)} ${fmt(y)} ${fmt((x+n[0])/2)} ${fmt((y+n[1])/2)}`;
- }
- const p=points[points.length-1];return d+` L ${fmt(p[0])} ${fmt(p[1])}`;
-}
-function path(s,d,fill,attrs={}){
- s.appendChild(makeSVG("path",{d,fill,...attrs}));
-}
-function gradient(defs,id,stops,x2="100%",y2="0%"){
- const g=makeSVG("linearGradient",{id,x1:"0%",y1:"0%",x2,y2});
- stops.forEach(([o,c,a])=>g.appendChild(makeSVG("stop",{offset:o,"stop-color":c,"stop-opacity":a})));
- defs.appendChild(g);return `url(#${id})`;
-}
-function drawCaps(){
- const enabled=settings.holiday&&(settings.snowCaps||settings.icicles);
- all(capSelector).forEach(el=>{
-  let st=capStates.get(el);
-  if(!enabled){
-   if(st){st.layer.remove();st.grab?.remove();capObserver?.unobserve(el);capStates.delete(el);el.classList.remove("snow-host")}
-   return;
-  }
-  if(!el.getClientRects().length||!el.offsetWidth)return;
-  if(!st){
-   el.classList.add("snow-host");
-   const layer=document.createElement("div");layer.className="snow-surface";layer.setAttribute("aria-hidden","true");el.appendChild(layer);
-   st={el,layer,seed:++capCounter*7919+131,heights:[],signature:"",lastTouch:0,grab:null,active:false};
-   capStates.set(el,st);capObserver?.observe(el);
-  }
-  const g=geometry(el);
-  const sig=JSON.stringify([g.w,g.h,g.lx,g.ly,g.rx,g.ry,g.blx,g.brx,
-   settings.snowCaps,settings.capDepth,settings.capRough,settings.capOpacity,
-   settings.icicles,settings.iceDensity,settings.iceLength,settings.iceWidth,
-   settings.iceVariation,settings.iceOpacity,settings.iceColor,settings.iceDetail]);
-  if(st.signature!==sig){
-   const count=Math.max(16,Math.ceil(g.w/3));
-   const old=st.heights;
-   st.heights=Array.from({length:count+1},(_,i)=>old.length?old[Math.round(i/count*(old.length-1))]??1:1);
-   st.g=g;st.signature=sig;
-   buildIce(st);paintCap(st);
-  }
-  const interactive=settings.snowCaps&&settings.interact;
-  if(interactive&&!st.grab){
-   const grab=document.createElement("div");grab.className="snow-grab";grab.setAttribute("aria-hidden","true");
-   el.appendChild(grab);st.grab=grab;bindGrab(st);
-  }else if(!interactive&&st.grab){st.grab.remove();st.grab=null;st.active=false}
-  if(st.grab){
-   st.grab.style.height=Math.max(14,settings.capDepth+8)+"px";
-   st.grab.style.top=-Math.ceil(settings.capDepth*.4)+"px";
-  }
- });
-}
-function buildIce(st){
- const {g,layer,seed}=st,{w,h}=g;
- const s=makeSVG("svg",{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:"none"});
- const defs=makeSVG("defs");s.appendChild(defs);
- const id="ice"+seed;
- st.ice=makeSVG("g");st.cap=makeSVG("g");s.append(st.ice,st.cap);
- const palette=settings.iceColor==="clear"?["#739eb4","#eafaff","#ffffff","#a9d8e9"]:
- settings.iceColor==="frost"?["#607cae","#d9e8ff","#f6f7ff","#839bc9"]:
- ["#3783bb","#d9f7ff","#f2fdff","#6bb9e7"];
- const fill=gradient(defs,id+"body",[[0,palette[0],.92],[.16,palette[1],.83],[.33,palette[2],.96],[.51,palette[3],.65],[.72,palette[1],.88],[1,palette[0],.9]]);
- const facet=gradient(defs,id+"facet",[[0,"#ffffff",.9],[.45,palette[1],.5],[1,palette[0],.65]],"40%","100%");
- st.snowFill=gradient(defs,id+"snow",[[0,"#ffffff",1],[.42,"#f7fcff",1],[.75,"#dbeaf8",1],[1,"#a8c6e4",1]],"0%","100%");
- const rand=rng(seed);
- if(settings.icicles&&settings.iceDensity>0){
-  const n=Math.max(1,Math.round(w/17*settings.iceDensity/100));
-  const cell=w/n;
-  st.ice.setAttribute("opacity",settings.iceOpacity/100);
-  for(let i=0;i<n;i++){
-   const x=(i+.5+(rand()-.5)*.32)*cell;
-   const variation=settings.iceVariation/100;
-   const len=settings.iceLength*(1-variation*.85+rand()*variation*.85);
-   const width=Math.min(cell*.85,settings.iceWidth*(1-variation*.45+rand()*variation*.8));
-   const y=g.bottom(x)-1;
-   const L=x-width/2,R=x+width/2,tip=x+(rand()-.5)*width*.5;
-   const y1=y+len*.28,y2=y+len*.66;
-   const d=`M ${fmt(L)} ${fmt(y)} Q ${fmt(L-width*.08)} ${fmt(y1)} ${fmt(L+width*.17)} ${fmt(y2)} Q ${fmt(tip-width*.08)} ${fmt(y+len*.88)} ${fmt(tip)} ${fmt(y+len)} Q ${fmt(R-width*.12)} ${fmt(y+len*.65)} ${fmt(R)} ${fmt(y)} Z`;
-   path(st.ice,d,fill,{stroke:palette[0],"stroke-width":.6,"stroke-opacity":.8});
-   path(st.ice,`M ${fmt(x-width*.12)} ${fmt(y+1)} L ${fmt(R-width*.1)} ${fmt(y+2)} Q ${fmt(R-width*.15)} ${fmt(y+len*.45)} ${fmt(tip)} ${fmt(y+len*.97)} Z`,facet);
-   if(settings.iceDetail){
-    path(st.ice,`M ${fmt(L+width*.22)} ${fmt(y+2)} Q ${fmt(L+width*.25)} ${fmt(y+len*.42)} ${fmt(tip)} ${fmt(y+len*.85)}`,"none",{stroke:"#fff","stroke-width":Math.max(.7,width*.12),"stroke-linecap":"round",opacity:.9});
-    if(len>15){
-     path(st.ice,`M ${fmt(x+width*.17)} ${fmt(y+len*.1)} l ${fmt(-width*.22)} ${fmt(len*.21)} l ${fmt(width*.14)} ${fmt(len*.13)} l ${fmt(-width*.07)} ${fmt(len*.18)}`,"none",{stroke:palette[0],"stroke-width":.65,opacity:.75});
-     path(st.ice,`M ${fmt(x)} ${fmt(y+len*.2)} l ${fmt(width*.1)} ${fmt(len*.12)} l ${fmt(-width*.06)} ${fmt(len*.15)}`,"none",{stroke:"#fff","stroke-width":.65,opacity:.8});
-    }
-   }
-  }
- }
- layer.replaceChildren(s);
-}
-function paintCap(st){
- const {g,cap}=st;if(!g||!cap)return;
- cap.replaceChildren();
- if(!settings.snowCaps)return;
- const {w,top,lx,rx}=g,depth=settings.capDepth,rough=settings.capRough/100;
- const rand=rng(st.seed),phase=rand()*6.28,phase2=rand()*6.28;
- const a=[],b=[],hi=[],N=st.heights.length-1;
- for(let i=0;i<=N;i++){
-  const x=w*i/N,base=top(x);
-  const edge=Math.min(1,Math.min(x,w-x)/Math.max(5,Math.min(lx,rx)*.7));
-  const wave=(Math.sin(x*.09+phase)*.18+Math.sin(x*.22+phase2)*.08)*rough;
-  const thick=depth*(.72+wave+rand()*.12)*(.28+.72*edge)*st.heights[i];
-  a.push([x,base-thick*.52]);b.push([x,base+thick*(.48+rand()*.18)]);
-  hi.push([x,base-thick*.34]);
- }
- const rev=b.reverse(),first=a[0];
- const d=`M ${fmt(first[0])} ${fmt(first[1])}`+smooth(a)+` L ${fmt(rev[0][0])} ${fmt(rev[0][1])}`+smooth(rev)+" Z";
- cap.setAttribute("opacity",settings.capOpacity/100);
- path(cap,d,st.snowFill,{stroke:"#bdd5ec","stroke-width":.6,"stroke-linejoin":"round"});
- path(cap,`M ${fmt(hi[0][0])} ${fmt(hi[0][1])}`+smooth(hi),"none",{stroke:"#fff","stroke-width":1.2,opacity:.8,"stroke-linecap":"round"});
-}
-function bindGrab(st){
- const el=st.grab;
- let pointer=null,prev=0;
- function disturb(x,dx){
-  const {g,heights}=st;if(!g)return;
-  const N=heights.length-1,rad=settings.brush/2,power=settings.pushPower/100;
-  const old=heights.slice(),dir=dx>=0?1:-1;
-  for(let i=0;i<=N;i++){
-   const px=g.w*i/N,dist=Math.abs(px-x);
-   if(dist>rad)continue;
-   const weight=(1-dist/rad)**1.4;
-   if(settings.interactionMode==="clear"){
-    heights[i]=Math.max(0,old[i]-weight*power*.55);
-   }else{
-    const j=i-dir*Math.max(1,Math.round(Math.abs(dx)/g.w*N*.7));
-    const shifted=j>=0&&j<=N?old[j]:0;
-    heights[i]=Math.max(0,Math.min(1.7,old[i]+(shifted-old[i])*weight*power));
-   }
-  }
-  st.lastTouch=performance.now();paintCap(st);startPhysics();
- }
- el.addEventListener("pointerdown",e=>{
-  if(!settings.interact||!settings.snowCaps)return;
-  e.preventDefault();pointer=e.pointerId;st.active=true;
-  const r=st.el.getBoundingClientRect();prev=(e.clientX-r.left)*st.g.w/r.width;
-  el.setPointerCapture(e.pointerId);
-  if(settings.interactionMode==="clear")disturb(prev,0);
- });
- el.addEventListener("pointermove",e=>{
-  if(pointer!==e.pointerId)return;
-  const r=st.el.getBoundingClientRect(),x=Math.max(0,Math.min(st.g.w,(e.clientX-r.left)*st.g.w/r.width));
-  const dx=x-prev;if(Math.abs(dx)<.5)return;
-  const steps=Math.max(1,Math.ceil(Math.abs(dx)/5));
-  for(let k=1;k<=steps;k++)disturb(prev+dx*k/steps,dx/steps);
-  prev=x;
- });
- const end=e=>{if(pointer===e.pointerId){pointer=null;st.active=false;st.lastTouch=performance.now();startPhysics()}};
- el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("lostpointercapture",end);
-}
-function startPhysics(){
- if(physicsRAF||!settings.refill||!settings.holiday||!settings.snowCaps||document.hidden)return;
- lastPhysics=performance.now();physicsRAF=requestAnimationFrame(physicsTick);
-}
-function physicsTick(t){
- physicsRAF=0;
- if(!settings.refill||!settings.holiday||!settings.snowCaps||document.hidden)return;
- const dt=Math.min(.1,(t-lastPhysics)/1000);lastPhysics=t;
- let pending=false;
- all(capSelector).forEach(el=>{
-  const st=capStates.get(el);if(!st||!el.getClientRects().length)return;
-  if(st.active||t-st.lastTouch<settings.refillDelay*1000){if(st.heights.some(v=>Math.abs(v-1)>.005))pending=true;return}
-  let changed=false;
-  for(let i=0;i<st.heights.length;i++){
-   const v=st.heights[i],step=dt*settings.refillSpeed/100;
-   if(Math.abs(v-1)<.005){st.heights[i]=1;continue}
-   st.heights[i]=v<1?Math.min(1,v+step):Math.max(1,v-step*.35);
-   changed=true;
-  }
-  if(changed){paintCap(st);pending=true}
- });
- if(pending)physicsRAF=requestAnimationFrame(physicsTick);
-}
-const mutationObserver=new MutationObserver(records=>{
- if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.closest(".snow-surface")&&!n.classList.contains("snow-surface")&&!n.classList.contains("snow-grab"))))queueCaps();
-});
-mutationObserver.observe(document.querySelector(".app"),{childList:true,subtree:true});
-window.addEventListener("resize",queueCaps);
-/* ПАДАЮЩИЙ СНЕГ */
-const snowCanvas=$("snowCanvas"),ctx=snowCanvas.getContext("2d");
-const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let flakes=[],snowW=0,snowH=0,snowRAF=0,snowPrev=0,snowSignature="";
-function crystalSprite(variant){
- const c=document.createElement("canvas");c.width=96;c.height=96;
- const p=c.getContext("2d");p.translate(48,48);
- p.strokeStyle=variant?"#eaf7ff":"#b9d9f6";p.lineWidth=2.3;p.lineCap="round";
- p.shadowColor="#8fb9e7";p.shadowBlur=3;
- for(let i=0;i<6;i++){
-  p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
-  for(const [a,b] of [[15,8],[24,9],[31,6]]){
-   p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
-  }
-  p.stroke();p.restore();
- }
- return c;
-}
-const crystals=[crystalSprite(0),crystalSprite(1)];
-function initSnow(){
- snowW=innerWidth;snowH=innerHeight;
- const dpr=Math.min(devicePixelRatio||1,2);
- snowCanvas.width=Math.round(snowW*dpr);snowCanvas.height=Math.round(snowH*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
- const n=Math.round(Math.min(180,Math.max(30,snowW*snowH/5500))*settings.snowDensity/60);
- flakes=Array.from({length:n},(_,i)=>{
-  const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
-  return {x:Math.random()*snowW,y:Math.random()*snowH,size:(detailed?12+Math.random()*17:2+Math.random()*5)*settings.snowSize/100,
-   speed:12+Math.random()*30,alpha:.45+Math.random()*.55,phase:Math.random()*6.28,
-   angle:Math.random()*6.28,spin:(Math.random()-.5)*.8,detailed,variant:i%2};
- });
-}
-function paintSnow(dt,t){
- ctx.clearRect(0,0,snowW,snowH);
- for(const f of flakes){
-  f.y+=f.speed*dt*settings.snowSpeed/100;
-  f.x+=(Math.sin(t*.0008+f.phase)*12+settings.snowWind*.35)*dt;f.angle+=f.spin*dt;
-  if(f.y>snowH+30){f.y=-30;f.x=Math.random()*snowW}
-  if(f.x<-35)f.x=snowW+25;if(f.x>snowW+35)f.x=-25;
-  ctx.globalAlpha=f.alpha*settings.snowOpacity/100;
-  if(f.detailed){
-   ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.drawImage(crystals[f.variant],-f.size/2,-f.size/2,f.size,f.size);ctx.restore();
-  }else{ctx.beginPath();ctx.fillStyle="#d8edff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill()}
- }
- ctx.globalAlpha=1;
-}
-function snowFrame(t){
- if(!snowPrev)snowPrev=t;
- const dt=Math.min(.06,(t-snowPrev)/1000);snowPrev=t;
- paintSnow(dt,t);snowRAF=requestAnimationFrame(snowFrame);
-}
-function updateSnow(){
- const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.snowShape,settings.snowSize,settings.snowOpacity,settings.snowWind,settings.snowLayer,settings.animations,reduced.matches,document.hidden,innerWidth,innerHeight].join("|");
- if(sig===snowSignature)return;snowSignature=sig;
- cancelAnimationFrame(snowRAF);snowRAF=0;snowPrev=0;
- const show=settings.holiday&&settings.snow&&settings.snowDensity>0;
- snowCanvas.hidden=!show;snowCanvas.style.zIndex=settings.snowLayer==="back"?"1":"5";
- if(!show||document.hidden)return;
- initSnow();
- if(settings.animations&&!reduced.matches)snowRAF=requestAnimationFrame(snowFrame);else paintSnow(0,0);
-}
-window.addEventListener("resize",updateSnow);
-document.addEventListener("visibilitychange",updateSnow);
-if(reduced.addEventListener)reduced.addEventListener("change",updateSnow);
-/* РАСПИСАНИЕ И ТАЙМЕРЫ */
-function timeOnDate(value,base){const [h,m]=value.split(":").map(Number),d=new Date(base);d.setHours(h,m,0,0);return d.getTime()}
-function bounds(l,date){return times[l.n].map(t=>timeOnDate(t,date))}
-function stateFor(date){
- const list=schedule[date.getDay()]||[],now=date.getTime();
- if(!list.length)return {type:"off"};
- for(let i=0;i<list.length;i++){
-  const l=list[i],[start,end]=bounds(l,date);
-  if(now>=start&&now<end)return {type:"lesson",lesson:l,start,end,next:list[i+1]||null};
-  if(now<start){
-   if(i===0)return {type:"before",next:l,start:now,end:start};
-   return {type:"break",next:l,start:bounds(list[i-1],date)[1],end:start};
-  }
- }
- return {type:"finished"};
-}
-function remaining(ms){
- const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
- return h?`${h} ч ${String(m).padStart(2,"0")} мин`:`${m} мин ${String(s).padStart(2,"0")} сек`;
-}
-function percent(start,end,now){return end>start?Math.max(0,Math.min(100,(now-start)/(end-start)*100)):0}
-function room(l){return l.r==="—"?"Кабинет не указан":"Кабинет "+l.r}
-function lessonNumber(n){return n===0?"Нулевой урок":"Урок "+n}
-function isDone(day,l){return !!completed[day+"_"+l.n]}
-function dateText(d){return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}
-function setText(id,v){const el=$(id);if(el&&el.textContent!==String(v))el.textContent=v}
-function renderHero(date){
- const state=stateFor(date),now=date.getTime(),day=date.getDay(),list=schedule[day]||[];
- const count=list.filter(l=>isDone(day,l)).length;
- setText("dateTitle",days[day]+", "+dateText(date));
- const year=date.getFullYear(),month=date.getMonth();
- setText("yearChip",month>=8?`${year} / ${String(year+1).slice(-2)}`:month<6?`${year-1} / ${String(year).slice(-2)}`:"ЛЕТО");
- setText("lessonTotal",list.length);setText("doneTotal",(list.length?Math.round(count/list.length*100):0)+"%");
- setText("doneCaption",`${count} из ${list.length} уроков`);
- let title,label,status,description,countLabel="",caption="",p=0,next=null,nextLabel="ДАЛЬШЕ ПО РАСПИСАНИЮ",nextName="",nextTime="",showProgress=false;
- if(state.type==="lesson"){
-  title=state.lesson.s;label=lessonNumber(state.lesson.n);status="СЕЙЧАС ИДЁТ УРОК";
-  description=room(state.lesson);countLabel="до конца урока";caption="Прогресс урока";
-  p=percent(state.start,state.end,now);showProgress=true;next=state.next;
- }else if(state.type==="break"||state.type==="before"){
-  title=state.type==="break"?"Перемена":"До начала занятий";
-  label=state.type==="break"?"ПЕРЕРЫВ":"ШКОЛЬНЫЙ ДЕНЬ";
-  status=state.type==="break"?"СЕЙЧАС ПЕРЕМЕНА":"ДО ПЕРВОГО УРОКА";
-  description="Следующий урок: "+state.next.s;countLabel="до звонка";next=state.next;
-  if(state.type==="break"){p=percent(state.start,state.end,now);caption="Прогресс перемены";showProgress=true}
- }else{
-  title=state.type==="off"?"Выходной":"Уроки закончились";label="РАСПИСАНИЕ";
-  status=state.type==="off"?"СВОБОДНЫЙ ДЕНЬ":"ШКОЛЬНЫЙ ДЕНЬ ЗАВЕРШЁН";
-  description=state.type==="off"?"Сегодня занятий нет":"Все занятия по расписанию завершены";
- }
- if(next){nextName=next.s;nextTime=times[next.n][0]}
- else{nextLabel="РАСПИСАНИЕ";nextName="Больше уроков сегодня нет"}
- setText("heroStatus",status);setText("heroLabel",label);setText("heroSubject",title);setText("heroRoom",description);
- $("countWrap").hidden=!(state.type==="lesson"||state.type==="break"||state.type==="before");
- setText("countdown",state.end?remaining(state.end-now):"");setText("countdownLabel",countLabel);
- $("progressWrap").hidden=!showProgress;$("heroProgress").style.width=p+"%";
- setText("progressCaption",caption);setText("progressPercent",Math.floor(p)+"%");
- setText("nextLabel",nextLabel);setText("nextSubject",nextName);setText("nextTime",nextTime);
-}
-function lessonHTML(day,l,liveDay,date,i){
- const state=stateFor(date),done=isDone(day,l),current=liveDay&&state.type==="lesson"&&state.lesson.n===l.n;
- const next=liveDay&&state.next&&state.next.n===l.n;
- const [start,end]=bounds(l,date);
- return `<div class="lesson ${done?"done":""} ${current?"current":""} ${next?"next":""} ${settings.cards?"appear":""}" style="--delay:${Math.min(i*.035,.2)}s">
- <div class="node"></div><div class="lesson-card"><div class="number">${l.n}</div><div><div class="lesson-name">${l.s}</div>
- <div class="lesson-meta">${room(l)}</div><div class="lesson-time">${times[l.n].join(" — ")}</div>
- ${current?'<div class="lesson-status">Сейчас идёт</div>':next?'<div class="lesson-status">Следующий</div>':""}</div>
- <button class="check-btn" data-check-day="${day}" data-check-n="${l.n}" aria-pressed="${done}" aria-label="${done?"Снять отметку":"Отметить урок"}">${done?svg("check"):""}</button>
- ${current?`<div class="lesson-live" data-live-start="${start}" data-live-end="${end}"><div class="live-info"><span data-live-left></span><span data-live-percent></span></div><div class="live-track"><div data-live-bar></div></div></div>`:""}
- </div></div>`;
-}
-function listHTML(day,date){
- const list=schedule[day]||[],liveDay=day===date.getDay();
- if(!list.length)return '<div class="empty"><strong>Занятий нет</strong><p>На этот день уроки не назначены.</p></div>';
- return list.map((l,i)=>lessonHTML(day,l,liveDay,date,i)).join("");
-}
-function updateLiveCards(){
- const now=Date.now();
- all(".page.active .lesson-live").forEach(el=>{
-  const start=+el.dataset.liveStart,end=+el.dataset.liveEnd,p=percent(start,end,now);
-  el.querySelector("[data-live-left]").textContent="Ещё "+remaining(end-now);
-  el.querySelector("[data-live-percent]").textContent=Math.floor(p)+"%";
-  el.querySelector("[data-live-bar]").style.width=p+"%";
- });
-}
-function renderHome(force=false){
- const date=new Date(),day=date.getDay(),state=stateFor(date);
- renderHero(date);
- const key=[day,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
- if(force||key!==homeKey){homeKey=key;$("todayTimeline").innerHTML=listHTML(day,date);queueCaps()}
- updateLiveCards();
-}
-function renderWeek(force=false){
- const date=new Date(),today=date.getDay(),monday=new Date(date);
- monday.setDate(date.getDate()-(today+6)%7);
- const friday=new Date(monday);friday.setDate(monday.getDate()+4);
- setText("weekRange",dateText(monday)+" — "+dateText(friday));
- const state=stateFor(date),key=[selectedDay,date.toDateString(),state.type,state.lesson?.n,state.next?.n,JSON.stringify(completed)].join("|");
- if(force||key!==weekKey){
-  weekKey=key;
-  $("daySelector").innerHTML=[1,2,3,4,5].map(day=>{
-   const d=new Date(monday);d.setDate(monday.getDate()+day-1);
-   return `<button class="day-btn ${day===selectedDay?"selected":""} ${day===today?"today":""}" data-day="${day}" aria-pressed="${day===selectedDay}"><span class="day-name">${short[day]}</span><span class="day-date">${d.getDate()}</span></button>`;
-  }).join("");
-  const list=schedule[selectedDay]||[],count=list.filter(l=>isDone(selectedDay,l)).length;
-  setText("selectedDayTitle",days[selectedDay]);setText("selectedDaySubtitle",`${count} из ${list.length} уроков отмечено`);
-  setText("selectedDayCount",list.length);$("weekTimeline").innerHTML=listHTML(selectedDay,date);queueCaps();
- }
- updateLiveCards();
-}
-function renderBells(force=false){
- const date=new Date(),now=date.getTime(),weekday=date.getDay();
- const active=weekday>=1&&weekday<=5?Object.entries(times).find(([n,t])=>now>=timeOnDate(t[0],date)&&now<timeOnDate(t[1],date)):null;
- const key=date.toDateString()+"_"+(active?active[0]:"none");
- if(!force&&key===bellKey)return;bellKey=key;
- const entries=Object.entries(times);
- setText("bellRange",entries[0][1][0]+" — "+entries[entries.length-1][1][1]);
- $("bellList").innerHTML=entries.map(([n,t])=>{
-  const on=active&&active[0]===n;
-  return `<div class="bell-row ${on?"active-bell":""}"><div class="bell-index">${n}</div><div class="bell-details"><div class="bell-title">${lessonNumber(+n)}</div><div class="bell-sub">${on?"Сейчас по сетке звонков":"Учебное занятие"}</div></div><div class="bell-time">${t[0]} — ${t[1]}</div></div>`;
- }).join("");
- $("breakList").innerHTML=entries.slice(0,-1).map(([n,t],i)=>{
-  const next=entries[i+1][1][0],duration=(timeOnDate(next,date)-timeOnDate(t[1],date))/60000;
-  return `<div class="break-row"><div><div class="break-name">Перемена ${i+1}</div><div class="break-time">${t[1]} — ${next}</div></div><span class="chip">${duration} мин</span></div>`;
- }).join("");queueCaps();
-}
-$("daySelector").addEventListener("click",e=>{
- const b=e.target.closest("[data-day]");if(!b)return;selectedDay=+b.dataset.day;renderWeek(true);
-});
-document.addEventListener("click",e=>{
- const b=e.target.closest("[data-check-day]");if(!b)return;
- const day=+b.dataset.checkDay,n=+b.dataset.checkN,key=day+"_"+n;
- if(!schedule[day]?.some(l=>l.n===n))return;
- if(completed[key])delete completed[key];else completed[key]=true;
- writeStore("school-progress",completed);homeKey=weekKey="";
- if(currentPage==="home")renderHome(true);
- if(currentPage==="week")renderWeek(true);
- showToast(completed[key]?"Урок отмечен ✓":"Отметка снята");
-});
-/* КАЛЬКУЛЯТОР БЕЗ EVAL */
-let expression="",calcResult="",finished=false,calcError=false;
-function calculate(input){
- const s=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");let i=0;
- function atom(){
-  let v;
-  if(s[i]==="-"){i++;v=-atom()}
-  else if(s[i]==="+"){i++;v=atom()}
-  else if(s[i]==="("){i++;v=sum();if(s[i]!==")")throw Error();i++}
-  else{const m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error();v=Number(m[0]);i+=m[0].length}
-  while(s[i]==="%"){v/=100;i++}return v;
- }
- function product(){let v=atom();while(s[i]==="*"||s[i]==="/"){const op=s[i++],w=atom();v=op==="*"?v*w:v/w}return v}
- function sum(){let v=product();while(s[i]==="+"||s[i]==="-"){const op=s[i++],w=product();v=op==="+"?v+w:v-w}return v}
- const v=sum();if(i!==s.length||!Number.isFinite(v))throw Error();return Number(v.toPrecision(12)).toString();
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function updateCalc(){setText("calcExpr",expression||"");setText("calcResult",calcError?"Ошибка":calcResult||(!expression?"0":"…"))}
-function previewCalc(){calcError=false;try{calcResult=expression?calculate(expression):""}catch{calcResult=""}updateCalc()}
-function renderHistory(){
- $("calcHistory").innerHTML=history.length?history.map((h,i)=>`<button class="calc-history" data-history="${i}"><div class="sub">${escapeHTML(h.e)} =</div><strong>${escapeHTML(h.r)}</strong></button>`).join(""):'<div class="empty"><p>Пока нет вычислений</p></div>';
-}
-const keys=[["AC","fn"],["±","fn"],["%","fn"],["÷","op"],
- ["7",""],["8",""],["9",""],["×","op"],["4",""],["5",""],["6",""],["−","op"],
- ["1",""],["2",""],["3",""],["+","op"],["(","fn"],[")","fn"],["⌫","fn"],["=","eq"],["0","zero"],[".",""]];
-$("calcKeys").innerHTML=keys.map(([k,c])=>`<button class="calc-key ${c}" data-key="${k}">${k}</button>`).join("");
-function calcKey(k){
- if(k==="="){
-  if(!expression)return;
-  try{
-   const v=calculate(expression);
-   if(!finished){history.unshift({e:expression,r:v});history=history.slice(0,20);writeStore("school-calc-history",history);renderHistory()}
-   expression=v;calcResult=v;finished=true;calcError=false;
-  }catch{calcError=true;finished=false}
-  updateCalc();return;
- }
- if(k==="AC"){expression="";finished=false;previewCalc();return}
- if(k==="⌫"){expression=expression.slice(0,-1);finished=false;previewCalc();return}
- if(k==="±"){
-  if(expression.startsWith("-(")&&expression.endsWith(")"))expression=expression.slice(2,-1);
-  else if(expression)expression="-("+expression+")";
-  finished=false;previewCalc();return;
- }
- if(finished&&/^[0-9.(]$/.test(k))expression="";
- finished=false;if(expression.length>=120)return;
- const v=k==="−"?"-":k;
- if(/^[+×÷]$/.test(k)&&!expression)return;
- if(/^[+−×÷]$/.test(k)&&/[+×÷-]$/.test(expression))expression=expression.slice(0,-1);
- if(k==="."){
-  const last=expression.split(/[+×÷()%-]/).pop();if(last.includes("."))return;
-  if(!last)expression+="0";
- }
- expression+=v;previewCalc();
-}
-$("calcKeys").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)calcKey(b.dataset.key)});
-$("calcHistory").addEventListener("click",e=>{
- const b=e.target.closest("[data-history]");if(!b)return;
- const h=history[+b.dataset.history];if(h){expression=h.r;finished=true;previewCalc()}
-});
-$("clearHistory").onclick=()=>{history=[];writeStore("school-calc-history",history);renderHistory()};
-const pages=[["home","Главная","home"],["week","Неделя","week"],["bells","Звонки","bells"],["calc","Счёт","calc"],["settings","Настройки","settings"]];
-$("nav").innerHTML=pages.map(([id,label,icon])=>`<button class="nav-btn" data-go="${id}"><span class="nav-icon">${svg(icon)}</span><span>${label}</span></button>`).join("");
-function go(page){
- if(!pages.some(p=>p[0]===page))return;
- currentPage=page;
- all(".page").forEach(el=>el.classList.toggle("active",el.id===page));
- all(".nav-btn").forEach(b=>{const on=b.dataset.go===page;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});
- if(page==="home")renderHome(true);
- if(page==="week")renderWeek(true);
- if(page==="bells")renderBells(true);
- if(page==="calc"){renderHistory();updateCalc()}
- window.scrollTo({top:0,behavior:"instant"});queueCaps();
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+let settings={...defaults,...load("school-appearance",{})};
+let progress=load("school-progress",{});
+let history=load("school-calc-history",[]);
+const saveSettings=()=>save("school-appearance",settings);
+const pad=n=>String(n).padStart(2,"0");
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtDate=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+function monday(d){const a=new Date(d);a.setHours(0,0,0,0);a.setDate(a.getDate()-(a.getDay()+6)%7);return a}
+function dayDate(n){const d=monday(new Date());d.setDate(d.getDate()+n-1);return d}
+function stamp(d,t){const [h,m]=t.split(":").map(Number);const x=new Date(d);x.setHours(h,m,0,0);return x.getTime()}
+function duration(ms){const s=Math.max(0,Math.ceil(ms/1000));return s>=3600?`${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`:`${pad(Math.floor(s/60))}:${pad(s%60)}`}
+function plural(n,a,b,c){return n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c}
+let toastTimer;
+function toast(text){$("toast").textContent=text;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800)}
+$("logoMark").innerHTML=svg("book");
+$("heroIcon").innerHTML=svg("bells");
+let selectedDay=Math.min(5,Math.max(1,new Date().getDay()||1));
+let page="home",lastHomeKey="",lastWeekKey="";
+const navItems=[["home","Главная"],["week","Неделя"],["bells","Звонки"],["calc","Счёт"],["settings","Настройки"]];
+$("nav").innerHTML=navItems.map(([id,label])=>`<button class="nav-btn" data-go="${id}"><span class="nav-icon">${svg(id)}</span><span>${label}</span></button>`).join("");
+function go(id){
+ if(!navItems.some(x=>x[0]===id))return;
+ page=id;all(".page").forEach(e=>e.classList.toggle("active",e.id===id));
+ all(".nav-btn").forEach(e=>{e.classList.toggle("active",e.dataset.go===id);e.setAttribute("aria-current",e.dataset.go===id?"page":"false")});
+ window.scrollTo({top:0,behavior:"instant"});
+ if(id==="week")renderWeek();
+ tick();queueDecor();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
-function tick(){
- if(currentPage==="home")renderHome();
- else if(currentPage==="week")renderWeek();
- else if(currentPage==="bells")renderBells();
+function pkey(d,n){return dateKey(d)+"_"+n}
+function isDone(d,n){return !!progress[pkey(d,n)]}
+function empty(text,desc){return `<div class="empty"><strong>${text}</strong><p>${desc}</p></div>`}
+function timeline(day,date,container,live){
+ const list=schedule[day]||[],now=Date.now();
+ if(!list.length){container.innerHTML=empty("Выходной","Уроков по расписанию нет.");return}
+ const current=live?list.find(l=>now>=stamp(date,times[l.n][0])&&now<stamp(date,times[l.n][1])):null;
+ const next=live?list.find(l=>now<stamp(date,times[l.n][0])):null;
+ container.innerHTML=list.map((l,i)=>{
+  const done=isDone(date,l.n),cur=current===l,nxt=next===l;
+  return `<div class="lesson ${done?"done":""} ${cur?"current":""} ${nxt?"next":""} ${settings.cardAnimation?"appear":""}" style="--delay:${Math.min(i*.035,.2)}s">
+   <div class="node"></div><div class="lesson-card">
+   <div class="number">${l.n===0?"0":l.n}</div>
+   <div><div class="lesson-name">${l.s}</div><div class="lesson-meta">Каб. ${l.r} · ${times[l.n].join("–")}</div>${cur?'<div class="lesson-status">Сейчас идёт</div>':""}</div>
+   <button class="check-btn" data-check="${l.n}" data-date="${dateKey(date)}" aria-label="Отметить урок ${l.n}" aria-pressed="${done}">${svg("check")}</button>
+   ${cur?`<div class="lesson-live"><div class="live-info"><span>До звонка</span><span data-live-time="${l.n}"></span></div><div class="live-track"><div data-live-bar="${l.n}"></div></div></div>`:""}
+   </div></div>`;
+ }).join("");
 }
-applyAppearance();renderHistory();go("home");
+function renderHome(now=new Date()){
+ const day=now.getDay(),list=schedule[day]||[],t=now.getTime();
+ $("dateTitle").textContent=fmtDate(now);
+ $("yearChip").textContent=`${now.getFullYear()} г.`;
+ $("lessonTotal").textContent=list.length;
+ const done=list.filter(l=>isDone(now,l.n)).length;
+ $("doneTotal").textContent=`${done}/${list.length}`;
+ $("doneCaption").textContent=list.length?`${Math.round(done/list.length*100)}% занятий`:"Выходной";
+ const cur=list.find(l=>t>=stamp(now,times[l.n][0])&&t<stamp(now,times[l.n][1]));
+ const next=list.find(l=>t<stamp(now,times[l.n][0]));
+ const active=cur||next;
+ let start=0,end=0,mode="";
+ if(cur){
+  mode="УРОК ИДЁТ";start=stamp(now,times[cur.n][0]);end=stamp(now,times[cur.n][1]);
+  $("heroLabel").textContent=`УРОК ${cur.n}`;
+  $("heroSubject").textContent=cur.s;
+  $("heroRoom").textContent=`Кабинет ${cur.r} · ${times[cur.n].join("–")}`;
+  $("countdownLabel").textContent="До конца урока";
+ }else if(next){
+  const prev=list.filter(l=>stamp(now,times[l.n][1])<=t).at(-1);
+  mode=prev?"ПЕРЕМЕНА":"ДО НАЧАЛА";
+  start=prev?stamp(now,times[prev.n][1]):stamp(now,"00:00");end=stamp(now,times[next.n][0]);
+  $("heroLabel").textContent=prev?"СЕЙЧАС":"БЛИЖАЙШИЙ УРОК";
+  $("heroSubject").textContent=prev?"Перемена":next.s;
+  $("heroRoom").textContent=prev?`Следующий урок в ${times[next.n][0]}`:`Кабинет ${next.r}`;
+  $("countdownLabel").textContent=prev?"До урока":"До начала";
+ }else{
+  mode=list.length?"УЧЕБНЫЙ ДЕНЬ ОКОНЧЕН":"ВЫХОДНОЙ";
+  $("heroLabel").textContent="СТАТУС";
+  $("heroSubject").textContent=list.length?"Уроки закончились":"Сегодня без уроков";
+  $("heroRoom").textContent="Расписание на неделю доступно ниже";
+ }
+ $("heroStatus").textContent=mode;
+ $("countWrap").hidden=!active;$("progressWrap").hidden=!active;
+ if(active){
+  $("countdown").textContent=duration(end-t);
+  const pct=Math.max(0,Math.min(100,(t-start)/(end-start)*100));
+  $("heroProgress").style.width=pct+"%";
+  $("progressCaption").textContent=cur?"Прошло урока":next&&list.indexOf(next)>0?"Прошло перемены":"До начала";
+  $("progressPercent").textContent=Math.round(pct)+"%";
+ }
+ const following=cur?list[list.indexOf(cur)+1]:next;
+ if(following){
+  $("nextLabel").textContent=cur?"ДАЛЕЕ":"БЛИЖАЙШИЙ УРОК";
+  $("nextSubject").textContent=following.s;
+  $("nextTime").textContent=times[following.n][0];
+ }else{
+  $("nextLabel").textContent="РАСПИСАНИЕ";
+  $("nextSubject").textContent="Посмотреть неделю";
+  $("nextTime").innerHTML='<button data-go="week" style="color:inherit">↗</button>';
+ }
+ const key=[dateKey(now),cur?.n,next?.n,JSON.stringify(progress)].join("|");
+ if(key!==lastHomeKey){lastHomeKey=key;timeline(day,now,$("todayTimeline"),true);queueDecor()}
+}
+function renderWeek(){
+ const d=monday(new Date()),end=new Date(d);end.setDate(end.getDate()+4);
+ $("weekRange").textContent=`${fmtDate(d)} — ${fmtDate(end)}`;
+ $("daySelector").innerHTML=Array.from({length:5},(_,i)=>{
+  const n=i+1,dt=dayDate(n);
+  return `<button class="day-btn ${selectedDay===n?"selected":""} ${new Date().getDay()===n?"today":""}" data-day="${n}"><span class="day-name">${shortDays[n]}</span><span class="day-date">${dt.getDate()}</span></button>`;
+ }).join("");
+ const dt=dayDate(selectedDay);
+ $("selectedDayTitle").textContent=days[selectedDay];
+ $("selectedDaySubtitle").textContent=fmtDate(dt);
+ $("selectedDayCount").textContent=schedule[selectedDay].length;
+ timeline(selectedDay,dt,$("weekTimeline"),dateKey(dt)===dateKey(new Date()));
+ queueDecor();
+}
+$("daySelector").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b){selectedDay=+b.dataset.day;renderWeek()}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-check]");if(!b)return;
+ const key=b.dataset.date+"_"+b.dataset.check;progress[key]=!progress[key];save("school-progress",progress);
+ lastHomeKey="";renderHome();if(page==="week")renderWeek();
+});
+function renderBells(){
+ const now=new Date(),t=now.getTime();
+ $("bellRange").textContent="12:10 — 18:30";
+ $("bellList").innerHTML=Object.entries(times).map(([n,[a,b]])=>`<div class="bell-row ${t>=stamp(now,a)&&t<stamp(now,b)?"active-bell":""}"><div class="bell-index">${n}</div><div class="bell-details"><div class="bell-title">${n==="0"?"Нулевой":n+" урок"}</div><div class="bell-sub">40 минут</div></div><div class="bell-time">${a}–${b}</div></div>`).join("");
+ $("breakList").innerHTML=Array.from({length:7},(_,i)=>{
+  const a=times[i][1],b=times[i+1][0],m=(stamp(now,b)-stamp(now,a))/60000;
+  return `<div class="break-row"><div><div class="break-name">После ${i===0?"нулевого":i+" урока"}</div><div class="break-time">${a}–${b}</div></div><strong>${m} мин</strong></div>`;
+ }).join("");
+}
+function tick(){
+ const now=new Date();renderHome(now);
+ if(page==="bells")renderBells();
+ if(page==="week"&&lastWeekKey!==dateKey(monday(now))){lastWeekKey=dateKey(monday(now));renderWeek()}
+ all("[data-live-time]").forEach(e=>{
+  const n=e.dataset.liveTime,d=e.closest("#weekTimeline")?dayDate(selectedDay):now;
+  e.textContent=duration(stamp(d,times[n][1])-Date.now());
+ });
+ all("[data-live-bar]").forEach(e=>{
+  const n=e.dataset.liveBar,d=e.closest("#weekTimeline")?dayDate(selectedDay):now;
+  e.style.width=Math.max(0,Math.min(100,(Date.now()-stamp(d,times[n][0]))/(stamp(d,times[n][1])-stamp(d,times[n][0]))*100))+"%";
+ });
+}
+let calcValue="0",calcAcc=null,calcOp=null,calcFresh=true,calcExpr="";
+const keys=["AC","±","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",",","="];
+$("calcKeys").innerHTML=keys.map(k=>`<button class="calc-key ${k==="0"?"zero":""} ${k==="="?"eq":["÷","×","−","+"].includes(k)?"op":["AC","±","%"].includes(k)?"fn":""}" data-key="${k}">${k}</button>`).join("");
+function calcDisplay(){
+ $("calcResult").textContent=calcValue.replace(".",",");
+ $("calcExpr").textContent=calcExpr;
+}
+function calcHistory(){
+ $("calcHistory").innerHTML=history.length?history.map((h,i)=>`<button class="calc-history" data-history="${i}">${h.expr} = <strong>${h.value}</strong></button>`).join(""):'<div class="info-note" style="padding:10px 0">История пока пуста</div>';
+}
+function compute(a,b,op){return op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:b===0?NaN:a/b}
+function numberString(n){return Number.isFinite(n)?String(Number(n.toPrecision(12))):"Ошибка"}
+function calcKey(k){
+ if(k==="AC"){calcValue="0";calcAcc=null;calcOp=null;calcFresh=true;calcExpr=""}
+ else if(k==="±"||k==="%"){
+  const n=Number(calcValue);calcValue=numberString(k==="±"?-n:n/100);
+ }else if(["+","−","×","÷"].includes(k)){
+  if(calcOp&&!calcFresh)calcValue=numberString(compute(calcAcc,Number(calcValue),calcOp));
+  calcAcc=Number(calcValue);calcOp=k;calcFresh=true;calcExpr=calcValue+" "+k;
+ }else if(k==="="){
+  if(calcOp){
+   const expr=`${calcAcc} ${calcOp} ${calcValue}`;
+   calcValue=numberString(compute(calcAcc,Number(calcValue),calcOp));
+   calcExpr=expr+" =";history.unshift({expr,value:calcValue});history=history.slice(0,30);save("school-calc-history",history);calcHistory();
+   calcOp=null;calcAcc=null;calcFresh=true;
+  }
+ }else{
+  if(calcFresh||calcValue==="Ошибка"){calcValue="0";calcFresh=false;if(!calcOp)calcExpr=""}
+  if(k===","){if(!calcValue.includes("."))calcValue+="."}
+  else if(calcValue.length<16)calcValue=calcValue==="0"?k:calcValue+k;
+ }
+ calcDisplay();
+}
+$("calcKeys").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)calcKey(b.dataset.key)});
+$("calcHistory").addEventListener("click",e=>{const b=e.target.closest("[data-history]");if(b){calcValue=history[+b.dataset.history].value;calcExpr="";calcOp=null;calcAcc=null;calcFresh=true;calcDisplay()}});
+$("clearHistory").onclick=()=>{history=[];save("school-calc-history",history);calcHistory();toast("История очищена")};
+document.addEventListener("keydown",e=>{
+ if(page!=="calc"||e.target.matches("input,textarea"))return;
+ const map={Enter:"=","=":"=","*":"×","/":"÷","-":"−","+":"+","." :",",":",",Escape:"AC",Backspace:"AC","%":"%"};
+ const k=/^\d$/.test(e.key)?e.key:map[e.key];if(k){e.preventDefault();calcKey(k)}
+});
+function switchRow(key,label,desc="",icon="settings"){
+ return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch ${settings[key]?"on":""}" role="switch" aria-label="${label}" aria-checked="${!!settings[key]}" data-switch="${key}"></button></div>`;
+}
+function segment(key,label,opts){
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="segmented">${opts.map(([v,t])=>`<button data-seg="${key}" data-val="${v}" class="${settings[key]===v?"selected":""}">${t}</button>`).join("")}</div></div>`;
+}
+function rangeRow(key,label,min,max,step,unit="%",display=null){
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="range-row"><input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${settings[key]}" data-range="${key}" data-unit="${unit}"><span class="range-value" id="val-${key}">${settings[key]}${unit}</span></div></div>`;
+}
+function renderSettings(){
+ $("themeGrid").innerHTML=Object.entries(themes).map(([k,t])=>`<button class="theme-option ${settings.theme===k?"selected":""}" data-theme="${k}"><div class="theme-preview" style="background:${t.bg};--pa:${settings.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${k==="dark"||k==="ocean"?"Тёмный фон":"Светлый фон"}</small></button>`).join("");
+ $("colorGrid").innerHTML=colors.map(c=>`<button class="color-option ${settings.accent===c?"selected":""}" style="background:${c}" data-color="${c}" aria-label="Акцент ${c}"></button>`).join("");
+ $("customColor").value=settings.accent;
+ $("winterSettings").innerHTML=
+  switchRow("winter","Зимний режим","Включить зимнее оформление","snow")+
+  switchRow("snow","Снегопад","Падающие снежинки","snow")+
+  segment("snowShape","Форма снежинок",[["mixed","Разные"],["round","Круги"],["star","Звёзды"]])+
+  segment("snowLayer","Слой снега",[["back","Фон"],["front","Передний"]])+
+  rangeRow("snowCount","Количество снежинок",0,250,5,"")+
+  rangeRow("snowSize","Размер снежинок",40,200,5)+
+  rangeRow("snowSpeed","Скорость снегопада",20,200,5)+
+  rangeRow("snowWind","Ветер",-100,100,5)+
+  rangeRow("snowOpacity","Прозрачность",10,100,5)+
+  switchRow("snowCards","Снег на панелях","Снежная шапка по краям карточек","snow")+
+  switchRow("snowSwipe","Смахивать снег","Сдвигай снег пальцем или мышью","settings")+
+  rangeRow("snowDepth","Толщина снега",30,200,5)+
+  rangeRow("snowRefill","Восстановление снега",2,60,1," с")+
+  switchRow("icicles","Сосульки","Свисают с нижнего края панелей","snow")+
+  rangeRow("iceSize","Длина сосулек",30,200,5)+
+  rangeRow("iceCount","Сосулек на панели",1,18,1,"");
+ $("autumnSettings").innerHTML=
+  switchRow("autumn","Осенний режим","Включить осенний фон и эффекты","leaf")+
+  switchRow("leafFall","Листопад","Листья кружатся в воздухе","leaf")+
+  segment("leafShape","Форма листьев",[["mixed","Разные"],["maple","Клён"],["oval","Овальные"]])+
+  segment("leafLayer","Слой листопада",[["back","Фон"],["front","Передний"]])+
+  rangeRow("leafCount","Листьев в воздухе",0,70,1,"")+
+  rangeRow("leafSize","Размер листьев",40,180,5)+
+  rangeRow("leafSpeed","Скорость падения",20,200,5)+
+  rangeRow("leafWind","Ветер",-100,100,5)+
+  rangeRow("leafOpacity","Непрозрачность листьев",20,100,5)+
+  switchRow("leafCards","Листья на панелях","Лежат на верхнем крае карточек","leaf")+
+  switchRow("leafSwipe","Смахивание","Проведи по листу пальцем или мышью","leaf")+
+  rangeRow("cardCount","Листьев на панели",1,6,1,"")+
+  rangeRow("cardSize","Размер на панелях",50,160,5)+
+  rangeRow("leafRefill","Возврат листьев",2,60,1," с")+
+  switchRow("rain","Дождь","Тонкие капли со световыми бликами","rain")+
+  segment("rainLayer","Слой дождя",[["back","Фон"],["front","Передний"]])+
+  rangeRow("rainCount","Количество капель",0,300,10,"")+
+  rangeRow("rainSpeed","Скорость дождя",30,200,5)+
+  rangeRow("rainSize","Длина капель",40,200,5)+
+  rangeRow("rainOpacity","Непрозрачность дождя",10,100,5)+
+  rangeRow("rainWind","Наклон дождя",-100,100,5);
+ $("motionSettings").innerHTML=
+  switchRow("animations","Анимации","Включить движение интерфейса")+
+  switchRow("cardAnimation","Появление карточек","Последовательная анимация уроков")+
+  switchRow("spring","Пружина","Реакция кнопок на нажатие")+
+  segment("motion","Скорость",[["fast","Быстро"],["normal","Обычно"],["soft","Мягко"],["luxury","Плавно"]]);
+ $("layoutSettings").innerHTML=
+  segment("density","Плотность",[["compact","Плотно"],["normal","Обычно"],["comfortable","Свободно"]])+
+  segment("icons","Стиль иконок",[["minimal","Тонкие"],["regular","Обычные"],["filled","Жирные"]])+
+  switchRow("showIcons","Иконки карточек","Показывать декоративные иконки")+
+  switchRow("compactNav","Компактная навигация","Уменьшить нижнюю панель")+
+  rangeRow("font","Размер шрифта",85,125,5)+rangeRow("radius","Скругление",8,32,1," px");
+}
+function applyAppearance(){
+ const t=themes[settings.theme]||themes.light,root=document.documentElement;
+ for(const k of ["bg","paper","paper2","ink","muted","line"])root.style.setProperty("--"+k,t[k]);
+ root.style.setProperty("--accent",settings.accent);
+ root.style.setProperty("--soft",`color-mix(in srgb,${settings.accent} 14%,${t.paper})`);
+ const rgb=settings.accent.match(/[a-f\d]{2}/gi)?.map(x=>parseInt(x,16))||[57,75,232];
+ root.style.setProperty("--onAccent",rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>170?"#171717":"#ffffff");
+ root.style.setProperty("--radius",settings.radius+"px");
+ root.style.setProperty("--scale",settings.font/100);
+ root.style.colorScheme=["dark","ocean"].includes(settings.theme)?"dark":"light";
+ document.querySelector('meta[name="theme-color"]').content=t.bg;
+ const c=document.body.classList;
+ const flags={"animations-off":!settings.animations,"no-card-animation":!settings.cardAnimation,"no-spring":!settings.spring,"hide-icons":!settings.showIcons,"compact-nav":settings.compactNav};
+ Object.entries(flags).forEach(([k,v])=>c.toggle(k,!!v));
+ for(const k of ["fast","soft","luxury"])c.toggle("motion-"+k,settings.motion===k);
+ for(const k of ["compact","comfortable"])c.toggle(k+"-density",settings.density===k);
+ for(const k of ["minimal","filled"])c.toggle("icons-"+k,settings.icons===k);
+ $("winterSky").hidden=!settings.winter;$("autumnSky").hidden=!settings.autumn;
+}
+let decorQueued=false;
+function queueDecor(){if(decorQueued)return;decorQueued=true;requestAnimationFrame(()=>{decorQueued=false;decorate()})}
+function changeSettings(rebuild=false){
+ saveSettings();applyAppearance();
+ if(rebuild)renderSettings();
+ syncFX();queueDecor();
+}
+$("settings").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.switch){const k=b.dataset.switch;settings[k]=!settings[k]}
+ else if(b.dataset.seg){settings[b.dataset.seg]=b.dataset.val}
+ else if(b.dataset.theme){settings.theme=b.dataset.theme}
+ else if(b.dataset.color){settings.accent=b.dataset.color}
+ else return;
+ changeSettings(true);
+});
+$("settings").addEventListener("input",e=>{
+ const el=e.target;
+ if(el.id==="customColor"){settings.accent=el.value;changeSettings(false);return}
+ if(el.dataset.range){
+  settings[el.dataset.range]=+el.value;
+  $("val-"+el.dataset.range).textContent=el.value+(el.dataset.unit||"");
+  changeSettings(false);
+ }
+});
+$("customColor").addEventListener("change",()=>renderSettings());
+$("resetAppearance").onclick=()=>{
+ if(!confirm("Сбросить все настройки оформления?"))return;
+ settings={...defaults};changeSettings(true);toast("Оформление сброшено");
+};
+$("resetProgress").onclick=()=>{
+ if(!confirm("Удалить все отметки уроков?"))return;
+ progress={};save("school-progress",progress);lastHomeKey="";renderHome();if(page==="week")renderWeek();toast("Отметки сброшены");
+};
+</script>
+<script>
+/* Сезонные эффекты: два слоя, отдельные частицы и декорации панелей. */
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const canvasBack=$("fxBack"),canvasFront=$("fxFront");
+const ctxBack=canvasBack.getContext("2d"),ctxFront=canvasFront.getContext("2d");
+let W=innerWidth,H=innerHeight,DPR=1,fxFrame=0,fxLast=0,fxTime=0;
+let snowParticles=[],leafParticles=[],rainParticles=[];
+let fxSignature="",leafSerial=0;
+const leafPaths=[
+ "M16 31 L14 24 6 26 8 20 1 15 10 15 7 6 14 10 17 1 20 11 28 6 25 16 33 15 27 21 29 25 20 24 18 31Z",
+ "M16 31 Q1 24 7 13 Q13 4 27 2 Q33 20 16 31Z"
+];
+const leafVeins="M15 35 Q17 22 21 7 M17 25 L9 17 M18 20 L26 13";
+const leafColors=["#d77b24","#b94c25","#dca73a","#a75c2b","#b48131","#a8442b","#e2b34e"];
+const spriteCache=new Map();
+function leafType(){return settings.leafShape==="maple"?0:settings.leafShape==="oval"?1:Math.random()<.5?0:1}
+function leafSprite(type,col){
+ const key=type+col;if(spriteCache.has(key))return spriteCache.get(key);
+ const c=document.createElement("canvas");c.width=80;c.height=88;
+ const p=c.getContext("2d");p.scale(2,2);p.translate(2,2);
+ const g=p.createLinearGradient(2,2,30,32);
+ g.addColorStop(0,"#ffe2a0");g.addColorStop(.38,col);g.addColorStop(1,"#713719");
+ p.fillStyle=g;p.fill(new Path2D(leafPaths[type]));
+ p.strokeStyle="#73431f";p.lineWidth=.85;p.lineCap="round";p.stroke(new Path2D(leafVeins));
+ spriteCache.set(key,c);return c;
+}
+function leafSVG(type,col){
+ const id="leafGrad"+(++leafSerial);
+ return `<svg viewBox="0 0 36 38" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".38" stop-color="${col}"/><stop offset="1" stop-color="#80371d"/></linearGradient></defs><path d="${leafPaths[type]}" fill="url(#${id})"/><path d="${leafVeins}" fill="none" stroke="#743c20" stroke-width="1" stroke-linecap="round"/></svg>`;
+}
+function resizeFX(){
+ W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);
+ for(const [c,p] of [[canvasBack,ctxBack],[canvasFront,ctxFront]]){
+  c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);p.setTransform(DPR,0,0,DPR,0,0);
+ }
+}
+function particle(kind){
+ const base={x:rand(0,W),y:rand(-30,H),phase:rand(0,6.28),a:rand(0,6.28)};
+ if(kind==="leaf")return {...base,v:rand(22,57),size:rand(22,42),sprite:leafSprite(leafType(),pick(leafColors))};
+ if(kind==="rain")return {...base,v:rand(380,780),len:rand(12,30),alpha:rand(.35,1),width:rand(.7,1.5)};
+ return {...base,v:rand(16,46),size:rand(2,6),alpha:rand(.45,1),star:Math.random()<.35};
+}
+function syncFX(){
+ const keys=Object.keys(settings).filter(k=>/^(winter|snow|ice|icicles|autumn|leaf|rain|cardCount|cardSize|animations)/.test(k));
+ const sig=JSON.stringify(keys.map(k=>[k,settings[k]]))+reduced.matches;
+ if(sig===fxSignature)return;
+ fxSignature=sig;
+ cancelAnimationFrame(fxFrame);fxLast=0;
+ snowParticles=settings.winter&&settings.snow?Array.from({length:settings.snowCount},()=>particle("snow")):[];
+ leafParticles=settings.autumn&&settings.leafFall?Array.from({length:settings.leafCount},()=>particle("leaf")):[];
+ rainParticles=settings.autumn&&settings.rain?Array.from({length:settings.rainCount},()=>particle("rain")):[];
+ drawFX(0);
+ if(settings.animations&&!reduced.matches&&!document.hidden)fxFrame=requestAnimationFrame(drawFX);
+}
+function wrapX(f,margin=40){if(f.x>W+margin)f.x=-margin;if(f.x< -margin)f.x=W+margin}
+function drawFX(t){
+ const dt=t&&fxLast?Math.min(.05,(t-fxLast)/1000):0;
+ if(t)fxLast=t;fxTime+=dt;
+ ctxBack.clearRect(0,0,W,H);ctxFront.clearRect(0,0,W,H);
+ const layer=k=>k==="back"?ctxBack:ctxFront;
+ if(snowParticles.length){
+  const p=layer(settings.snowLayer);
+  for(const f of snowParticles){
+   f.y+=f.v*dt*settings.snowSpeed/100;
+   f.x+=(settings.snowWind*.4+Math.sin(fxTime+f.phase)*12)*dt;wrapX(f);
+   if(f.y>H+20){f.y=-20;f.x=rand(0,W)}
+   const r=f.size*settings.snowSize/100;
+   p.save();p.globalAlpha=f.alpha*settings.snowOpacity/100;p.fillStyle="#eaf7ff";p.strokeStyle="#c7e4ff";
+   const star=settings.snowShape==="star"||(settings.snowShape==="mixed"&&f.star);
+   if(star){
+    p.translate(f.x,f.y);p.rotate(f.a+fxTime*.2);p.lineWidth=Math.max(.7,r*.22);
+    p.beginPath();for(let j=0;j<3;j++){const a=j*Math.PI/3;p.moveTo(-Math.cos(a)*r,-Math.sin(a)*r);p.lineTo(Math.cos(a)*r,Math.sin(a)*r)}p.stroke();
+   }else{p.beginPath();p.arc(f.x,f.y,r*.65,0,Math.PI*2);p.fill()}
+   p.restore();
+  }
+ }
+ if(rainParticles.length){
+  const p=layer(settings.rainLayer);
+  for(const f of rainParticles){
+   f.y+=f.v*dt*settings.rainSpeed/100;
+   f.x+=settings.rainWind*dt*2;wrapX(f);
+   if(f.y>H+55){f.y=-45;f.x=rand(0,W)}
+   const len=f.len*settings.rainSize/100,dx=settings.rainWind*.0035*len;
+   const g=p.createLinearGradient(f.x-dx,f.y-len,f.x,f.y);
+   g.addColorStop(0,"rgba(154,188,216,0)");
+   g.addColorStop(.55,"rgba(159,195,222,.55)");
+   g.addColorStop(1,"rgba(218,237,251,.95)");
+   p.save();p.globalAlpha=f.alpha*settings.rainOpacity/100;p.strokeStyle=g;p.lineWidth=f.width;p.lineCap="round";
+   p.beginPath();p.moveTo(f.x-dx,f.y-len);p.lineTo(f.x,f.y);p.stroke();
+   p.fillStyle="#e0f3ff";p.beginPath();p.ellipse(f.x,f.y,f.width*.55,f.width*.9,0,0,Math.PI*2);p.fill();p.restore();
+  }
+ }
+ if(leafParticles.length){
+  const p=layer(settings.leafLayer);
+  for(const f of leafParticles){
+   f.y+=f.v*dt*settings.leafSpeed/100;
+   f.x+=(settings.leafWind*.65+Math.sin(fxTime*1.7+f.phase)*24)*dt;wrapX(f);
+   f.a+=dt*Math.sin(fxTime+f.phase)*1.8;
+   if(f.y>H+50){f.y=-45;f.x=rand(0,W)}
+   const size=f.size*settings.leafSize/100;
+   p.save();p.globalAlpha=settings.leafOpacity/100;p.translate(f.x,f.y);p.rotate(f.a);
+   p.scale(.7+.3*Math.cos(fxTime*1.8+f.phase),1);
+   p.drawImage(f.sprite,-size/2,-size/2,size,size*1.1);p.restore();
+  }
+ }
+ if(t&&settings.animations&&!reduced.matches&&!document.hidden)fxFrame=requestAnimationFrame(drawFX);
+}
+const hostSelector=".page.active .hero,.page.active .mini-card,.page.active .lesson-card,.page.active .bell-row,.page.active .calc-panel,.page.active .day-summary,.page.active .snow-preview";
+const svgNS="http://www.w3.org/2000/svg";
+function svgNode(tag,attrs={}){
+ const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;
+}
+let snowSerial=0;
+function snowDecor(host){
+ const w=host.clientWidth,h=host.clientHeight;if(w<30||h<10)return;
+ const radius=Math.min(parseFloat(getComputedStyle(host).borderTopLeftRadius)||19,w/3,h/3);
+ const r=radius,depth=7*settings.snowDepth/100;
+ const id="ice"+(++snowSerial);
+ const surface=document.createElement("div");surface.className="snow-surface";
+ const s=svgNode("svg",{viewBox:`0 0 ${w} 1`,preserveAspectRatio:"none","aria-hidden":"true"});
+ const defs=svgNode("defs");
+ const grad=svgNode("linearGradient",{id:id+"s",x1:"0",y1:"0",x2:"0",y2:"1"});
+ for(const [o,c] of [["0%","#ffffff"],["50%","#e7f3ff"],["100%","#a9c5e0"]])grad.append(svgNode("stop",{offset:o,"stop-color":c}));
+ const ice=svgNode("linearGradient",{id:id+"i",x1:"0",y1:"0",x2:".8",y2:"1"});
+ for(const [o,c] of [["0%","#f2faff"],["35%","#a7d8f4"],["65%","#d6efff"],["100%","#6a9dc6"]])ice.append(svgNode("stop",{offset:o,"stop-color":c}));
+ defs.append(grad,ice);s.append(defs);
+ let d=`M 0 ${r} Q 0 0 ${r} 0`;
+ for(let x=r;x<w-r;x+=8){
+  const end=Math.min(w-r,x+8);d+=` Q ${(x+end)/2} ${-depth*rand(.5,1.8)} ${end} ${-depth*.4}`;
+ }
+ d+=` Q ${w} 0 ${w} ${r} Q ${w-2} ${r*.6} ${w-r} 1 L ${r} 1 Q 2 ${r*.6} 0 ${r} Z`;
+ s.append(svgNode("path",{d,fill:`url(#${id}s)`}));
+ if(settings.icicles){
+  const count=settings.iceCount;
+  for(let i=0;i<count;i++){
+   const x=r+(w-2*r)*(i+.5)/count;
+   const len=rand(8,24)*settings.iceSize/100,base=rand(3,8);
+   const bottom=h-1;
+   s.append(svgNode("path",{d:`M ${x-base} ${bottom} Q ${x-base*.5} ${bottom+len*.35} ${x+rand(-2,2)} ${bottom+len} Q ${x+base*.45} ${bottom+len*.4} ${x+base} ${bottom} Z`,fill:`url(#${id}i)`,stroke:"#a5c9e0","stroke-width":".5"}));
+   s.append(svgNode("path",{d:`M ${x-base*.4} ${bottom+2} L ${x} ${bottom+len*.75}`,stroke:"#fff","stroke-width":".8",opacity:".8"}));
+  }
+ }
+ surface.append(s);host.append(surface);
+ if(settings.snowSwipe){
+  let start=null;
+  const down=e=>{
+   const rect=host.getBoundingClientRect();
+   if(e.clientY-rect.top<Math.max(12,depth*2)&&e.clientY>=rect.top-depth*2)start=[e.clientX,e.clientY];
+  };
+  const move=e=>{
+   if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<12)return;
+   start=null;if(!surface.isConnected)return;
+   const rect=host.getBoundingClientRect();surface.style.opacity=".2";
+   for(let i=0;i<12;i++){
+    const f=particle("snow");f.x=e.clientX+rand(-15,15);f.y=rect.top+rand(-5,5);f.v=rand(60,130);snowParticles.push(f);
+   }
+   setTimeout(()=>{if(surface.isConnected)surface.style.opacity="1"},settings.snowRefill*1000);
+  };
+  host.addEventListener("pointerdown",down);host.addEventListener("pointermove",move);
+  host.addEventListener("pointerup",()=>start=null);host.addEventListener("pointercancel",()=>start=null);
+ }
+}
+function addRestLeaf(host,index){
+ if(!host.isConnected||!settings.autumn||!settings.leafCards)return;
+ const e=document.createElement("span");e.className="rest-leaf";e.setAttribute("aria-hidden","true");
+ const size=rand(24,33)*settings.cardSize/100;
+ const angle=rand(-55,55);
+ e.innerHTML=leafSVG(leafType(),pick(leafColors));
+ e.style.cssText=`width:${size}px;height:${size*1.06}px;left:${12+(index*23+rand(0,8))%72}%;top:${-size*.53}px;transform:rotate(${angle}deg);pointer-events:${settings.leafSwipe?"auto":"none"};filter:drop-shadow(0 2px 2px #45230b55)`;
+ host.append(e);
+ let start=null;
+ const fall=()=>{
+  if(!e.isConnected)return;
+  const rect=e.getBoundingClientRect();
+  const copy=e.cloneNode(true);copy.className="loose-leaf";
+  copy.querySelectorAll("[id]").forEach(n=>n.id=n.id+"f");
+  Object.assign(copy.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px",transform:`rotate(${angle}deg)`,pointerEvents:"none"});
+  document.body.append(copy);e.remove();
+  if(settings.animations&&!reduced.matches){
+   const a=copy.animate([
+    {transform:`rotate(${angle}deg)`,opacity:1},
+    {transform:`translate(${rand(-45,45)}px,${(H-rect.top)*.45}px) rotate(${angle+150}deg)`,opacity:1},
+    {transform:`translate(${rand(-95,95)}px,${H-rect.top+55}px) rotate(${angle+350}deg)`,opacity:.4}
+   ],{duration:rand(1100,1900),easing:"ease-in"});
+   a.onfinish=()=>copy.remove();a.oncancel=()=>copy.remove();
+  }else copy.remove();
+  setTimeout(()=>{
+   if(host.isConnected&&host.dataset.leafSig===leafDecorSig()&&!host.querySelector(`[data-rest-index="${index}"]`))addRestLeaf(host,index);
+  },settings.leafRefill*1000);
+ };
+ e.dataset.restIndex=index;
+ if(settings.leafSwipe){
+  e.addEventListener("pointerdown",ev=>{
+   start=[ev.clientX,ev.clientY];e.setPointerCapture(ev.pointerId);ev.preventDefault();
+  });
+  e.addEventListener("pointermove",ev=>{if(start&&Math.hypot(ev.clientX-start[0],ev.clientY-start[1])>9){start=null;fall()}});
+  e.addEventListener("pointerup",()=>start=null);
+  e.addEventListener("pointercancel",()=>start=null);
+  e.addEventListener("lostpointercapture",()=>start=null);
+ }
+}
+function leafDecorSig(){return JSON.stringify([settings.autumn,settings.leafCards,settings.leafSwipe,settings.cardCount,settings.cardSize,settings.leafShape,settings.leafRefill])}
+function decorate(){
+ const snowSig=JSON.stringify([settings.winter,settings.snowCards,settings.snowDepth,settings.icicles,settings.iceSize,settings.iceCount,settings.snowSwipe]);
+ const leafSig=leafDecorSig();
+ all(hostSelector).forEach(host=>{
+  const size=host.clientWidth+"x"+host.clientHeight;
+  const ss=snowSig+size;
+  if(host.dataset.snowSig!==ss){
+   host.querySelectorAll(":scope > .snow-surface").forEach(n=>n.remove());
+   host.dataset.snowSig=ss;
+   if(settings.winter&&settings.snowCards){host.classList.add("snow-host");snowDecor(host)}
+   else host.classList.remove("snow-host");
+  }
+  if(host.dataset.leafSig!==leafSig){
+   host.querySelectorAll(":scope > .rest-leaf").forEach(n=>n.remove());
+   host.dataset.leafSig=leafSig;
+   if(settings.autumn&&settings.leafCards){
+    host.classList.add("leaf-host");
+    for(let i=0;i<settings.cardCount;i++)addRestLeaf(host,i);
+   }else host.classList.remove("leaf-host");
+  }
+ });
+}
+const observer=new MutationObserver(records=>{
+ if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches?.(".lesson,.lesson-card,.bell-row,.day-summary")||n.querySelector?.(".lesson-card")))))queueDecor();
+});
+observer.observe(document.querySelector(".app"),{childList:true,subtree:true});
+window.addEventListener("resize",()=>{
+ resizeFX();fxSignature="";syncFX();queueDecor();
+});
+document.addEventListener("visibilitychange",()=>{
+ cancelAnimationFrame(fxFrame);fxSignature="";syncFX();
+});
+reduced.addEventListener?.("change",()=>{fxSignature="";syncFX()});
+renderSettings();applyAppearance();calcHistory();calcDisplay();
+resizeFX();syncFX();go("home");renderBells();
 setInterval(tick,1000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();queueCaps();startPhysics()}});
 </script>
 </body>
 </html>
