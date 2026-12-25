@@ -18,11 +18,12 @@ html{scroll-behavior:smooth;scroll-padding-bottom:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(14px * var(--scale)) system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-#winterSky,#autumnSky{position:fixed;inset:0;pointer-events:none;z-index:0}
-#winterSky{background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
-#autumnSky{background:radial-gradient(ellipse at 0% 0%,#d99b5433,transparent 55%),radial-gradient(ellipse at 100% 80%,#a65b3430,transparent 60%)}
+#seasonSky{position:fixed;inset:0;pointer-events:none;z-index:0}
+body.winter #seasonSky{background:radial-gradient(ellipse at 10% 0%,#a7c7ed55,transparent 55%),radial-gradient(ellipse at 95% 70%,#a4c6ec44,transparent 50%)}
+body.autumn #seasonSky{background:radial-gradient(ellipse at 0% 0%,#d99b5444,transparent 55%),radial-gradient(ellipse at 100% 80%,#a65b3430,transparent 60%)}
+body.summer #seasonSky{background:radial-gradient(ellipse at 95% 0%,#ffd67777,transparent 52%),radial-gradient(ellipse at 0% 85%,#65c7d52b,transparent 60%)}
 #weatherCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .app{position:relative;z-index:2;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 18px calc(105px + env(safe-area-inset-bottom))}
 .topbar,.logo,.date-row,.section-title,.hero-top,.hero-bottom,.hero-progress-info,.hero-next,.mini-top,.setting,.setting-left,.break-row,.range-row,.bell-row{display:flex;align-items:center;gap:10px}
@@ -130,8 +131,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .custom-color{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:12px}
 input[type=color]{width:36px;height:36px;border:0;background:none;padding:0}
 .setting-block{padding:14px 0;border-bottom:1px solid var(--line)}
-.segmented{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:12px;margin-top:9px}
-.segmented button{flex:1;min-width:0;border-radius:9px;padding:9px 2px;font-size:10px;font-weight:750;color:var(--muted)}
+.segmented{display:flex;gap:4px;background:var(--paper2);padding:4px;border-radius:12px;margin-top:9px;flex-wrap:wrap}
+.segmented button{flex:1;min-width:0;border-radius:9px;padding:9px 4px;font-size:10px;font-weight:750;color:var(--muted)}
 .segmented button.selected{background:var(--paper);color:var(--accent);box-shadow:0 2px 7px #0001}
 .range-row{margin-top:8px;gap:12px}.range-row input{width:100%;min-width:0;accent-color:var(--accent)}
 .range-value{font-size:11px;font-weight:750;color:var(--accent);min-width:45px;text-align:right}
@@ -142,7 +143,6 @@ details.settings-group>summary::-webkit-details-marker{display:none}
 details.settings-group>summary:after{content:"⌄";font-size:20px;color:var(--accent);transition:transform .2s}
 details.settings-group[open]>summary:after{transform:rotate(180deg)}
 details.settings-group[open]>summary{border-bottom:1px solid var(--line)}
-details .settings-group{border:0;padding:0}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .nav{max-width:510px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);padding:3px 1px}
@@ -159,14 +159,13 @@ details .settings-group{border:0;padding:0}
 .calc-key.op{background:var(--soft);color:var(--accent)}.calc-key.eq{background:var(--accent);color:var(--onAccent)}
 .calc-key.fn{font-size:15px;color:var(--muted)}.calc-key.zero{grid-column:span 2}
 .calc-history{width:100%;text-align:right;padding:12px 0;border-bottom:1px solid var(--line)}
-/* Декор: отдельный слой не перекрывает кнопки карточек. */
 .decor-host{position:relative;overflow:visible}
 .decor-layer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.decor-layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:none;pointer-events:none}
-.decor-grab{position:absolute;left:0;top:-4px;width:100%;height:22px;z-index:5;touch-action:none;cursor:grab;background:transparent}
+.decor-layer canvas{position:absolute;left:0;top:0;pointer-events:none}
+.decor-grab{position:absolute;left:0;top:-4px;width:100%;height:24px;z-index:5;touch-action:none;cursor:grab;background:transparent}
 .decor-grab:active{cursor:grabbing}
 .decor-preview{margin:20px 0 8px;padding:24px 14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
-body.motion-fast{--duration:.18s}body.motion-soft{--duration:.55s}body.motion-luxury{--duration:.75s}
+body.motion-fast{--duration:.18s}body.motion-soft{--duration:.55s}
 body.animations-off *,body.animations-off *:before,body.animations-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.no-card-animation .lesson{animation:none}
 body.hide-icons .setting-icon,body.hide-icons .hero-icon{display:none}
@@ -181,8 +180,7 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 </style>
 </head>
 <body>
-<div id="winterSky" hidden></div>
-<div id="autumnSky" hidden></div>
+<div id="seasonSky"></div>
 <canvas id="weatherCanvas" aria-hidden="true" hidden></canvas>
 <div class="app">
 <header class="topbar">
@@ -225,26 +223,12 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 </section>
 <section class="page" id="settings">
  <h1 class="page-title">Настройки<span style="color:var(--accent)">.</span></h1>
- <div class="sub">Внешний вид, анимации и сезонный декор</div>
- <div class="settings-section"><div class="settings-section-title">Темы</div><div class="theme-grid" id="themeGrid"></div></div>
- <div class="settings-section"><div class="settings-section-title">Цвет акцента</div><div class="settings-group" style="padding:14px"><div class="color-grid" id="colorGrid"></div><label class="custom-color"><input type="color" id="customColor"> Свой цвет</label></div></div>
- <div class="settings-section">
-  <details class="settings-group"><summary>❄ Зимнее оформление</summary><div id="winterSettings"></div>
-   <div class="decor-preview" id="snowPreview"><strong>Проверка снега и льда</strong><div class="sub">Проведи по верхнему краю карточки.</div></div>
-  </details>
- </div>
- <div class="settings-section">
-  <details class="settings-group"><summary>🍂 Осеннее оформление</summary><div id="autumnSettings"></div>
-   <div class="decor-preview" id="leafPreview"><strong>Проверка листьев</strong><div class="sub">Смахни листья с верхнего края карточки.</div></div>
-  </details>
- </div>
- <div class="settings-section">
-  <details class="settings-group"><summary>🌧 Дождь</summary><div id="rainSettings"></div></details>
- </div>
- <div class="settings-section"><div class="settings-section-title">Анимации</div><div class="settings-group" id="motionSettings"></div></div>
- <div class="settings-section"><div class="settings-section-title">Интерфейс</div><div class="settings-group" id="layoutSettings"></div></div>
- <div class="settings-section"><div class="settings-section-title">Данные</div>
- <button class="action-btn" id="resetAppearance">Сбросить оформление</button><button class="action-btn danger" id="resetProgress">Сбросить отметки уроков</button></div>
+ <div class="sub">Внешний вид, сезонные обновления и эффекты</div>
+ <div class="settings-section"><div class="settings-section-title">Тема оформления</div><div class="theme-grid" id="themeGrid"></div></div>
+ <div class="settings-section"><div class="settings-section-title">Акцентный цвет</div><div class="settings-group"><div class="setting-block"><div class="color-grid" id="colorGrid"></div><label class="custom-color"><input type="color" id="customColor">Свой цвет</label></div></div></div>
+ <div class="settings-section"><div class="settings-section-title">Сезонные обновления</div><div id="seasonSettings"></div></div>
+ <div class="settings-section"><div class="settings-section-title">Интерфейс</div><div id="uiSettings"></div></div>
+ <div class="settings-section"><div class="settings-section-title">Данные</div><button class="action-btn" id="resetProgress">Сбросить отметки уроков</button><button class="action-btn danger" id="resetSettings">Сбросить настройки</button></div>
 </section>
 </div>
 <footer class="bottom"><nav class="nav" id="nav"></nav></footer>
@@ -253,6 +237,9 @@ body:not(.animations-off) button{transition:background var(--duration),transform
 "use strict";
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const schedule={
  1:[{n:1,s:"Разговоры о важном",r:"5"},{n:2,s:"Математика",r:"20"},{n:3,s:"Русский язык",r:"25"},{n:4,s:"Английский язык",r:"41/40"},{n:5,s:"Литература",r:"13"},{n:6,s:"ИЗО",r:"4"}],
  2:[{n:0,s:"История",r:"5"},{n:1,s:"Музыка",r:"51"},{n:2,s:"Литература",r:"13"},{n:3,s:"Биология",r:"13"},{n:4,s:"Математика",r:"20"},{n:5,s:"Русский язык",r:"25"},{n:6,s:"География",r:"24"}],
@@ -276,7 +263,8 @@ const icons={
  motion:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
  sliders:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
  leaf:'<path d="M20 3C8 2 2 10 7 17s17 1 13-14Z"/><path d="M3 21 16 8"/>',
- rain:'<path d="M5 15a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1 1 7M8 17l-2 4m8-4-2 4m8-4-2 4"/>'
+ rain:'<path d="M5 15a5 5 0 0 1 0-10 7 7 0 0 1 13 3 5 5 0 0 1 1 7M8 17l-2 4m8-4-2 4m8-4-2 4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'
 };
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.sliders}</svg>`;
 $("logoMark").innerHTML=svg("cards");$("heroIcon").innerHTML=svg("bells");
@@ -291,9 +279,9 @@ const defaults={
  theme:"light",accent:"#394be8",iconStyle:"outline",hideIcons:false,
  animations:true,spring:true,cards:true,motion:"normal",
  density:"normal",font:100,radius:19,compactNav:false,
- holiday:true,snow:true,snowDensity:60,snowSpeed:100,snowShape:"mixed",
+ season:"auto",holiday:true,snow:true,snowDensity:60,snowSpeed:100,snowShape:"mixed",
  snowSize:100,snowOpacity:75,snowWind:15,snowLayer:"front",
- snowCaps:true,capDepth:10,capRough:55,capOpacity:100,
+ snowCaps:true,capDepth:24,capRough:55,capOpacity:100,
  interact:true,interactionMode:"push",pushPower:65,brush:35,
  refill:true,refillDelay:3,refillSpeed:40,
  icicles:true,iceDensity:45,iceLength:32,iceWidth:9,iceOpacity:85,
@@ -301,7 +289,8 @@ const defaults={
  autumn:false,leaves:true,leafDensity:55,leafSpeed:85,leafSize:100,
  leafWind:25,leafShape:"mixed",leafLayer:"front",leafCaps:true,
  leafAmount:45,leafInteract:true,leafRefill:true,leafDelay:8,
- rain:false,rainDensity:65,rainSpeed:100,rainOpacity:45,rainWind:20,rainLength:100
+ rain:true,rainDensity:65,rainSpeed:100,rainOpacity:45,rainWind:20,rainLength:100,
+ summer:true,sunGlow:65,summerSparkles:true,summerDensity:35,summerMotion:70
 };
 function readStore(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:f}catch{return f}}
 function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -316,6 +305,11 @@ function saveSettings(){writeStore("school-appearance",settings)}
 function showToast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
 function rgb(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
 function mix(a,b,t){const x=rgb(a),y=rgb(b);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function season(){
+ if(settings.season!=="auto")return settings.season;
+ const m=new Date().getMonth();
+ return m===11||m<2?"winter":m<5?"spring":m<8?"summer":"autumn";
+}
 function applyAppearance(){
  const t=themes[settings.theme],a=/^#[0-9a-f]{6}$/i.test(settings.accent)?settings.accent:t.accent;
  const [r,g,b]=rgb(a),lum=r*.299+g*.587+b*.114;
@@ -325,434 +319,381 @@ function applyAppearance(){
  const classes={
  "animations-off":!settings.animations,"no-spring":!settings.spring,"no-card-animation":!settings.cards,
  "hide-icons":settings.hideIcons,"icons-filled":settings.iconStyle==="filled","icons-minimal":settings.iconStyle==="minimal",
- "motion-fast":settings.motion==="fast","motion-soft":settings.motion==="soft","motion-luxury":settings.motion==="luxury",
- "compact-density":settings.density==="compact","comfortable-density":settings.density==="comfortable","compact-nav":settings.compactNav
+ "compact-density":settings.density==="compact","comfortable-density":settings.density==="comfortable","compact-nav":settings.compactNav,
+ "motion-fast":settings.motion==="fast","motion-soft":settings.motion==="soft"
  };
- Object.entries(classes).forEach(([c,on])=>document.body.classList.toggle(c,!!on));
- document.documentElement.style.colorScheme=settings.theme==="dark"?"dark":"light";
+ Object.entries(classes).forEach(([k,v])=>document.body.classList.toggle(k,!!v));
+ ["winter","autumn","summer","spring"].forEach(s=>document.body.classList.toggle(s,season()===s));
+ $("seasonSky").style.opacity=season()==="summer"?settings.sunGlow/100:1;
  document.querySelector('meta[name="theme-color"]').content=t.bg;
- all("[data-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.theme===settings.theme));
- all("[data-color]").forEach(b=>b.classList.toggle("selected",b.dataset.color===a.toLowerCase()));
- $("customColor").value=a;
- all("[data-switch]").forEach(b=>{const on=!!settings[b.dataset.switch];b.classList.toggle("on",on);b.setAttribute("aria-checked",String(on))});
- all("[data-segment]").forEach(b=>{const on=settings[b.dataset.segment]===b.dataset.value;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});
- all("[data-range]").forEach(b=>{b.value=settings[b.dataset.range];$(b.id+"Value").textContent=b.value+b.dataset.unit});
- $("winterSky").hidden=!settings.holiday;
- $("autumnSky").hidden=!settings.autumn;
  updateWeather();queueDecor();
 }
-function changeSetting(k,v){settings[k]=v;saveSettings();applyAppearance()}
-function switchRow(k,label,desc,icon="sliders"){
- return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch" role="switch" data-switch="${k}" aria-label="${label}"></button></div>`;
+function change(k,v,rebuild=false){
+ settings[k]=v;saveSettings();applyAppearance();
+ if(rebuild)renderSettings();
 }
-function rangeRow(k,label,min,max,step,unit){
- return `<div class="setting-block"><div class="setting-label">${label}</div><div class="range-row"><input id="r_${k}" type="range" min="${min}" max="${max}" step="${step}" data-range="${k}" data-unit="${unit}" aria-label="${label}"><span class="range-value" id="r_${k}Value"></span></div></div>`;
+function group(title,html,open=false){
+ return `<details class="settings-group" ${open?"open":""}><summary>${title}</summary>${html}</details>`;
+}
+function toggle(k,label,desc="",icon="sliders"){
+ return `<div class="setting"><div class="setting-left"><div class="setting-icon">${svg(icon)}</div><div><div class="setting-label">${label}</div><div class="setting-desc">${desc}</div></div></div><button class="switch ${settings[k]?"on":""}" role="switch" aria-label="${label}" aria-checked="${!!settings[k]}" data-toggle="${k}"></button></div>`;
+}
+function range(k,label,min,max,step=1,unit="%"){
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="range-row"><input type="range" min="${min}" max="${max}" step="${step}" value="${settings[k]}" data-range="${k}" aria-label="${label}"><span class="range-value" id="val-${k}">${settings[k]}${unit}</span></div></div>`;
 }
 function segment(k,label,options){
- return `<div class="setting-block"><div class="setting-label">${label}</div><div class="segmented">${options.map(([v,n])=>`<button data-segment="${k}" data-value="${v}">${n}</button>`).join("")}</div></div>`;
+ return `<div class="setting-block"><div class="setting-label">${label}</div><div class="segmented">${options.map(([v,n])=>`<button data-seg="${k}" data-value="${v}" class="${settings[k]===v?"selected":""}">${n}</button>`).join("")}</div></div>`;
 }
-$("themeGrid").innerHTML=Object.entries(themes).map(([k,t])=>`<button class="theme-option" data-theme="${k}"><div class="theme-preview" style="background:${t.bg};--pa:${t.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join("");
-$("colorGrid").innerHTML=colors.map(([c,n])=>`<button class="color-option" data-color="${c}" style="background:${c}" aria-label="${n}"></button>`).join("");
-$("winterSettings").innerHTML=
- switchRow("holiday","Зимний режим","Зимний фон и декор","snow")+
- switchRow("snowCaps","Снег на карточках","Повторяет реальные углы и ширину","snow")+
- rangeRow("capDepth","Толщина снежного слоя",2,24,1," px")+
- rangeRow("capRough","Неровность сугробов",0,100,5,"%")+
- rangeRow("capOpacity","Непрозрачность снега",30,100,5,"%")+
- switchRow("interact","Взаимодействие со снегом","Проводи по верхнему краю карточки","motion")+
- segment("interactionMode","Действие пальца",[["push","Сдвигать"],["clear","Смахивать"]])+
- rangeRow("pushPower","Сила воздействия",10,100,5,"%")+
- rangeRow("brush","Ширина воздействия",10,90,5," px")+
- switchRow("refill","Восстановление снега","Снег постепенно накапливается заново","snow")+
- rangeRow("refillDelay","Пауза перед восстановлением",0,15,1," сек")+
- rangeRow("refillSpeed","Скорость накопления",5,100,5,"%")+
- switchRow("icicles","Сосульки снизу","Лёд свисает с нижней кромки панели","cards")+
- rangeRow("iceDensity","Количество сосулек",0,100,5,"%")+
- rangeRow("iceLength","Максимальная длина",8,80,2," px")+
- rangeRow("iceWidth","Ширина сосулек",3,20,1," px")+
- rangeRow("iceVariation","Разброс размеров",0,100,5,"%")+
- rangeRow("iceOpacity","Непрозрачность льда",25,100,5,"%")+
- segment("iceColor","Цвет льда",[["blue","Голубой"],["clear","Прозрачный"],["frost","Морозный"]])+
- switchRow("iceDetail","Детали льда","Блики и внутренние прожилки","motion")+
- switchRow("snow","Снегопад","Падающие снежинки","snow")+
- segment("snowShape","Форма снежинок",[["dots","Круги"],["crystal","Кристаллы"],["mixed","Смешанная"]])+
- segment("snowLayer","Слой снегопада",[["back","Фон"],["front","Передний"]])+
- rangeRow("snowDensity","Количество снежинок",0,150,5,"%")+
- rangeRow("snowSpeed","Скорость падения",20,200,5,"%")+
- rangeRow("snowSize","Размер снежинок",40,200,5,"%")+
- rangeRow("snowOpacity","Непрозрачность",10,100,5,"%")+
- rangeRow("snowWind","Ветер",0,100,5,"%");
-$("autumnSettings").innerHTML=
- switchRow("autumn","Осенний режим","Тёплый фон и осенний декор","leaf")+
- switchRow("leaves","Листопад","Листья плавно кружатся и падают","leaf")+
- segment("leafShape","Форма листьев",[["maple","Кленовые"],["oval","Овальные"],["mixed","Разные"]])+
- segment("leafLayer","Слой листопада",[["back","Фон"],["front","Передний"]])+
- rangeRow("leafDensity","Количество листьев",0,150,5,"%")+
- rangeRow("leafSpeed","Скорость падения",20,200,5,"%")+
- rangeRow("leafSize","Размер листьев",40,200,5,"%")+
- rangeRow("leafWind","Ветер",0,100,5,"%")+
- switchRow("leafCaps","Листья на карточках","Осенние листья лежат на верхних краях","cards")+
- rangeRow("leafAmount","Количество на карточках",0,100,5,"%")+
- switchRow("leafInteract","Смахивание листьев","Проведи пальцем по листьям","motion")+
- switchRow("leafRefill","Возвращать листья","Новые листья постепенно появляются","leaf")+
- rangeRow("leafDelay","Пауза до появления",1,30,1," сек");
-$("rainSettings").innerHTML=
- switchRow("rain","Дождь","Дождевые полосы с наклоном от ветра","rain")+
- rangeRow("rainDensity","Интенсивность",0,150,5,"%")+
- rangeRow("rainSpeed","Скорость капель",20,200,5,"%")+
- rangeRow("rainOpacity","Прозрачность дождя",5,100,5,"%")+
- rangeRow("rainWind","Наклон от ветра",0,100,5,"%")+
- rangeRow("rainLength","Длина капель",40,200,5,"%");
-$("motionSettings").innerHTML=
- switchRow("animations","Все анимации","Переходы и движение","motion")+
- switchRow("spring","Пружинные эффекты","Реакция на нажатия")+
- switchRow("cards","Появление карточек","Последовательное появление расписания","cards")+
- segment("motion","Скорость анимаций",[["fast","Быстро"],["normal","Обычно"],["soft","Мягко"],["luxury","Плавно"]]);
-$("layoutSettings").innerHTML=
- switchRow("hideIcons","Скрыть лишние иконки","Убрать декоративные значки")+
- switchRow("compactNav","Компактная навигация","Меньше пространства снизу","week")+
- segment("iconStyle","Стиль иконок",[["outline","Контур"],["filled","Жирный"],["minimal","Тонкий"]])+
- segment("density","Плотность",[["compact","Плотно"],["normal","Обычно"],["comfortable","Свободно"]])+
- rangeRow("font","Размер текста",85,125,5,"%")+rangeRow("radius","Скругление карточек",4,32,1," px");
-$("settings").addEventListener("click",e=>{
+function renderSettings(){
+ $("themeGrid").innerHTML=Object.entries(themes).map(([k,t])=>`<button class="theme-option ${settings.theme===k?"selected":""}" data-theme="${k}"><div class="theme-preview" style="background:${t.bg};--pa:${t.accent};--pp:${t.paper}"><span></span><span></span></div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join("");
+ $("colorGrid").innerHTML=colors.map(([c,n])=>`<button class="color-option ${settings.accent===c?"selected":""}" style="background:${c}" data-color="${c}" aria-label="${n}"></button>`).join("");
+ $("customColor").value=settings.accent;
+ $("seasonSettings").innerHTML=
+ `<div class="settings-group" style="margin-bottom:10px">${segment("season","Активный сезон",[["auto","Авто"],["winter","Зима"],["spring","Весна"],["summer","Лето"],["autumn","Осень"]])}</div>`+
+ group("❄️ Зимнее обновление",
+ toggle("holiday","Зимние эффекты","Включить зимнее оформление","snow")+
+ toggle("snow","Снег","","snow")+
+ segment("snowShape","Форма снега",[["dots","Круги"],["crystal","Снежинки"],["mixed","Смешанная"]])+
+ segment("snowLayer","Слой снега",[["back","Сзади"],["front","Спереди"]])+
+ range("snowDensity","Количество",0,100)+range("snowSpeed","Скорость",20,200)+range("snowSize","Размер",40,200)+range("snowOpacity","Прозрачность",10,100)+range("snowWind","Ветер",-100,100,1,"")+
+ toggle("snowCaps","Сугробы на карточках","Снег накапливается на верхних краях","snow")+
+ range("capDepth","Высота сугроба",4,55,1,"px")+range("capRough","Неровность",0,100)+range("capOpacity","Плотность цвета",10,100)+
+ toggle("interact","Взаимодействие","Проводите пальцем по снегу")+
+ segment("interactionMode","Действие",[["push","Сдвиг"],["clear","Смахивание"]])+
+ range("pushPower","Сила сдвига",10,100)+range("brush","Ширина пальца",15,90,1,"px")+
+ toggle("refill","Пополнение снега")+range("refillDelay","Задержка",1,15,1," с")+range("refillSpeed","Скорость накопления",5,100)+
+ toggle("icicles","Сосульки","","snow")+range("iceDensity","Количество сосулек",0,100)+range("iceLength","Длина",8,70,1,"px")+range("iceWidth","Ширина",3,20,1,"px")+range("iceOpacity","Прозрачность",10,100)+
+ segment("iceColor","Цвет",[["blue","Голубой"],["white","Белый"],["clear","Лёд"]])+toggle("iceDetail","Детализация")+range("iceVariation","Разброс размеров",0,100),season()==="winter")+
+ group("🍂 Осеннее обновление",
+ toggle("leaves","Падающие листья","","leaf")+
+ segment("leafShape","Форма листьев",[["mixed","Разные"],["maple","Кленовые"],["oval","Овальные"]])+
+ segment("leafLayer","Слой листьев",[["back","Сзади"],["front","Спереди"]])+
+ range("leafDensity","Количество листьев",0,100)+range("leafSpeed","Скорость",20,200)+range("leafSize","Размер",40,200)+range("leafWind","Ветер",-100,100,1,"")+
+ toggle("leafCaps","Листья на карточках","Оседают на краях карточек","leaf")+
+ range("leafAmount","Количество на краях",0,100)+
+ toggle("leafInteract","Смахивать листья","Листья разлетаются по отдельности")+
+ toggle("leafRefill","Новые листья")+range("leafDelay","Задержка",1,20,1," с")+
+ toggle("rain","Осенний дождь","Дождь вместе с листьями","rain")+
+ range("rainDensity","Количество капель",0,100)+range("rainSpeed","Скорость дождя",20,200)+range("rainOpacity","Прозрачность дождя",5,100)+range("rainWind","Ветер дождя",-100,100,1,"")+range("rainLength","Длина капель",30,180),season()==="autumn")+
+ group("☀️ Летнее обновление",
+ toggle("summer","Солнечное оформление","Тёплое освещение фона","sun")+
+ range("sunGlow","Сила солнечного света",0,100)+
+ toggle("summerSparkles","Световые блики","Мягкие движущиеся частицы","sun")+
+ range("summerDensity","Количество бликов",0,100)+range("summerMotion","Скорость движения",10,150),season()==="summer");
+ $("uiSettings").innerHTML=group("Анимации и интерфейс",
+ toggle("animations","Анимации","","motion")+toggle("spring","Эффект нажатия")+toggle("cards","Анимация карточек","","cards")+
+ segment("motion","Скорость анимаций",[["fast","Быстро"],["normal","Обычно"],["soft","Плавно"]])+
+ segment("density","Плотность",[["compact","Компактно"],["normal","Обычно"],["comfortable","Свободно"]])+
+ segment("iconStyle","Иконки",[["outline","Обычные"],["minimal","Тонкие"],["filled","Жирные"]])+
+ toggle("hideIcons","Скрыть иконки настроек")+toggle("compactNav","Компактная навигация")+
+ range("font","Размер текста",85,125)+range("radius","Скругление карточек",8,32,1,"px"),true);
+}
+document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.theme){settings.theme=b.dataset.theme;settings.accent=themes[settings.theme].accent;saveSettings();applyAppearance();showToast("Тема изменена")}
- else if(b.dataset.color)changeSetting("accent",b.dataset.color);
- else if(b.dataset.switch){const k=b.dataset.switch;changeSetting(k,!settings[k])}
- else if(b.dataset.segment)changeSetting(b.dataset.segment,b.dataset.value);
+ if(b.dataset.toggle){const k=b.dataset.toggle;change(k,!settings[k]);b.classList.toggle("on",settings[k]);b.setAttribute("aria-checked",settings[k]);return}
+ if(b.dataset.seg){change(b.dataset.seg,b.dataset.value);all(`[data-seg="${b.dataset.seg}"]`).forEach(x=>x.classList.toggle("selected",x.dataset.value===b.dataset.value));if(b.dataset.seg==="season")renderSettings();return}
+ if(b.dataset.theme){const t=themes[b.dataset.theme];settings.theme=b.dataset.theme;settings.accent=t.accent;saveSettings();applyAppearance();renderSettings();return}
+ if(b.dataset.color){change("accent",b.dataset.color,true);return}
 });
-$("settings").addEventListener("input",e=>{
- const b=e.target;
- if(b.dataset.range)changeSetting(b.dataset.range,Number(b.value));
- else if(b.id==="customColor")changeSetting("accent",b.value);
+document.addEventListener("input",e=>{
+ const el=e.target;
+ if(el.dataset.range){const k=el.dataset.range;const value=Number(el.value);settings[k]=value;saveSettings();const v=$("val-"+k);if(v)v.textContent=value+(v.textContent.endsWith("px")?"px":v.textContent.endsWith("%")?"%":v.textContent.endsWith(" с")?" с":"");applyAppearance()}
+ if(el.id==="customColor")change("accent",el.value);
 });
-$("resetAppearance").onclick=()=>{if(confirm("Сбросить оформление?")){settings={...defaults};saveSettings();applyAppearance();showToast("Оформление сброшено")}};
-$("resetProgress").onclick=()=>{if(confirm("Сбросить все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
-/* ДЕКОР НА КАРТОЧКАХ */
-const NS="http://www.w3.org/2000/svg";
-function makeSVG(tag,attrs={}){
- const el=document.createElementNS(NS,tag);
- Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
- return el;
-}
-function rng(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
-const capSelector=".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.day-summary,.day-btn,.calc-panel,.settings-group,.theme-option,.decor-preview,.empty";
-const decorStates=new Map();
-let decorRAF=0,physicsRAF=0,lastPhysics=0,capCounter=0;
-function queueDecor(){if(!decorRAF)decorRAF=requestAnimationFrame(()=>{decorRAF=0;drawDecor()})}
-const capObserver=typeof ResizeObserver!=="undefined"?new ResizeObserver(queueDecor):null;
-function removeDecor(el,st){
- st.layer.remove();st.grab?.remove();el.classList.remove("decor-host");
- capObserver?.unobserve(el);decorStates.delete(el);
-}
-function drawDecor(){
- for(const [el,st] of decorStates)if(!el.isConnected)removeDecor(el,st);
- const winter=settings.holiday&&(settings.snowCaps||settings.icicles);
- const autumn=settings.autumn&&settings.leafCaps&&settings.leafAmount>0;
- all(capSelector).forEach(el=>{
-  if(el.tagName==="DETAILS")return;
-  let st=decorStates.get(el);
-  if(!winter&&!autumn){if(st)removeDecor(el,st);return}
-  if(!el.getClientRects().length||!el.offsetWidth)return;
-  if(!st){
-   el.classList.add("decor-host");
-   const layer=document.createElement("div");layer.className="decor-layer";layer.setAttribute("aria-hidden","true");el.appendChild(layer);
-   st={el,layer,seed:++capCounter*7919+131,signature:"",heights:[],leaves:[],lastTouch:0,active:false,grab:null};
-   decorStates.set(el,st);capObserver?.observe(el);
-  }
-  const w=el.offsetWidth,h=el.offsetHeight;
-  const sig=JSON.stringify([w,h,settings.radius,winter,autumn,settings.snowCaps,settings.capDepth,settings.capRough,settings.capOpacity,settings.icicles,settings.iceDensity,settings.iceLength,settings.iceWidth,settings.iceVariation,settings.iceOpacity,settings.iceColor,settings.iceDetail,settings.leafAmount,settings.leafShape]);
-  if(st.signature!==sig){
-   st.signature=sig;st.w=w;st.h=h;
-   const count=Math.max(16,Math.ceil(w/3)),old=st.heights;
-   st.heights=Array.from({length:count+1},(_,i)=>old.length?old[Math.round(i/count*(old.length-1))]??1:1);
-   buildDecor(st,winter,autumn);
-  }
-  const interactive=(winter&&settings.snowCaps&&settings.interact)||(autumn&&settings.leafInteract);
-  if(interactive&&!st.grab){
-   st.grab=document.createElement("div");st.grab.className="decor-grab";st.grab.setAttribute("aria-hidden","true");el.appendChild(st.grab);bindGrab(st);
-  }else if(!interactive&&st.grab){st.grab.remove();st.grab=null;st.active=false}
-  if(st.grab)st.grab.style.height=Math.max(22,settings.capDepth+10)+"px";
- });
-}
-function leafPath(type){
- return type==="maple"?"M0 10 L-2 4 L-10 5 L-7 0 L-12 -4 L-6 -5 L-7 -11 L-2 -8 L0 -15 L3 -8 L8 -11 L7 -5 L12 -4 L8 0 L10 5 L2 4 Z":
- "M0 10 C-15 3 -9 -9 0 -15 C9 -9 15 3 0 10 Z";
-}
-const leafColors=[["#e5a331","#a65322"],["#d76828","#973a20"],["#c34b32","#802e23"],["#e3bf55","#aa7527"],["#aa7837","#724822"]];
-function buildDecor(st,winter,autumn){
- const {w,h,seed}=st,rand=rng(seed);
- const s=makeSVG("svg",{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:"none"});
- const defs=makeSVG("defs");s.appendChild(defs);
- const grad=(id,stops,x2="100%",y2="0%")=>{
-  const g=makeSVG("linearGradient",{id,x1:"0%",y1:"0%",x2,y2});
-  stops.forEach(([o,c,a=1])=>g.appendChild(makeSVG("stop",{offset:o,"stop-color":c,"stop-opacity":a})));defs.appendChild(g);return `url(#${id})`;
- };
- const path=(g,d,fill,attrs={})=>g.appendChild(makeSVG("path",{d,fill,...attrs}));
- const rad=Math.min(settings.radius,w/2,h/2);
- const edge=x=>{const d=Math.min(x,w-x);return d>=rad?0:rad-Math.sqrt(Math.max(0,rad*rad-(rad-d)*(rad-d)))};
- const bottom=x=>h-edge(x);
- st.cap=makeSVG("g");st.ice=makeSVG("g");st.leafGroup=makeSVG("g");
- s.append(st.ice,st.cap,st.leafGroup);
- st.edge=edge;st.snowFill=grad("snow"+seed,[[0,"#ffffff"],[.5,"#f2faff"],[1,"#a8c6e4"]],"0%","100%");
- if(winter&&settings.icicles&&settings.iceDensity>0){
-  const palette=settings.iceColor==="clear"?["#739eb4","#eafaff","#ffffff","#a9d8e9"]:settings.iceColor==="frost"?["#607cae","#d9e8ff","#f6f7ff","#839bc9"]:["#3783bb","#d9f7ff","#f2fdff","#6bb9e7"];
-  const fill=grad("ice"+seed,[[0,palette[0]],[.16,palette[1]],[.33,palette[2]],[.51,palette[3]],[.72,palette[1]],[1,palette[0]]]);
-  st.ice.setAttribute("opacity",settings.iceOpacity/100);
-  const n=Math.max(1,Math.round(w/17*settings.iceDensity/100)),cell=w/n;
-  for(let i=0;i<n;i++){
-   const x=(i+.5+(rand()-.5)*.32)*cell,v=settings.iceVariation/100;
-   const len=settings.iceLength*(1-v*.85+rand()*v*.85);
-   const width=Math.min(cell*.85,settings.iceWidth*(1-v*.45+rand()*v*.8));
-   const y=bottom(x)-1,L=x-width/2,R=x+width/2,tip=x+(rand()-.5)*width*.5;
-   path(st.ice,`M${L} ${y} Q${L} ${y+len*.5} ${tip} ${y+len} Q${R} ${y+len*.5} ${R} ${y}Z`,fill,{stroke:palette[0],"stroke-width":.6});
-   if(settings.iceDetail)path(st.ice,`M${L+width*.25} ${y+2} Q${L+width*.25} ${y+len*.5} ${tip} ${y+len*.86}`,"none",{stroke:"#fff","stroke-width":Math.max(.7,width*.12),"stroke-linecap":"round",opacity:.9});
-  }
- }
- st.snowEnabled=winter&&settings.snowCaps;
- paintCap(st);
- if(autumn){
-  const n=Math.max(1,Math.round(w/13*settings.leafAmount/100));
-  st.leaves=Array.from({length:n},(_,i)=>{
-   const x=(i+.5+(rand()-.5)*.4)*w/n;
-   const type=settings.leafShape==="mixed"?(rand()<.5?"maple":"oval"):settings.leafShape;
-   const color=leafColors[Math.floor(rand()*leafColors.length)];
-   const angle=rand()*100-50,size=.55+rand()*.45;
-   const g=makeSVG("g");
-   path(g,leafPath(type),color[0],{stroke:color[1],"stroke-width":.8,"stroke-linejoin":"round"});
-   path(g,"M0 13 0 -10 M0 3 -6 -2 M0 0 6 -5","none",{stroke:color[1],"stroke-width":1,"stroke-linecap":"round"});
-   st.leafGroup.appendChild(g);
-   return {x,angle,size,g,visible:true,removed:0};
-  });
- }else st.leaves=[];
- st.layer.replaceChildren(s);paintLeaves(st);
-}
-function paintCap(st){
- if(!st.cap)return;
- st.cap.replaceChildren();
- if(!st.snowEnabled)return;
- const {w,heights,edge}=st,depth=settings.capDepth,rough=settings.capRough/100;
- const N=heights.length-1,pts=[];
- for(let i=0;i<=N;i++){
-  const x=i/N*w,y=edge(x)-depth*heights[i]*(.7+rough*.25*Math.sin(i*.65+st.seed)+rough*.12*Math.sin(i*1.7));
-  pts.push([x,y]);
- }
- let d=`M0 ${edge(0)+2} L${pts[0][0]} ${pts[0][1]}`;
- for(let i=1;i<pts.length;i++){
-  const a=pts[i-1],b=pts[i];d+=` Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`;
- }
- d+=` L${w} ${edge(w)+2}`;
- for(let i=N;i>=0;i--)d+=` L${i/N*w} ${edge(i/N*w)+2}`;
- d+=" Z";
- st.cap.setAttribute("opacity",settings.capOpacity/100);
- st.cap.appendChild(makeSVG("path",{d,fill:st.snowFill,stroke:"#bdd5ec","stroke-width":.6,"stroke-linejoin":"round"}));
-}
-function paintLeaves(st){
- for(const l of st.leaves){
-  l.g.setAttribute("visibility",l.visible?"visible":"hidden");
-  l.g.setAttribute("transform",`translate(${l.x} ${st.edge(l.x)-2}) rotate(${l.angle}) scale(${l.size})`);
- }
-}
-function bindGrab(st){
- const el=st.grab;let pointer=null,prev=0;
- function disturb(x,dx){
-  if(st.snowEnabled&&settings.interact){
-   const N=st.heights.length-1,rad=settings.brush/2,power=settings.pushPower/100;
-   const old=st.heights.slice();
-   for(let i=0;i<=N;i++){
-    const px=i/N*st.w,dist=Math.abs(px-x);
-    if(dist>rad)continue;
-    const f=(1-dist/rad)*power;
-    if(settings.interactionMode==="clear")st.heights[i]=Math.max(0,old[i]-f*.65);
-    else{
-     const j=Math.max(0,Math.min(N,Math.round(i-dx*N/st.w)));
-     st.heights[i]=Math.max(0,Math.min(1.7,old[i]*(1-f)+old[j]*f));
-    }
-   }
-   paintCap(st);
-  }
-  if(settings.autumn&&settings.leafCaps&&settings.leafInteract){
-   for(const l of st.leaves){
-    if(l.visible&&Math.abs(l.x-x)<Math.max(12,settings.brush/2)){
-     l.visible=false;l.removed=performance.now();
-     spawnFallingLeaf(st.el,l);
-    }
-   }
-   paintLeaves(st);
-  }
-  st.lastTouch=performance.now();startPhysics();
- }
- el.addEventListener("pointerdown",e=>{
-  e.preventDefault();pointer=e.pointerId;st.active=true;
-  const r=st.el.getBoundingClientRect();prev=(e.clientX-r.left)*st.w/r.width;
-  el.setPointerCapture(e.pointerId);
-  if(settings.interactionMode==="clear"||settings.autumn)disturb(prev,0);
- });
- el.addEventListener("pointermove",e=>{
-  if(pointer!==e.pointerId)return;
-  const r=st.el.getBoundingClientRect(),x=Math.max(0,Math.min(st.w,(e.clientX-r.left)*st.w/r.width)),dx=x-prev;
-  if(Math.abs(dx)<.5)return;
-  const steps=Math.max(1,Math.ceil(Math.abs(dx)/5));
-  for(let k=1;k<=steps;k++)disturb(prev+dx*k/steps,dx/steps);
-  prev=x;
- });
- const end=e=>{if(pointer===e.pointerId){pointer=null;st.active=false;st.lastTouch=performance.now();startPhysics()}};
- el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("lostpointercapture",end);
-}
-function startPhysics(){
- if(physicsRAF||document.hidden)return;
- lastPhysics=performance.now();physicsRAF=requestAnimationFrame(physicsTick);
-}
-function physicsTick(t){
- physicsRAF=0;if(document.hidden)return;
- const dt=Math.min(.1,(t-lastPhysics)/1000);lastPhysics=t;
- let pending=false;
- for(const st of decorStates.values()){
-  if(!st.el.getClientRects().length)continue;
-  if(settings.holiday&&st.snowEnabled&&settings.refill){
-   let changed=false;
-   for(let i=0;i<st.heights.length;i++){
-    const v=st.heights[i];if(Math.abs(v-1)<.005)continue;
-    pending=true;
-    if(st.active||t-st.lastTouch<settings.refillDelay*1000)continue;
-    const step=dt*settings.refillSpeed/100;
-    st.heights[i]=v<1?Math.min(1,v+step):Math.max(1,v-step*.35);changed=true;
-   }
-   if(changed)paintCap(st);
-  }
-  if(settings.autumn&&settings.leafCaps&&settings.leafRefill){
-   let changed=false;
-   for(const l of st.leaves)if(!l.visible){
-    pending=true;
-    if(!st.active&&t-l.removed>=settings.leafDelay*1000){l.visible=true;changed=true}
-   }
-   if(changed)paintLeaves(st);
-  }
- }
- if(pending)physicsRAF=requestAnimationFrame(physicsTick);
-}
-const mutationObserver=new MutationObserver(records=>{
- if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.closest(".decor-layer")&&!n.classList.contains("decor-layer")&&!n.classList.contains("decor-grab"))))queueDecor();
-});
-mutationObserver.observe(document.querySelector(".app"),{childList:true,subtree:true});
-window.addEventListener("resize",queueDecor);
-/* СНЕГОПАД, ЛИСТОПАД И ДОЖДЬ */
+$("resetSettings").onclick=()=>{if(confirm("Сбросить все настройки оформления?")){settings={...defaults};saveSettings();applyAppearance();renderSettings();showToast("Настройки сброшены")}};
+$("resetProgress").onclick=()=>{if(confirm("Снять все отметки уроков?")){completed={};writeStore("school-progress",completed);homeKey=weekKey="";showToast("Отметки сброшены")}};
+/* СЕЗОННАЯ ФИЗИКА
+   Снег: массив высот, а не масштабируемая картинка.
+   Листья: отдельные тела с собственной скоростью и вращением.
+   Все координаты декора локальны относительно карточки. */
 const canvas=$("weatherCanvas"),ctx=canvas.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let particles=[],rainDrops=[],falling=[],weatherRAF=0,weatherPrev=0,weatherSig="",W=0,H=0;
-function sprite(kind,variant){
- const c=document.createElement("canvas");c.width=96;c.height=96;
- const p=c.getContext("2d");p.translate(48,48);
- if(kind==="snow"){
-  p.strokeStyle=variant?"#eaf7ff":"#b9d9f6";p.lineWidth=2.3;p.lineCap="round";
-  p.shadowColor="#8fb9e7";p.shadowBlur=3;
-  for(let i=0;i<6;i++){
-   p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-38);
-   for(const [a,b] of [[15,8],[24,9],[31,6]]){
-    p.moveTo(0,-a);p.lineTo(-b,-a-b*.8);p.moveTo(0,-a);p.lineTo(b,-a-b*.8);
-   }
-   p.stroke();p.restore();
-  }
+let W=innerWidth,H=innerHeight,DPR=1,weatherRAF=0,lastFrame=0;
+let particles=[],rainDrops=[],loose=[],decor=[],decorQueued=false;
+let weatherKey="",activePointer=null,physicsTime=0;
+const leafColors=["#c66a24","#d99b31","#a94328","#b88232","#8e572b","#e1b548"];
+function makeLeaf(shape,variant){
+ const c=document.createElement("canvas");c.width=80;c.height=80;
+ const p=c.getContext("2d");p.translate(40,40);
+ const col=leafColors[variant%leafColors.length];
+ const maple=shape==="maple"||(shape==="mixed"&&variant%2===0);
+ p.beginPath();
+ if(maple){
+  const pts=[[0,31],[-6,18],[-29,15],[-21,4],[-34,-10],[-17,-9],[-18,-25],[-7,-18],[0,-36],[8,-18],[21,-25],[18,-8],[34,-10],[24,4],[30,15],[7,19]];
+  pts.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();
  }else{
-  const type=settings.leafShape==="mixed"?(variant%2?"oval":"maple"):settings.leafShape;
-  const colors=leafColors[variant%leafColors.length];
-  p.scale(2.4,2.4);p.translate(0,2);
-  const shape=new Path2D(leafPath(type));
-  const g=p.createLinearGradient(-10,-10,10,10);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);
-  p.fillStyle=g;p.fill(shape);p.strokeStyle=colors[1];p.lineWidth=.8;p.stroke(shape);
-  p.beginPath();p.moveTo(0,13);p.lineTo(0,-11);p.moveTo(0,3);p.lineTo(-6,-2);p.moveTo(0,0);p.lineTo(6,-5);p.stroke();
+  p.moveTo(0,32);p.bezierCurveTo(-38,10,-24,-23,0,-36);p.bezierCurveTo(25,-22,35,9,0,32);
  }
+ const g=p.createLinearGradient(-25,-20,25,25);g.addColorStop(0,col);g.addColorStop(1,"#88451f");p.fillStyle=g;p.fill();
+ p.strokeStyle="#78451f";p.lineWidth=1.6;p.beginPath();p.moveTo(0,37);p.quadraticCurveTo(-3,0,0,-30);p.stroke();
+ p.lineWidth=1;for(let i=0;i<4;i++){let y=18-i*11;p.beginPath();p.moveTo(0,y);p.lineTo(-15,y-11);p.moveTo(0,y);p.lineTo(15,y-11);p.stroke()}
  return c;
 }
-const crystals=[sprite("snow",0),sprite("snow",1)];
-let leafSprites=[];
-function spawnFallingLeaf(el,l){
- if(!settings.animations||reduced.matches)return;
- const r=el.getBoundingClientRect();
- falling.push({x:r.left+l.x,y:r.top-3,angle:l.angle*Math.PI/180,size:30*l.size,vy:35,vx:(Math.random()-.5)*70,phase:Math.random()*6,life:0,variant:Math.floor(Math.random()*5)});
- if(!weatherRAF){weatherPrev=0;weatherRAF=requestAnimationFrame(weatherFrame)}
+let leafSprites=[],crystals=[];
+function makeCrystal(v){
+ const c=document.createElement("canvas");c.width=c.height=64;const p=c.getContext("2d");
+ p.translate(32,32);p.strokeStyle=v?"#b7d9f2":"#f1f8ff";p.lineWidth=2.3;p.lineCap="round";
+ for(let i=0;i<6;i++){p.save();p.rotate(i*Math.PI/3);p.beginPath();p.moveTo(0,0);p.lineTo(0,-27);p.moveTo(-8,-18);p.lineTo(0,-11);p.lineTo(8,-18);p.stroke();p.restore()}
+ return c;
 }
+function snowOn(){return season()==="winter"&&settings.holiday&&settings.snow}
+function leafOn(){return season()==="autumn"&&settings.leaves}
+function rainOn(){return season()==="autumn"&&settings.rain}
+function summerOn(){return season()==="summer"&&settings.summer}
+function motionOn(){return settings.animations&&!reduced.matches}
 function updateWeather(){
- const sig=[settings.holiday,settings.snow,settings.snowDensity,settings.snowSpeed,settings.snowShape,settings.snowSize,settings.snowOpacity,settings.snowWind,settings.snowLayer,settings.autumn,settings.leaves,settings.leafDensity,settings.leafSpeed,settings.leafSize,settings.leafWind,settings.leafShape,settings.leafLayer,settings.rain,settings.rainDensity,settings.rainSpeed,settings.rainOpacity,settings.rainWind,settings.rainLength,settings.animations,reduced.matches,document.hidden,innerWidth,innerHeight].join("|");
- if(sig===weatherSig)return;weatherSig=sig;
- cancelAnimationFrame(weatherRAF);weatherRAF=0;weatherPrev=0;
- W=innerWidth;H=innerHeight;
- const snow=settings.holiday&&settings.snow&&settings.snowDensity>0;
- const leaves=settings.autumn&&settings.leaves&&settings.leafDensity>0;
- const rain=settings.rain&&settings.rainDensity>0;
- const show=snow||leaves||rain||falling.length>0;
- canvas.hidden=!show;
- canvas.style.zIndex=(snow&&settings.snowLayer==="front")||(leaves&&settings.leafLayer==="front")||rain?"5":"1";
- if(!show||document.hidden)return;
- const dpr=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- leafSprites=Array.from({length:5},(_,i)=>sprite("leaf",i));
- particles=[];
- const base=Math.min(180,Math.max(30,W*H/5500));
- function add(kind,n){
-  for(let i=0;i<n;i++){
-   const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
-   particles.push({kind,x:Math.random()*W,y:Math.random()*H,
-    size:kind==="leaf"?(20+Math.random()*22)*settings.leafSize/100:(detailed?12+Math.random()*17:2+Math.random()*5)*settings.snowSize/100,
-    speed:kind==="leaf"?25+Math.random()*45:12+Math.random()*30,
-    alpha:.45+Math.random()*.55,phase:Math.random()*6.28,angle:Math.random()*6.28,spin:(Math.random()-.5)*1.5,detailed,variant:i%5});
+ const key=[season(),settings.holiday,settings.snow,settings.snowDensity,settings.snowShape,settings.snowSize,settings.leaves,settings.leafDensity,settings.leafSize,settings.leafShape,settings.rain,settings.rainDensity,settings.summer,settings.summerSparkles,settings.summerDensity,innerWidth,innerHeight].join("|");
+ if(key!==weatherKey){
+  weatherKey=key;W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  leafSprites=Array.from({length:6},(_,i)=>makeLeaf(settings.leafShape,i));crystals=[makeCrystal(0),makeCrystal(1)];
+  particles=[];rainDrops=[];loose=[];
+  const base=clamp(W*H/6000,30,150);
+  function add(kind,n){
+   for(let i=0;i<n;i++){
+    const detailed=settings.snowShape==="crystal"||(settings.snowShape==="mixed"&&i%3===0);
+    particles.push({kind,x:rand(0,W),y:rand(0,H),size:kind==="leaf"?rand(20,40)*settings.leafSize/100:kind==="sun"?rand(2,7):(detailed?rand(12,26):rand(2,6))*settings.snowSize/100,
+     speed:rand(20,48),alpha:rand(.45,1),phase:rand(0,6.28),angle:rand(0,6.28),spin:rand(-1.5,1.5),detailed,variant:i%6});
+   }
   }
+  if(snowOn())add("snow",Math.round(base*settings.snowDensity/60));
+  if(leafOn())add("leaf",Math.round(base*.55*settings.leafDensity/60));
+  if(summerOn()&&settings.summerSparkles)add("sun",Math.round(base*.45*settings.summerDensity/60));
+  if(rainOn())rainDrops=Array.from({length:Math.round(base*2*settings.rainDensity/60)},()=>({x:rand(0,W),y:rand(0,H),s:rand(.6,1.3)}));
  }
- if(snow)add("snow",Math.round(base*settings.snowDensity/60));
- if(leaves)add("leaf",Math.round(base*.55*settings.leafDensity/60));
- rainDrops=rain?Array.from({length:Math.round(base*2*settings.rainDensity/60)},()=>({x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*.7})): [];
- if(settings.animations&&!reduced.matches)weatherRAF=requestAnimationFrame(weatherFrame);
- else paintWeather(0,0);
+ canvas.style.zIndex=(snowOn()&&settings.snowLayer==="front")||(leafOn()&&settings.leafLayer==="front")||rainOn()?"5":"1";
+ cancelAnimationFrame(weatherRAF);weatherRAF=0;lastFrame=0;
+ const show=particles.length||rainDrops.length||loose.length;
+ canvas.hidden=!show;
+ if(!show||document.hidden)return;
+ if(motionOn())weatherRAF=requestAnimationFrame(weatherFrame);else paintWeather(0,0);
+}
+function drawLeaf(p,x,y,angle,size,variant,alpha=1,flip=1){
+ p.save();p.globalAlpha=alpha;p.translate(x,y);p.rotate(angle);
+ p.drawImage(leafSprites[variant%6],-size*flip/2,-size/2,size*flip,size);p.restore();
 }
 function paintWeather(dt,t){
  ctx.clearRect(0,0,W,H);
- if(settings.rain){
-  ctx.strokeStyle=settings.theme==="dark"?"#c3d8f1":"#7b9bb9";ctx.lineWidth=1;ctx.lineCap="round";
-  ctx.globalAlpha=settings.rainOpacity/100*.65;
-  ctx.beginPath();
+ if(rainOn()){
+  ctx.save();ctx.strokeStyle=settings.theme==="dark"?"#c3d8f1":"#7b9bb9";ctx.lineWidth=1;ctx.lineCap="round";ctx.globalAlpha=settings.rainOpacity/100*.65;ctx.beginPath();
   for(const d of rainDrops){
-   const speed=(320+d.s*260)*settings.rainSpeed/100;
-   d.y+=speed*dt;d.x+=settings.rainWind*1.5*dt;
-   if(d.y>H+30){d.y=-35;d.x=Math.random()*W}
-   if(d.x>W+40)d.x=-40;
+   d.y+=(320+d.s*260)*settings.rainSpeed/100*dt;d.x+=settings.rainWind*1.5*dt;
+   if(d.y>H+30){d.y=-35;d.x=rand(0,W)}
+   if(d.x>W+40)d.x=-40;if(d.x<-40)d.x=W+40;
    const len=(12+d.s*12)*settings.rainLength/100;
    ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-settings.rainWind*.13,d.y-len);
-  }
-  ctx.stroke();
+  }ctx.stroke();ctx.restore();
  }
  for(const f of particles){
+  if(f.kind==="sun"){
+   f.x+=Math.sin(t*.0006+f.phase)*8*dt;f.y-=dt*settings.summerMotion*.12;
+   if(f.y<-10){f.y=H+10;f.x=rand(0,W)}
+   ctx.save();ctx.globalAlpha=(.3+.25*Math.sin(t*.001+f.phase))*f.alpha;
+   const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.size*2);g.addColorStop(0,"#fff8d4");g.addColorStop(1,"#ffe29a00");ctx.fillStyle=g;ctx.fillRect(f.x-f.size*2,f.y-f.size*2,f.size*4,f.size*4);ctx.restore();continue;
+  }
   const leaf=f.kind==="leaf";
   f.y+=f.speed*dt*(leaf?settings.leafSpeed:settings.snowSpeed)/100;
   f.x+=(Math.sin(t*.0008+f.phase)*(leaf?24:12)+(leaf?settings.leafWind:settings.snowWind)*.35)*dt;
   f.angle+=f.spin*dt;
-  if(f.y>H+40){f.y=-40;f.x=Math.random()*W}
+  if(f.y>H+40){f.y=-40;f.x=rand(0,W)}
   if(f.x<-45)f.x=W+35;if(f.x>W+45)f.x=-35;
-  ctx.globalAlpha=f.alpha*(leaf?.9:settings.snowOpacity/100);
-  if(leaf||f.detailed){
-   ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
-   const size=f.size,flip=leaf?.65+.35*Math.abs(Math.cos(f.angle)):1;
-   ctx.drawImage(leaf?leafSprites[f.variant]:crystals[f.variant%2],-size/2,-size/2,size*flip,size);ctx.restore();
-  }else{ctx.beginPath();ctx.fillStyle="#d8edff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill()}
+  if(leaf)drawLeaf(ctx,f.x,f.y,f.angle,f.size,f.variant,f.alpha,.72+.28*Math.abs(Math.cos(f.angle)));
+  else{
+   ctx.save();ctx.globalAlpha=f.alpha*settings.snowOpacity/100;
+   if(f.detailed){ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.drawImage(crystals[f.variant%2],-f.size/2,-f.size/2,f.size,f.size)}
+   else{ctx.beginPath();ctx.fillStyle="#d8edff";ctx.arc(f.x,f.y,f.size/2,0,Math.PI*2);ctx.fill()}
+   ctx.restore();
+  }
  }
- for(let i=falling.length-1;i>=0;i--){
-  const f=falling[i];f.life+=dt;f.vy+=65*dt;f.y+=f.vy*dt;f.x+=(f.vx+Math.sin(t*.003+f.phase)*25)*dt;f.angle+=dt*2;
-  if(f.y>H+40||f.life>5){falling.splice(i,1);continue}
-  ctx.globalAlpha=Math.max(0,1-f.life/5);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
-  ctx.drawImage(leafSprites[f.variant],-f.size/2,-f.size/2,f.size,f.size);ctx.restore();
+ for(let i=loose.length-1;i>=0;i--){
+  const f=loose[i];f.life+=dt;f.vy+=f.kind==="leaf"?85*dt:230*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.angle+=f.spin*dt;
+  if(f.life>5||f.y>H+60){loose.splice(i,1);continue}
+  const alpha=clamp(1-f.life/5,0,1);
+  if(f.kind==="leaf")drawLeaf(ctx,f.x,f.y,f.angle,f.size,f.variant,alpha);
+  else{ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="#eaf6ff";ctx.beginPath();ctx.arc(f.x,f.y,f.size,0,Math.PI*2);ctx.fill();ctx.restore()}
  }
- ctx.globalAlpha=1;
 }
 function weatherFrame(t){
  weatherRAF=0;if(document.hidden)return;
- if(!weatherPrev)weatherPrev=t;
- const dt=Math.min(.06,(t-weatherPrev)/1000);weatherPrev=t;
- paintWeather(dt,t);
- if(!particles.length&&!rainDrops.length&&!falling.length){canvas.hidden=true;return}
+ if(!lastFrame)lastFrame=t;
+ const dt=clamp((t-lastFrame)/1000,0,.06);lastFrame=t;paintWeather(dt,t);
+ if(!particles.length&&!rainDrops.length&&!loose.length){canvas.hidden=true;return}
  weatherRAF=requestAnimationFrame(weatherFrame);
 }
-window.addEventListener("resize",updateWeather);
+function emitLoose(kind,x,y,vx,vy,size,variant=0){
+ if(loose.length>180)loose.shift();
+ loose.push({kind,x,y,vx,vy,size,variant,angle:rand(0,6.28),spin:rand(-5,5),life:0});
+ if(!canvas.hidden)return;
+ canvas.hidden=false;if(motionOn()&&!weatherRAF)weatherRAF=requestAnimationFrame(weatherFrame);
+}
+function queueDecor(){
+ if(decorQueued)return;decorQueued=true;
+ requestAnimationFrame(()=>{decorQueued=false;buildDecor()});
+}
+function clearDecor(){
+ all(".decor-layer,.decor-grab").forEach(el=>el.remove());
+ all(".decor-host").forEach(el=>el.classList.remove("decor-host"));decor=[];
+}
+function buildDecor(){
+ clearDecor();
+ const winter=season()==="winter"&&settings.holiday;
+ const autumn=season()==="autumn";
+ if(!winter&&!autumn)return;
+ const snow=winter&&settings.snowCaps,ice=winter&&settings.icicles,leaves=autumn&&settings.leafCaps&&settings.leafAmount>0;
+ if(!snow&&!ice&&!leaves)return;
+ const page=document.querySelector(".page.active");if(!page)return;
+ const hosts=page.querySelectorAll(".hero,.mini-card,.lesson-card,.bell-intro,.bell-row,.calc-panel,.settings-group,.theme-option,.day-summary");
+ hosts.forEach(el=>{
+  const w=Math.round(el.clientWidth);if(w<30)return;
+  el.classList.add("decor-host");
+  const layer=document.createElement("div");layer.className="decor-layer";layer.setAttribute("aria-hidden","true");
+  const c=document.createElement("canvas"),pad=5,top=35;
+  const h=top+Math.max(75,settings.capDepth+15,settings.iceLength+12);
+  c.style.left=-pad+"px";c.style.top=-top+"px";c.style.width=w+pad*2+"px";c.style.height=h+"px";
+  const dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round((w+pad*2)*dpr);c.height=Math.round(h*dpr);
+  const p=c.getContext("2d");p.setTransform(dpr,0,0,dpr,pad*dpr,top*dpr);
+  layer.append(c);el.append(layer);
+  const n=Math.max(12,Math.ceil(w/4)),base=[];
+  for(let i=0;i<=n;i++)base.push(snow?settings.capDepth*(.28+rand(0,.35)*settings.capRough/100):0);
+  const d={el,layer,c,p,w,n,base,heights:base.slice(),snow,ice,leaves,leafBodies:[],iceBodies:[],lastTouch:0,accum:0,dirty:true};
+  if(leaves){
+   const count=Math.round(w/10*settings.leafAmount/45);
+   for(let i=0;i<count;i++){
+    const x=rand(5,w-5),size=rand(15,27)*settings.leafSize/100;
+    d.leafBodies.push({x,y:rand(-5,5),size,angle:rand(-2,2),variant:i%6,vx:0,vy:0,spin:0,active:false});
+   }
+  }
+  if(ice){
+   const count=Math.round(w/12*settings.iceDensity/100);
+   for(let i=0;i<count;i++){
+    d.iceBodies.push({x:rand(8,w-8),len:settings.iceLength*(1-rand(0,settings.iceVariation/100*.7)),width:settings.iceWidth*rand(.6,1.2)});
+   }
+  }
+  decor.push(d);
+  const canInteract=(snow&&settings.interact)||(leaves&&settings.leafInteract);
+  if(canInteract){
+   const grab=document.createElement("div");grab.className="decor-grab";grab.setAttribute("aria-label","Смахнуть сезонный декор");el.append(grab);
+   grab.addEventListener("pointerdown",e=>{
+    e.preventDefault();e.stopPropagation();grab.setPointerCapture(e.pointerId);
+    const r=el.getBoundingClientRect();activePointer={id:e.pointerId,d,x:e.clientX-r.left,y:e.clientY-r.top};
+    brushDecor(d,activePointer.x,activePointer.y,0,0,true);
+   });
+   grab.addEventListener("pointermove",e=>{
+    if(!activePointer||activePointer.id!==e.pointerId||activePointer.d!==d)return;
+    const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    const dx=x-activePointer.x,dy=y-activePointer.y;
+    brushDecor(d,x,y,dx,dy,false);activePointer.x=x;activePointer.y=y;
+   });
+   const end=()=>{activePointer=null;startPhysics()};
+   grab.addEventListener("pointerup",end);grab.addEventListener("pointercancel",end);grab.addEventListener("lostpointercapture",end);
+  }
+  drawDecor(d);
+ });
+ startPhysics();
+}
+function brushDecor(d,x,y,dx,dy,first){
+ const radius=settings.brush,now=performance.now();d.lastTouch=now;
+ if(d.snow&&settings.interact){
+  const delta=dx||dy;
+  const direction=Math.abs(dx)>1?Math.sign(dx):Math.abs(dy)>1?Math.sign(dy):1;
+  const power=settings.pushPower/100;
+  const step=d.w/d.n;
+  const next=d.heights.slice();let removed=0;
+  for(let i=0;i<=d.n;i++){
+   const dist=Math.abs(i*step-x);if(dist>radius)continue;
+   const f=(1-dist/radius)*(first?.15:clamp(Math.abs(delta)/18,.08,1))*power;
+   const take=next[i]*f;next[i]-=take;removed+=take;
+   if(settings.interactionMode==="clear"&&take>1&&Math.random()<.25)emitLoose("snow",d.el.getBoundingClientRect().left+i*step,d.el.getBoundingClientRect().top,rand(-45,45),rand(10,65),rand(1,3));
+  }
+  if(settings.interactionMode==="push"&&removed>0){
+   const center=clamp(x+direction*radius*.8,0,d.w);
+   const weights=next.map((_,i)=>Math.max(0,1-Math.abs(i*step-center)/(radius*.7)));
+   const sum=weights.reduce((a,b)=>a+b,0)||1;
+   next.forEach((v,i)=>next[i]=Math.min(65,v+removed*weights[i]/sum));
+  }
+  d.heights=next;
+ }
+ if(d.leaves&&settings.leafInteract){
+  const r=d.el.getBoundingClientRect();
+  for(const l of d.leafBodies){
+   if(l.active||Math.hypot(l.x-x,l.y-y)>radius+l.size*.3)continue;
+   l.active=true;l.vx=(dx||rand(-8,8))*5+rand(-45,45);l.vy=rand(-100,-35)+dy*2;l.spin=rand(-6,6);
+  }
+ }
+ d.dirty=true;drawDecor(d);startPhysics();
+}
+function drawDecor(d){
+ const p=d.p;p.clearRect(-5,-35,d.w+10,d.c.height/DPR);
+ if(d.ice){
+  p.save();p.globalAlpha=settings.iceOpacity/100;
+  for(const a of d.iceBodies){
+   const g=p.createLinearGradient(a.x-a.width/2,0,a.x+a.width/2,0);
+   const colors=settings.iceColor==="white"?["#a9c7d8","#ffffff","#c3d8e5"]:settings.iceColor==="clear"?["#91b5c766","#e9f9ffcc","#91b5c788"]:["#80b7dc","#e9f8ff","#6da7d2"];
+   g.addColorStop(0,colors[0]);g.addColorStop(.4,colors[1]);g.addColorStop(1,colors[2]);p.fillStyle=g;
+   p.beginPath();p.moveTo(a.x-a.width/2,-1);p.lineTo(a.x+a.width/2,-1);p.lineTo(a.x+a.width*.12,a.len*.6);p.lineTo(a.x,a.len);p.closePath();p.fill();
+   if(settings.iceDetail){p.strokeStyle="#ffffffaa";p.lineWidth=1;p.beginPath();p.moveTo(a.x,-1);p.lineTo(a.x,a.len*.7);p.stroke()}
+  }p.restore();
+ }
+ if(d.snow){
+  p.save();p.globalAlpha=settings.capOpacity/100;
+  const max=Math.max(...d.heights,1);
+  const g=p.createLinearGradient(0,-max,0,5);g.addColorStop(0,"#ffffff");g.addColorStop(.6,"#eef7ff");g.addColorStop(1,"#b8d5eb");p.fillStyle=g;
+  p.beginPath();p.moveTo(0,3);
+  const step=d.w/d.n;
+  p.lineTo(0,-d.heights[0]);
+  for(let i=1;i<=d.n;i++){
+   const x=(i-1)*step,prev=d.heights[i-1],cur=d.heights[i];
+   p.quadraticCurveTo(x+step/2,-prev,x+step,-cur);
+  }
+  p.lineTo(d.w,3);p.closePath();p.fill();p.restore();
+ }
+ if(d.leaves){
+  for(const l of d.leafBodies)drawLeaf(p,l.x,l.y,l.angle,l.size,l.variant,1);
+ }
+ d.dirty=false;
+}
+let physicsRAF=0,physicsPrev=0;
+function startPhysics(){
+ if(physicsRAF||document.hidden||!motionOn()||!decor.length)return;
+ physicsPrev=0;physicsRAF=requestAnimationFrame(physicsFrame);
+}
+function physicsFrame(t){
+ physicsRAF=0;if(document.hidden||!motionOn())return;
+ if(!physicsPrev)physicsPrev=t;
+ const dt=clamp((t-physicsPrev)/1000,0,.06);physicsPrev=t;
+ for(const d of decor){
+  let dirty=d.dirty;
+  if(d.snow&&settings.refill&&t-d.lastTouch>settings.refillDelay*1000){
+   for(let i=0;i<=d.n;i++){
+    const target=d.base[i],v=d.heights[i];
+    if(v<target){d.heights[i]=Math.min(target,v+dt*settings.refillSpeed*.12);dirty=true}
+   }
+  }
+  if(d.leaves){
+   for(let i=d.leafBodies.length-1;i>=0;i--){
+    const l=d.leafBodies[i];if(!l.active)continue;
+    l.x+=l.vx*dt;l.y+=l.vy*dt;l.vy+=120*dt;l.angle+=l.spin*dt;dirty=true;
+    if(l.y>65||l.x<-40||l.x>d.w+40){
+     const r=d.el.getBoundingClientRect();
+     emitLoose("leaf",r.left+l.x,r.top+l.y,l.vx*.5,l.vy*.5,l.size,l.variant);
+     d.leafBodies.splice(i,1);
+    }
+   }
+   if(settings.leafRefill&&t-d.lastTouch>settings.leafDelay*1000){
+    d.accum+=dt;
+    const target=Math.round(d.w/10*settings.leafAmount/45);
+    if(d.leafBodies.length<target&&d.accum>.6){
+     d.accum=0;d.leafBodies.push({x:rand(5,d.w-5),y:rand(-5,5),size:rand(15,27)*settings.leafSize/100,angle:rand(-2,2),variant:Math.floor(rand(0,6)),vx:0,vy:0,spin:0,active:false});dirty=true;
+    }
+   }
+  }
+  if(dirty)drawDecor(d);
+ }
+ physicsRAF=requestAnimationFrame(physicsFrame);
+}
+window.addEventListener("resize",()=>{updateWeather();queueDecor()});
 document.addEventListener("visibilitychange",()=>{updateWeather();if(!document.hidden){tick();queueDecor();startPhysics()}});
-if(reduced.addEventListener)reduced.addEventListener("change",updateWeather);
+if(reduced.addEventListener)reduced.addEventListener("change",()=>{updateWeather();queueDecor()});
 /* РАСПИСАНИЕ И ТАЙМЕРЫ */
 function timeOnDate(value,base){const [h,m]=value.split(":").map(Number),d=new Date(base);d.setHours(h,m,0,0);return d.getTime()}
 function bounds(l,date){return times[l.n].map(t=>timeOnDate(t,date))}
@@ -773,7 +714,7 @@ function remaining(ms){
  const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
  return h?`${h} ч ${String(m).padStart(2,"0")} мин`:`${m} мин ${String(s).padStart(2,"0")} сек`;
 }
-function percent(start,end,now){return end>start?Math.max(0,Math.min(100,(now-start)/(end-start)*100)):0}
+function percent(start,end,now){return end>start?clamp((now-start)/(end-start)*100,0,100):0}
 function room(l){return l.r==="—"?"Кабинет не указан":"Кабинет "+l.r}
 function lessonNumber(n){return n===0?"Нулевой урок":"Урок "+n}
 function isDone(day,l){return !!completed[day+"_"+l.n]}
@@ -917,7 +858,7 @@ function renderHistory(){
 const keys=[["AC","fn"],["±","fn"],["%","fn"],["÷","op"],
  ["7",""],["8",""],["9",""],["×","op"],["4",""],["5",""],["6",""],["−","op"],
  ["1",""],["2",""],["3",""],["+","op"],["(","fn"],[")","fn"],["⌫","fn"],["=","eq"],["0","zero"],[".",""]];
-$("calcKeys").innerHTML=keys.map(([k,c])=>`<button class="calc-key ${c}" data-key="${k}">${k}</button>`).join("");
+ $("calcKeys").innerHTML=keys.map(([k,c])=>`<button class="calc-key ${c}" data-key="${k}">${k}</button>`).join("");
 function calcKey(k){
  if(k==="="){
   if(!expression)return;
@@ -963,6 +904,7 @@ function go(page){
  if(page==="week")renderWeek(true);
  if(page==="bells")renderBells(true);
  if(page==="calc"){renderHistory();updateCalc()}
+ if(page==="settings")renderSettings();
  window.scrollTo({top:0,behavior:"auto"});queueDecor();startPhysics();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
